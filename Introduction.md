@@ -47,4 +47,5 @@ Pick `New` and fill in the connection details, for example:
 In this case the database server is installed on the local machine (localhost) and is working on the default port 5432. The database is `Mascaret` and user is `postgres` --- a superuser with administrative rigths, that was created during the database installation. Check the connection using `Test Connection`. If the connection was succesful, close the dialog by clicking `OK`. If it fails to connect, check the connection details and try again.
 
 
+During the first use, open the plugin and select the database, then create a first model. This will initialize the PostGIS extension and associated functions in the database.
 
