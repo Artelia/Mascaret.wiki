@@ -1,5 +1,5 @@
-# English guide :gb:
-## [Introduction](Introduction)
+# English guide 
+## [Introduction :gb:](Introduction)
 - [Plugin Mascaret](#plugin-mascaret)
 - [Requirements](#requirements)
 - [PostGIS Installation](#postgis-installation)
@@ -7,7 +7,7 @@
 - [PostGIS](#postgis)
 - [PostgreSQL Configuration](#postgresql-configuration)
 
-# French guide :fr:
+# French guide 
 ## [Objectif du guide :fr: ](Introduction_fr)
 - [1. Objective of the guide](Introduction_guide#1-objective-of-the-guide-fr)
 - [2. Versions du plugin](Introduction_guide#2-versions-du-plugin-fr)
