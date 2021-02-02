@@ -1,7 +1,7 @@
 
 
-# French guide :Fr:
-## [Introduction guide](guide_fr/Introduction_guide)
+# French guide :fr:
+## [Introduction guide](wiki/guide_fr/Introduction_guide)
 - [1. Objective of the guide :fr:](guide_fr/Introduction_guide#1-objective-of-the-guide-fr)
 
 - [2. Versions du plugin :fr:](guide_fr/Introduction_guide#2-versions-du-plugin-fr)
