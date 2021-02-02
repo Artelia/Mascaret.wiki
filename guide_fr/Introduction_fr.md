@@ -12,10 +12,10 @@ La version expérimentale du plugin est la version 3.6.0.
 
 
 # 3. Architecture logicielle :fr:
-![archi_soft.png](../images/others/archi_soft.png)
+![archi_soft.png](images/others/archi_soft.png)
 Les sources sont sur le Github d’Artelia :
 [https://github.com/Artelia/Mascaret](https://github.com/Artelia/Mascaret)
-![git_branch.png](../images/others/git_branch.png)
+![git_branch.png](images/others/git_branch.png)
 La maintenance en condition opérationnelle est assurée par Artelia, membre du Consortium « Open Telemac Mascaret ».
 Les éventuelles anomalies peuvent être signalées sous [https://github.com/Artelia/Mascaret/issues](https://github.com/Artelia/Mascaret/issues)
 
