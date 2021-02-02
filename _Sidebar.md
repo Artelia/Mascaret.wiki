@@ -1,12 +1,12 @@
 # English guide 
 ## [Introduction :gb:](Introduction_en)
-- [Plugin Mascaret](#plugin-mascaret)
-- [Requirements](#requirements)
+- [Plugin Mascaret](#plugin-mascaret-gb)
+- [Requirements](#requirements-gb)
 ## [Installation :gb: ](Installation_en)
-- [1. PostGIS Installation](#1-postgis-installation)
-- [2. The Database](#2-the-database)
-- [3. PostGIS](#3-postgis)
-- [4. PostgreSQL Configuration](#4-postgresql-configuration)
+- [1. PostGIS Installation](#1-postgis-installation-gb)
+- [2. The Database](#2-the-database-gb)
+- [3. PostGIS](#3-postgis-gb)
+- [4. PostgreSQL Configuration](#4-postgresql-configuration-gb)
 
 # French guide
 ## [Introduction :fr: ](Introduction_fr)
