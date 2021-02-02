@@ -1,4 +1,4 @@
-# Présentation de la fenêtre principale du plugin
+# Présentation de la fenêtre principale du plugin 
 
 Pour ouvrir le plugin en vue d’une utilisation, il faut :
 
