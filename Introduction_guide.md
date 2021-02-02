@@ -1,9 +1,9 @@
 # Objective of the guide :fr:
 :gb: This document is a user guide in French for the 1D hydrodynamic model of Mascaret lockers and its Qgis plugin (which is in English).
-It was written by officials from the Ministry of Ecological with the Artelia particiaption and Inclusive Transition to capitalize on knowledge around Mascaret.
+It was written by officials from the Ministry of Ecological with the Artelia and Inclusive Transition participation to capitalize on knowledge around Mascaret.
 
 :fr:Ce document est un guide utilisateur en langue française du modèle hydrodynamique 1D casiers de Mascaret et de son plugin Qgis (qui est lui en langue anglaise).
-Il a été rédigé par les agents du ministère de la transition écologique avec la participation d'Artelia et solidaire pour capitaliser la connaissance autour de Mascaret.
+Il a été rédigé par les agents du ministère de la transition écologique et solidaire  avec la participation d'Artelia  pour capitaliser la connaissance autour de Mascaret.
 
 Il reprend certaines informations de guide précédents :
 * guide notice LIDO (CETMEF Février 2000) : figures encadrées en orange-marron
