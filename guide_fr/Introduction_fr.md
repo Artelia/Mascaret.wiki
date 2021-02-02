@@ -6,14 +6,14 @@ Il reprend certaines informations de guide précédents :
 * guide notice LIDO (CETMEF Février 2000) : figures encadrées en orange-marron
 
 # 2. Versions du plugin :fr:
-Ce guide est numéroté comme la version du plugin Qgis Mascaret à laquelle il fait référence, avec l’ajout d’une lettre permettant de suivre des modifications de la documentation uniquement.
+Ce guide est numéroté comme la version du plugin Qgis Mascaret à laquelle il fait référence, avec l'ajout d'une lettre permettant de suivre des modifications de la documentation uniquement.
 La version officielle du plugin est la version 1.0.3.
 La version expérimentale du plugin est la version 3.6.0.
 
 
 # 3. Architecture logicielle :fr:
 ![archi_soft.png](images/others/archi_soft.png)
-Les sources sont sur le Github d’Artelia :
+Les sources sont sur le Github d'Artelia :
 [https://github.com/Artelia/Mascaret](https://github.com/Artelia/Mascaret)
 ![git_branch.png](images/others/git_branch.png)
 La maintenance en condition opérationnelle est assurée par Artelia, membre du Consortium « Open Telemac Mascaret ».

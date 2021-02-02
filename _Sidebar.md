@@ -16,8 +16,8 @@
 
 ## [Installation :fr: ](Installation_fr)
 - [1. Installation de PostgreSQL](Installation_fr#1-installation-de-postgresql-fr)
-- [2. Installation de l’extension spatiale PostGIS](Installation_fr#2-installation-de-lextension-spatiale-postgis-fr)
-- [3. Création d’une base de donnée](Installation_fr#3-création-dune-base-de-donnée-fr)
+- [2. Installation de l'extension spatiale PostGIS](Installation_fr#2-installation-de-lextension-spatiale-postgis-fr)
+- [3. Création d'une base de donnée](Installation_fr#3-création-dune-base-de-donnée-fr)
 - [4. Installation et paramétrage de QGis](Installation_fr#4-installation-et-paramétrage-de-qgis-fr)
     - [4.1. Installation de QGis](Installation_fr#41-installation-de-qgis)
     - [4.2. Paramétrage de QGis](Installation_fr#42-paramétrage-de-qgis)
