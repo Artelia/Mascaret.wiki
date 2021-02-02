@@ -8,12 +8,12 @@
 - [PostgreSQL Configuration](#postgresql-configuration)
 
 # French guide :fr:
-## [Objectif du guide](Introduction_fr)
+## [Objectif du guide :fr: ](Introduction_fr)
 - [1. Objective of the guide](Introduction_guide#1-objective-of-the-guide-fr)
 - [2. Versions du plugin](Introduction_guide#2-versions-du-plugin-fr)
 - [3. Architecture logicielle](Introduction_guide#3-architecture-logicielle-fr)
 
-## [Installation](Installation_fr)
+## [Installation :fr: ](Installation_fr)
 - [1. Installation de PostgreSQL](#1-installation-de-postgresql-fr)
 - [2. Installation de l’extension spatiale PostGIS](#2-installation-de-lextension-spatiale-postgis-fr)
 - [3. Création d’une base de donnée](#3-création-dune-base-de-donnée-fr)
