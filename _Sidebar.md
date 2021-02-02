@@ -7,9 +7,9 @@
 - [PostGIS](#postgis)
 - [PostgreSQL Configuration](#postgresql-configuration)
 
-# French guide 
-## [Objectif du guide :fr: ](Introduction_fr)
-- [1. Objective of the guide](Introduction_guide#1-objective-of-the-guide-fr)
+# French guide
+## [Introduction :fr: ](Introduction_fr)
+- [1. Objectif du guide](Introduction_guide#1-objective-of-the-guide-fr)
 - [2. Versions du plugin](Introduction_guide#2-versions-du-plugin-fr)
 - [3. Architecture logicielle](Introduction_guide#3-architecture-logicielle-fr)
 
