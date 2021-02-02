@@ -1,2 +1,2 @@
  # French guide :fr:
-## [Introduction guide](:doc:/guide_fr/Introduction_guide)
+## [[Introduction guide|/guide_fr/Introduction_guide]]
