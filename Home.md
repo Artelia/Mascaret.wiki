@@ -1,7 +1,7 @@
 Welcome to the Mascaret wiki!
 
 
-[test](Introduction###PostgreSQL-Configuration)
+[test](wiki/Introduction###PostgreSQL-Configuration)
 
 ## Title
 
