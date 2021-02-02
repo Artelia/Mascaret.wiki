@@ -1,8 +1,8 @@
-# Plugin Mascaret
+# Plugin Mascaret :gb:
 The plugin allows Pre and Post-processing for Mascaret (<http://www.opentelemac.org/>). 
 
 
-## Requirements
+# Requirements :gb:
 
 QGIS(3.10) is the required QGIS version for Mascaret Plugin.  
 Mascaret Plugin can be installed from the plugin manager:

@@ -1,21 +1,21 @@
-# 1. PostGIS Installation
+# 1. PostGIS Installation :gb:
 `PostGIS` is a spatial database extender for `PostgreSQL` database. `PostgreSQL` is released under the `PostgreSQL License`<http://www.opensource.org/licenses/postgresql>, a liberal Open Source license, similar to the BSD or MIT licenses.  
 `PostGIS` is released under the `GNU General Public License (GPLv2)`<http://www.gnu.org/copyleft/gpl.html>.
 
 
-# 2. The Database
+# 2. The Database :gb:
 Download an installer that suits your needs from <http://www.enterprisedb.com/products-services-training/pgdownload#windows>.  
 If you're on 64-bit Windows, we suggest stable (non-beta) Win-x86-64 installer. For a guidance visit `PostgreSQL installation wiki` <https://wiki.postgresql.org/wiki/Running_%26_Installing_PostgreSQL_On_Native_Windows>.
 
 During the installation you will be asked for database superuser (postgres) password -- remember it well. Choose the default port for connections (5432). In the end the installer offers a Stack Builder for installing additional tools. Please, skip it.
 
-# 3. PostGIS
+# 3. PostGIS :gb:
 Download appropriate `PostGIS` installer from `PostGIS` windows installers page <http://download.osgeo.org/postgis/windows/>.  
 For `PostgreSQL` 9.4 64-bit you need `postgis-bundle-pg94x64-setup-2.2.0-1.exe`<http://download.osgeo.org/postgis/windows/pg94/postgis-bundle-pg94x64-setup-2.2.0-1.exe>.
 
 Run the installer and choose 'Yes' for all questions (set GDAL_DATA environment variable, enable raster drivers and out of db rasters).
 
-# 4. PostgreSQL Configuration
+# 4. PostgreSQL Configuration :gb:
 `Mascaret Plugin` requires a `PostgreSQL` database with `PostGIS` spatial extensions. `PostgreSQL` comes with `pgAdmin`, a database management tool. We will use it to create spatial database for `Mascaret Plugin`.
 
 Run `pgAdmin` and connect to server. If you have just installed `PostgreSQL`, localhost:5432 is the only option.
@@ -36,7 +36,6 @@ In this case the database server is installed on the local machine (localhost) a
 
 
 During the first use, open the plugin and select the database, then create a first model. This will initialize the PostGIS extension and associated functions in the database.
-
 
 
 

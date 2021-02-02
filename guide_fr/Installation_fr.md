@@ -57,7 +57,7 @@ Dans QGIS, rajouter une couche postgis : **Couches > Ajouter une couche > Ajoute
 
 * Renseigner ensuite le nom d’utilisateur (normalement "mascaret" ou à défaut "postgres") et le mot de passe défini à l’installation dans la fenêtre « **Authentification** »
 * Mémoriser le mot de passe et tester la connexion. Si pas de message d’erreur faire ok.
-![create_data_base.png](../images/others/create_data_base.png)
+![create_data_base.png](images/others/create_data_base.png)
 * Se connecter ensuite à la base de donnée en cliquant sur le bouton ‘Connecter’. Le schéma « **public** » doit apparaître dans la fenêtre .
 
 
@@ -65,11 +65,11 @@ Dans QGIS, rajouter une couche postgis : **Couches > Ajouter une couche > Ajoute
 
 ### 4.2.2. Réseau
 Pour configurer le proxy sous QGis, aller dans Préférences > Options > Réseau
-![proxy_config.png](../images/others/proxy_config.png)
+![proxy_config.png](images/others/proxy_config.png)
 
 
 ### 4.2.3. Projection par défaut de QGIS
-![CRS_config.png](../images/others/CRS_config.png)
+![CRS_config.png](images/others/CRS_config.png)
 
 ## 4.3. Installation du plugin Mascaret sous QGis
 Depuis QGIS, installer le plugin grâce au menu **Extension > Installer/Gérer les extensions**
@@ -77,7 +77,7 @@ Depuis QGIS, installer le plugin grâce au menu **Extension > Installer/Gérer l
 Chercher l’extension « **Mascaret** » dans l’onglet « **Non installés** » puis installer l’extension.
 Pour voir les versions expérimentales (et tester de nouvelles fonctionnalités) du plugin Mascaret, cocher « **Afficher les extensions expérimentale**s » depuis le menu Paramètres.
 
-Une icône ![icon_base.png](../images/icones/icon_base.png) doit apparaître dans la barre d’outils.
+Une icône ![icon_base.png](images/icones/icon_base.png) doit apparaître dans la barre d’outils.
 
 Si ce n’est pas possible ou pour tester une version béta,
 
@@ -90,7 +90,7 @@ Si ce n’est pas possible ou pour tester une version béta,
 * Lancer QGIS et rajouter l'extension dans le gestionnaire d'extension. Un bouton M en jaune dans un disque bleu apparaît.
 
 Lorsque Postgres est installé en local, définir le chemin de l’exécutable de Postgres :
-* Cliquer sur l’icône ![icon_base.png](../images/icones/icon_base.png), aller au menu **Help > Settings**. Exemple :
+* Cliquer sur l’icône ![icon_base.png](images/icones/icon_base.png), aller au menu **Help > Settings**. Exemple :
 ```
  C:\Program Files\PostgreSQL\{numero de version}\bin 
 ```
