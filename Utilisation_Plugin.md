@@ -14,7 +14,17 @@ Ne pas fermer cette fenêtre tant qu'on travaille dans cette base de données.
 
 - L'onglet **Database** permet d'interagir avec la base de données. On peut donc rafraîchir la connexion ![refreshConnections.png](images/icones/refreshConnections.png), créer ![dbCreateModel.png](images/icones/dbCreateModel.png), charger ![dbloadModel.png](images/icones/dbloadModel.png) ou encore supprimer un modèle ![dbDeleteModel.png](images/icones/dbDeleteModel.png), exporter ![dbExtractModel.png](images/icones/dbExtractModel.png) ou importer ![dbImportModel.png](images/icones/dbImportModel.png) un modèle.
 
-:warning: Si Postgres n'est pas en local, la fonctionnalité d'export ne sera pas disponible depuis le plugin. Il faudra passer par pgAdmin pour cela.
+---
+
+:warning: **Attention :**
+<ul>
+
+_Si Postgres n'est pas en local, la fonctionnalité d'export ne sera pas disponible depuis le plugin. Il faudra passer par pgAdmin pour cela._
+
+</ul>
+
+---
+
 - L'onglet **Tools** est relatif aux profils en travers et informations relatives 
 - L'onglet **Run** permet quant à lui de définir les paramètres ![parameter.png](images/icones/parameter.png) de l'étude (fluvial, permanent ou transcritique), de créer un fichier .geo ![geo.png](images/icones/geo.png), .xcas ![xcas.png](images/icones/xcas.png), casier ![basin.png](images/icones/basin.png) ou  l'ensemble  des fichier du modèle ![Model.png](images/icones/Model.png)  (~~cf. 4.8 Fichiers~~ ~~Mascaret~~), puis de lancer des runs ![play.png](images/icones/play.png), d'exporter le dernier run ![repSav.png](images/icones/repSav.png) ou de supprimer un run ![croix.png](images/icones/croix.png).
 

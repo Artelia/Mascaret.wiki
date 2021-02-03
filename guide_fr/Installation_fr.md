@@ -35,8 +35,16 @@ Maintenant que la base de données est créée, le plugin peut être installé.
 
 # 4. Installation et paramétrage de QGis :fr:
 Cette installation et paramétrage doit être fait sur tous les postes utilisateurs qui doivent accéder serveur postgres soit installé localement soit accessible à distance et commun à différents utilisateurs.
+---
 
-:warning: Dans ce cas, attention à ne pas travailler sur le même modèle Mascaret en même temps.
+:warning: **Attention :**
+<ul>
+
+_Dans ce cas, attention à ne pas travailler sur le même modèle Mascaret en même temps._
+
+</ul>
+
+---
 
 ## 4.1. Installation de QGis
 Dans le cas où QGIS n'est pas déjà installé, installer QGIS version 3 de préférence.
@@ -60,8 +68,16 @@ Dans QGIS, rajouter une couche postgis : **Couches > Ajouter une couche > Ajoute
 ![create_data_base.png](images/others/create_data_base.png)
 * Se connecter ensuite à la base de donnée en cliquant sur le bouton ‘Connecter'. Le schéma « **public** » doit apparaître dans la fenêtre .
 
+---
 
-:warning: Attention dans le cas où l'hote est une IP d'une machine distance, la fonction d'export de base du plugin ne fonctionne pas. Il faut alors le faire via pgAdmin **Databases>...>Schemas** clic droit ‘**Backup...**' [§ 3.5. ](Utilisation_Plugin#35-Exporter-un-modèle)
+:warning: **Attention :**
+<ul>
+
+_Dans le cas où l'hote est une IP d'une machine distance, la fonction d'export de base du plugin ne fonctionne pas. Il faut alors le faire via pgAdmin **Databases>...>Schemas** clic droit ‘**Backup...**' [§ 3.5. ](Utilisation_Plugin#35-Exporter-un-modèle)_
+
+</ul>
+
+---
 
 ### 4.2.2. Réseau
 Pour configurer le proxy sous QGis, aller dans Préférences > Options > Réseau
@@ -94,8 +110,18 @@ Lorsque Postgres est installé en local, définir le chemin de l'exécutable de 
 ```
  C:\Program Files\PostgreSQL\{numero de version}\bin 
 ```
-:warning: Sinon, la fonctionnalité d'export ne sera pas disponible depuis le 
-plugin. Il faudra passer par pgAdmin pour l'exportation
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Dans le cas contraire, la fonctionnalité d'export ne sera pas disponible depuis le plugin. Il faudra passer par pgAdmin pour l'exportation_
+
+</ul>
+
+---
+ 
 
 L'exécutable Mascaret contenu dans le plugin est compilé pour un PC windows 64 bits. Pour les PC en 32 bits, il est possible de remplacer l'exécutable Mascaret (~~cf. 4.8 Fichiers Mascaret~~) par un exécutable compilé pour 32 bits.
 Le plugin est alors prêt pour utilisation.

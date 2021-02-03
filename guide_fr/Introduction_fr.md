@@ -3,7 +3,7 @@ Ce document est un guide utilisateur en langue française du modèle hydrodynami
 Il a été rédigé par les agents du ministère de la transition écologique et solidaire  avec la participation d'Artelia  pour capitaliser la connaissance autour de Mascaret.
 
 Il reprend certaines informations de guide précédents :
-* guide notice LIDO (CETMEF Février 2000) : figures encadrées en orange-marron
+* guide notice LIDO (CETMEF Février 2000) : son utilisation sera indiquée.
 
 # 2. Versions du plugin :fr:
 Ce guide est numéroté comme la version du plugin Qgis Mascaret à laquelle il fait référence, avec l'ajout d'une lettre permettant de suivre des modifications de la documentation uniquement.
