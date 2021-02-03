@@ -14,7 +14,7 @@ Lors de tests menés par Artelia en 2019, il a été remarqué qu'au moment du p
 
 Par la suite, on décrit les différentes lois d'ouvrage implémentés dans le plugin ainsi que la correction apportée pour stabiliser le passage en charge.
 
-#### **Loi de seuil**
+#### 4.3.1.1 **Loi de seuil**
 
 La loi de seuil n'est pas une méthode proposée dans le plugin Mascaret, mais elle est utilisée dans l'ensemble des lois d'ouvrage dès que l'ouvrage est en surverse sur le tablier.
 
@@ -23,7 +23,7 @@ La loi de seuil n'est pas une méthode proposée dans le plugin Mascaret, mais e
 Dans le cas d'un ouvrage tel que ceux que l'on considère, on fait l'hypothèse que la loi à appliquer est une loi de seuil de type épais. Avec cette hypothèse, on considère deux cas. Celui où le seuil est dénoyé, c'est-à-dire que l'écoulement aval n'influe pas sur l'écoulement au niveau du seuil. Et le cas où le seuil est noyé où l'écoulement au niveau du seuil est, cette fois-ci, influencé par l'aval.
 
 
-Le seuil reste dénoyé tant que <!-- $H_{av} < \frac{2}{3} H_{am}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\fpLbvrevGJ.svg"> , avec <!-- $H_{am}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Ham.svg"> la charge en amont et <!-- $H_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Hav.svg"> la charge en aval de l’ouvrage. Le débit pour le cas d’un seuil dénoyé (<!-- $q_{dn}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\rbrNRdftcu.svg">
+Le seuil reste dénoyé tant que <!-- $H_{av} < \frac{2}{3} H_{am}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\fpLbvrevGJ.svg"> , avec <!-- $H_{am}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Ham.svg"> la charge en amont et <!-- $H_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Hav.svg"> la charge en aval de l'ouvrage. Le débit pour le cas d'un seuil dénoyé (<!-- $q_{dn}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\rbrNRdftcu.svg">
 ) est donc égal à :
 <!-- $$
 q_{dn} = C_f * L * \sqrt{2g} * H^{1,5}_{am}
@@ -33,13 +33,13 @@ Avec :
 
 <!-- $C_f$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Cf.svg"> (équivalent à DSeuil) : le coefficient de débit du seuil variant de 0.32 et 0.5 selon que le seuil est plus ou moins profilé,
 
-$g$ : l’accélération de la gravité égale à 9.81 <!-- $m.s^{-2}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\u_acc.svg">
+$g$ : l'accélération de la gravité égale à 9.81 <!-- $m.s^{-2}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\u_acc.svg">
 
 𝐿 : la largeur du seuil. 
 
 On pose 𝑟 le rapport de la charge avale sur la charge amont : <!-- $r=\frac{H_{av}}{H_{am}}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\3KhJs2aeku.svg">
 
-La formulation du débit traversant le seuil est écrite en fonction d’un coefficient K permettant de permettant de balayé l’ensemble des états du seuil. La valeur du coefficient K permettant de dépend du rapport de la charge entre l’amont et l’aval, selon l’équation suivante :
+La formulation du débit traversant le seuil est écrite en fonction d'un coefficient K permettant de permettant de balayé l'ensemble des états du seuil. La valeur du coefficient K permettant de dépend du rapport de la charge entre l'amont et l'aval, selon l'équation suivante :
 <!-- $$
 \left \{
    \begin{array}{r l  l l l l}
@@ -58,16 +58,16 @@ $$ -->
 
 <div align="center"><img style="background: white;" src="svg\MKKxxRGwRv.svg"></div>
 
-### **Loi d’ouvrage de type orifice**
-La loi d’ouvrage de type orifice utilise deux lois de débitance différentes, la loi d’orifice et la loi de seuil. Cette dernière est décrite précédemment. La loi d’ouvrage de type orifice peut être décomposé en 3 parties :
-1. La première, tant que la charge amont est inférieure à la ( cote haute de l’ouverture ($H_{hole}$). Le débit calculé est celui de la loi de seuil
-2. La seconde, lorsque l’ouvrage est en charge et ne surverse pas. La loi d’orifice est appliquée.
-3. La dernière, lorsque l’ouvrage surverse. Le débit est obtenu en faisant la somme de celui passant par l’orifice calculé avec loi d’orifice et le débit de surverse calculé avec la loi de
+#### 4.3.1.2 **Loi d'ouvrage de type orifice**
+La loi d'ouvrage de type orifice utilise deux lois de débitance différentes, la loi d'orifice et la loi de seuil. Cette dernière est décrite précédemment. La loi d'ouvrage de type orifice peut être décomposé en 3 parties :
+1. La première, tant que la charge amont est inférieure à la ( cote haute de l'ouverture ($H_{hole}$). Le débit calculé est celui de la loi de seuil
+2. La seconde, lorsque l'ouvrage est en charge et ne surverse pas. La loi d'orifice est appliquée.
+3. La dernière, lorsque l'ouvrage surverse. Le débit est obtenu en faisant la somme de celui passant par l'orifice calculé avec loi d'orifice et le débit de surverse calculé avec la loi de
 seuil.
 
-Formulation de la loi d’orifice (CARLIER, 1972)
+Formulation de la loi d'orifice (CARLIER, 1972)
 
-Le débit traversant l’orifice (<!-- $q_o$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\qo.svg">) est régit par les équations suivantes :
+Le débit traversant l'orifice (<!-- $q_o$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\qo.svg">) est régit par les équations suivantes :
 <!-- $$
 \begin{array}{r l l}
     a & = & max(H_{av}, 0.5 H_{Hole}) \\
@@ -76,15 +76,15 @@ Le débit traversant l’orifice (<!-- $q_o$ --> <img style="transform: translat
 $$ --> 
 
 <div align="center"><img style="background: white;" src="svg\TQ50hgAFdJ.svg"></div> 
-Où <!-- $c_{fo}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\cfo.svg"> (ou DOrifice) est le coefficient de débit de l’orifice, par défaut égale à 1. <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> est la surface mouillée.
+Où <!-- $c_{fo}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\cfo.svg"> (ou DOrifice) est le coefficient de débit de l'orifice, par défaut égale à 1. <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> est la surface mouillée.
 
-### **Loi d’ouvrage de type Borda**
+#### 4.3.1.3 **Loi d'ouvrage de type Borda**
 
-La loi d’ouvrage de type Borda utilise également deux lois de débitance différentes, la loi de seuil et la perte de charge « à la Borda ». La loi de seuil est déjà décrite précédemment.
+La loi d'ouvrage de type Borda utilise également deux lois de débitance différentes, la loi de seuil et la perte de charge « à la Borda ». La loi de seuil est déjà décrite précédemment.
 
-La loi d’ouvrage de type Borda peut-être décomposée en 3 parties :
-- La première partie est utilisée lorsque la surface mouillée, au niveau de l’ouvrage, est très petite voire nulle. Lors de cette phase, le débit ou la cote amont ne peut être calculé avec la méthode de Borda car on trouve un rapport de la section mouillée à l’aval (<!-- $S_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sav.svg">) sur la section mouillée au niveau de l’ouvrage 𝑆𝑤 trop faible. Cela donne des valeurs aberrantes de débit trop faible. Cela donne des valeurs aberrantes de débit ou de hauteur d’eau. La méthode de Borda est correcte à partir d’un écoulement est dénoyé. 
-C’est pour cette raison qu’il a été décidé de limiter avec le Froude (**Fr**) pris localement au niveau de l’ouvrage. Lorsque **Fr**>1 ou <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> non-existant, la cote amont est calculé avec la loi de seuil par dichotomie permettant de palier au problème de seuil multiple et de cote de radier différente. Et lorsque **Fr**<1, on passe à la seconde phase. Le Froude localement au niveau de l’ouvrage peut s’écrire avec la formule suivante :
+La loi d'ouvrage de type Borda peut-être décomposée en 3 parties :
+- La première partie est utilisée lorsque la surface mouillée, au niveau de l'ouvrage, est très petite voire nulle. Lors de cette phase, le débit ou la cote amont ne peut être calculé avec la méthode de Borda car on trouve un rapport de la section mouillée à l'aval (<!-- $S_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sav.svg">) sur la section mouillée au niveau de l'ouvrage 𝑆𝑤 trop faible. Cela donne des valeurs aberrantes de débit trop faible. Cela donne des valeurs aberrantes de débit ou de hauteur d'eau. La méthode de Borda est correcte à partir d'un écoulement est dénoyé. 
+C'est pour cette raison qu'il a été décidé de limiter avec le Froude (**Fr**) pris localement au niveau de l'ouvrage. Lorsque **Fr**>1 ou <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> non-existant, la cote amont est calculé avec la loi de seuil par dichotomie permettant de palier au problème de seuil multiple et de cote de radier différente. Et lorsque **Fr**<1, on passe à la seconde phase. Le Froude localement au niveau de l'ouvrage peut s'écrire avec la formule suivante :
 <!-- $$
 Fr = \frac{q}{S_w \sqrt{g L_c}}
 $$ --> 
@@ -92,18 +92,18 @@ $$ -->
 <div align="center"><img style="background: white;" src="svg\qkQF5i2F81.svg"></div>
 Où <!-- $L_c$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Lc.svg"> est la largeur caractéristique.
 
-- La seconde partie concerne le moment ou la perte de charge « à la Borda » est applicable (**Fr**<1 et <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> existant) et jusqu’à la surverse en dessus du tablier. La formulation de Borda est donc utilisé.
-- Enfin, la troisième et dernière partie survient lorsque la surverse commence au-dessus de l’ouvrage. En plus de calculer le débit à partir de la formulation de Borda, il est ajouté le débit surversant l’ouvrage calculé avec la loi de seuil.
+- La seconde partie concerne le moment ou la perte de charge « à la Borda » est applicable (**Fr**<1 et <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> existant) et jusqu'à la surverse en dessus du tablier. La formulation de Borda est donc utilisé.
+- Enfin, la troisième et dernière partie survient lorsque la surverse commence au-dessus de l'ouvrage. En plus de calculer le débit à partir de la formulation de Borda, il est ajouté le débit surversant l'ouvrage calculé avec la loi de seuil.
 
 **Formulation de la formulation de Borda (CARLIER, 1972)**
 
-La perte de charge au passage de l’ouvrage s’exprime sous la forme :
+La perte de charge au passage de l'ouvrage s'exprime sous la forme :
 <!-- $$
 dH=H_{am}-H_{av}=K \frac{V_{av}^2}{2g}
 $$ --> 
 
 <div align="center"><img style="background: white;" src="svg\iy8JZjL66I.svg"></div>
-On fait l’hypothèse que les transitions entre l’amont et l’ouvrage et entre l’ouvrage et l’aval sont « rapides » et que la perte de charge est principalement liées à l’élargissement de l’écoulement à l’aval de l’ouvrage. Dans ce cas, on peut écrire :
+On fait l'hypothèse que les transitions entre l'amont et l'ouvrage et entre l'ouvrage et l'aval sont « rapides » et que la perte de charge est principalement liées à l'élargissement de l'écoulement à l'aval de l'ouvrage. Dans ce cas, on peut écrire :
 <!-- $$
 K= (\frac{S_{av}}{S_w} -1)^2
 $$ --> 
@@ -122,7 +122,7 @@ $$ -->
 <div align="center"><img style="background: white;" src="svg\sgELH96nAY.svg"></div>
 
 
-Le débit venant de la formulation de borda (<!-- $q_{borda}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\q_borda.svg">) peut donc s’écrire de la forme suivant:
+Le débit venant de la formulation de borda (<!-- $q_{borda}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\q_borda.svg">) peut donc s'écrire de la forme suivant:
 <!-- $$
 q_{borda} = c_{fbord} S_{av} \sqrt{dH*\frac{2g}{K}}
 $$ --> 
@@ -130,28 +130,28 @@ $$ -->
 <div align="center"><img style="background: white;" src="svg\6zTze7EaaE.svg"></div>
 Où  <!-- $c_{fbord}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\sgE8xlVW42.svg"> (ou DBorda) est le coefficient de débit de borda par défaut égale à 1 qui a été ajouté à la formulation de base pour permettre la calibration du modèle.
 
-###	**Loi d'ouvrage de type Bradley**
-La loi d’ouvrage de type Bradley est une loi utilisé seulement pour les ouvrages de type pont cadre. Elle est composée de la loi de seuil, la loi d’orifice et la méthode de Bradley. La loi de seuil et la loi d’orifice sont décrites plus haut.
+#### 4.3.1.4	**Loi d'ouvrage de type Bradley**
+La loi d'ouvrage de type Bradley est une loi utilisé seulement pour les ouvrages de type pont cadre. Elle est composée de la loi de seuil, la loi d'orifice et la méthode de Bradley. La loi de seuil et la loi d'orifice sont décrites plus haut.
 
-La loi d’ouvrage de type Bradley peut être décomposé également en 3 phases :
-- La première phase est jusqu’au passage en charge de l’ouvrage. Dans cette phase, la méthode de Bradley est utilisée pour calculer la cote amont.
-- La seconde phase est lorsque l’ouvrage est en charge mais ne surverse pas. La loi d’orifice est alors utilisée pour calculer le débit passant dans l’ouvrage.
-- Enfin la troisième phase est lorsqu’il y a surverse en dessus de l’ouvrage. Cette fois-ci, le débit est la somme du débit obtenue avec loi d’orifice (écoulement à travers les travées) et la loi de seuil pour le débit surversant.
+La loi d'ouvrage de type Bradley peut être décomposé également en 3 phases :
+- La première phase est jusqu'au passage en charge de l'ouvrage. Dans cette phase, la méthode de Bradley est utilisée pour calculer la cote amont.
+- La seconde phase est lorsque l'ouvrage est en charge mais ne surverse pas. La loi d'orifice est alors utilisée pour calculer le débit passant dans l'ouvrage.
+- Enfin la troisième phase est lorsqu'il y a surverse en dessus de l'ouvrage. Cette fois-ci, le débit est la somme du débit obtenue avec loi d'orifice (écoulement à travers les travées) et la loi de seuil pour le débit surversant.
 
 **Méthode de Bradley (BRADLEY, 1960)**
 
 Cette méthode repose principalement sur des abaques permettant de déterminer les coefficients de perte charge Dkb, Dke, Dks et Dkp qui sont respectivement le coefficient dû aux culées, le
-coefficient dû à l’effet d’excentricité, le coefficient dû au biais que forme le pont avec la perpendiculaire aux lignes d'écoulement et le coefficient dû de l’effet d’obstruction des piles.
+coefficient dû à l'effet d'excentricité, le coefficient dû au biais que forme le pont avec la perpendiculaire aux lignes d'écoulement et le coefficient dû de l'effet d'obstruction des piles.
 
-Ces coefficients sont trouvés en fonction des paramètres calculés M, J, e, <!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\phi.svg"> qui sont respectivement le paramètre d’obstruction de base, le paramètre d'obstruction des piles, l’excentricité et l’angle que forme le pont avec la perpendiculaire aux lignes d'écoulement.
+Ces coefficients sont trouvés en fonction des paramètres calculés M, J, e, <!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\phi.svg"> qui sont respectivement le paramètre d'obstruction de base, le paramètre d'obstruction des piles, l'excentricité et l'angle que forme le pont avec la perpendiculaire aux lignes d'écoulement.
 
-Ces différents paramètres ont chacun des critères. S’ils ne sont pas respectés alors les résultats sont à considérer avec précaution (on sort du domaine d’application de la méthode). Ces critères sont présentés en annexe, voir [les abaques](Abaques_bradley)
+Ces différents paramètres ont chacun des critères. S'ils ne sont pas respectés alors les résultats sont à considérer avec précaution (on sort du domaine d'application de la méthode). Ces critères sont présentés en annexe, voir [les abaques](Abaques_bradley)
 
-Il y a deux formulations possibles Bradley 72 et Bradley 78 qui ont été implémentées. La différence entre ces deux méthodologies est l’abaque pour le coefficient de base, DKb.
+Il y a deux formulations possibles Bradley 72 et Bradley 78 qui ont été implémentées. La différence entre ces deux méthodologies est l'abaque pour le coefficient de base, DKb.
 
-On détaille ci-dessous le calcul des différents coefficients permettant d’obtenir la perte de charge due à l’ouvrage.
+On détaille ci-dessous le calcul des différents coefficients permettant d'obtenir la perte de charge due à l'ouvrage.
 
-Le paramètre d’obstruction est 𝑀 est calculé de la façon suivante : calculé de la façon suivante :
+Le paramètre d'obstruction est 𝑀 est calculé de la façon suivante : calculé de la façon suivante :
 <!-- $$
 M=\frac{q_{tot}}{q_1+q_2+q_3 }
 $$ --> 
@@ -168,7 +168,7 @@ Il dépend du paramètre d'obstruction M et du type de culée :
 
 ![type_cule.png](images/others/type_cule.png)
 
-L’effet d’obstruction des piles doit être pris en compte à travers le coefficient 𝐷𝐾p. Pour cela, on a besoin du coefficient dK correspondant à M=1. Ce coefficient est donné par l’[abaque](Abaques_bradley#Coefficient-DK) en fonction du type de de piles (décrite ci-dessous) et de J, paramètre d'obstruction des piles donné par l’équation suivante :
+L'effet d'obstruction des piles doit être pris en compte à travers le coefficient 𝐷𝐾p. Pour cela, on a besoin du coefficient dK correspondant à M=1. Ce coefficient est donné par l'[abaque](Abaques_bradley#Coefficient-DK) en fonction du type de de piles (décrite ci-dessous) et de J, paramètre d'obstruction des piles donné par l'équation suivante :
 <!-- $$
 J = \frac{N_p}{W_p \cdot b}
 $$ --> 
@@ -176,20 +176,20 @@ $$ -->
 <div align="center"><img style="background: white;" src="svg\kU7I59Mc5k.svg"></div>
 où <!-- $N_p$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\fu1nAl4DWq.svg"> est le nombre de piles, <!-- $W_p$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\y77z5erWvx.svg"> la largeur des piles et b est la largeur équivalente.
 
-La correction 𝑠 est donnée par l’[abaque](Abaques_bradley#Coefficient-de-correction-s)  en fonction du paramètre d’obstruction 𝑀 est calculé de la façon suivante :
+La correction 𝑠 est donnée par l'[abaque](Abaques_bradley#Coefficient-de-correction-s)  en fonction du paramètre d'obstruction 𝑀 est calculé de la façon suivante :
 
 ![table_type_pile.png](images/others/table_type_pile.png)
 
-Le produit de dK et s donne le coefficient dû à l’effet d’obstruction des piles (DKp) qui peut s’écrire de la façon suivante :
+Le produit de dK et s donne le coefficient dû à l'effet d'obstruction des piles (DKp) qui peut s'écrire de la façon suivante :
 <!-- $$
 Dkp =s \cdot dK
 $$ --> 
 
 <div align="center"><img style="background: white;" src="svg\pj9qaybVQ8.svg"></div>
 
-Le terme correcteur dû à l'excentricité (DKe) est défini sur l'[abaque](Abaques_bradley#Coefficient-correcteur-dû-à-l-excentricité-DKe) en fonction de M et de l’excentricité (e).
+Le terme correcteur dû à l'excentricité (DKe) est défini sur l'[abaque](Abaques_bradley#Coefficient-correcteur-dû-à-l-excentricité-DKe) en fonction de M et de l'excentricité (e).
 
-L’excentricité peut être calculée de la façon suivant :
+L'excentricité peut être calculée de la façon suivant :
 <!-- $$
 e = \left \{
 \begin{array}{r l l}
@@ -204,13 +204,146 @@ Le terme correcteur rendant compte du biais que forme le pont avec la perpendicu
 
 ![cule3.png](images/others/cule3.png)
 
-Enfin la perte de charge obtenue avec la méthode de Bradley peut s’écrire comme suit :
+Enfin la perte de charge obtenue avec la méthode de Bradley peut s'écrire comme suit :
+<!-- $$
+dH=\left( \alpha_2\cdot DK*+ \alpha_1\cdot \left((\frac{S_w}{S_{av}})^2-(\frac{S_w}{S_{am}})^2\right) \right) \cdot \frac{V_{\alpha}^2}{2g}
+$$ --> 
 
-$$
-dH=\left \( \apha_2\cdot DK*+ \alpha_1\cdot ((\frac{S_w}{S_{av}})^2-(\frac{S_w}{S_{am}})^2) \right \) \cdot \frac{V_{\alpha}^2}{2g}
-$$
+<div align="center"><img style="background: white;" src="svg\11TvYBURlw.svg"></div>
 
-Où $V_{\alpha}$ la vitesse au niveau de l’ouvrage, les coefficients $\alpha_2$ et $\alpha_1$ sont égaux à 1 car nous considérons la vitesse moyenne répartie uniformément dans notre modélisation.
+Où <!-- $V_{\alpha}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\isC69QBtFe.svg"> la vitesse au niveau de l'ouvrage, les coefficients <!-- $\alpha_2$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\JmUZciQF29.svg"> et <!-- $\alpha_1$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\oQLyVrcvC4.svg"> sont égaux à 1 car nous considérons la vitesse moyenne répartie uniformément dans notre modélisation.
+
+#### 4.3.1.5  **Traitement du passage en charge**
+
+Lors des tests d'Artelia en 2019, il a pu être noté une divergence du débit lorsqu'il y avait un changement de loi au moment du passage en charge de l'ouvrage. Pour pallier à ce problème, la loi a été artificiellement raidie lorsqu'on trace la cote amont en fonction de la cote aval à un débit fixé.
+Cela permet d'avoir une transition plus franche lors du changement de type d'écoulement et stabilise l'évolution du débit lors du passage.
+
+Pour forcer l'inflexion, il a été ajouté trois points supplémentaires. L'un sera le point moyen <!-- $(Z_{\frac{1}{2} av},Z_{\frac{1}{2} am} )$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\qc9AIPlQKl.svg"> au milieu entre le point 1, avant le passage en charge, et le point 2,  après le passage en charge. Ils sont définit respectivement par les couples <!-- $(Z_{1av},Z_{1am})$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\g081P6vgRk.svg">, <!-- $(Z_{2av},Z_{2am})$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\owmYTBiyIo.svg">. Pour les deux autres points, le premier est entre le point entre le point 1 et le point moyen <!-- $(Z_{\frac{1}{4} av},Z_{\frac{1}{4} am})$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\XOfdwlz0ki.svg"> et le seconde est entre le point moyen et le point 2 <!-- $(Z_{\frac{3}{4}av},Z_{\frac{3}{4} am} )$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\NW9EusCvmq.svg">.
+Le calcul du point moyen est simple. On prend la moyenne entre les points 1 et 2 comme suivant:
+
+<!-- $$
+Z_{\frac{1}{2} av}  = \frac{( Z_{1av}+Z_{2av} )}{2} = Z_{moy},  Z_{\frac{1}{2} am}  = \frac{(Z_{1am}+Z_{2am})}{2}
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\vvKGooK5KI.svg"></div>
+
+Pour les deux autres points, on calcul d'abord la perte de charge aux points 1 et 2 ainsi que la perte moyenne avec les formules suivantes:
+
+<!-- $$
+\begin{array}{r l l}
+dH_i &= &Z_{iam} - Z_{iav}  &,où &i=1,2 \\
+\end{array}
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\8I2BVDBobn.svg"></div>
+<!-- $$
+dH_{moy} =  \frac{(dH_1+ dH_2)}{2} 
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\theu6YKjmV.svg"></div>
+Dans le cas où la perte de charge au point 1 (<!-- $dH_1$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\M33QliZGWg.svg">) est inférieure à celle moyenne, alors <!-- $dH_1=dH_{moy}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\lrxIBRMv5w.svg">. On fait de même pour le point 2. 
+Puis on pose pour le point entre le point 1 et le point moyen, <!-- $Z_av$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\1JrqRjdgZ8.svg"> égale à l'équation ci-dessous est on impose la perte de charge <!-- $dH_1$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\M33QliZGWg.svg"> égale à celle du point 1 pour obtenir la valeur de <!-- $Z_{am}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\eOcYsZiWNB.svg">.
+
+<!-- $$
+Z_(1/4 av)=\frac{(Z_1av+2Z_{moy})}{3}  ,Z_{\frac{1}{4} am}=Z_{\frac{1}{4} av}+dH_1
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\OXd2x3cC44.svg"></div>
+
+On procède de la même manière pour le point entre le point 2 et le point moyen et on obtient:
+
+<!-- $$
+Z_{\frac{3}{4} av}=\frac{(Z_{2av}+2Z_{moy})}{3}, Z_{\frac{3}{4} am}=Z_{\frac{3}{4} av}+dH_2
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\tax728xx4X.svg"></div>
+
+Il faut cependant noter que cette méthode ne fait qu'accentuer la raideur de la courbe. Par conséquent si la discrétisation est très fine l'accentuation peut être faible ou inexistante.
+
+
+### 4.3.2. Seuils
+La couche '**weirs**' contient sous forme de points les seuils.
+Sur la couche '**weirs**', basculer en mode édition, cliquer sur « ajouter une entité », puis cliquer sur la carte pour ajouter un point à chaque seuil.
+Compléter. Exemple de la copie d'écran ci-dessous : **Weir law** (loi de seuil) avec une cote de crête un coefficient de débit, une épaisseur (fin ou épais) et une cote de rupture.
+
+![weirs1.png](images/windows/weirs1.png)
+
+Désactiver le mode édition pour enregistrer les modifications.
+- Seuil sans profil associé (type '**Weir law**')
+
+Dans ce cas, la largeur associée au seuil est implicite. C'est la largeur dans le profil amont située dans le lit mineur et dont la cote est inférieure à la cote du seuil.
+
+Toute l'eau transite par le seuil, y compris le débit lit majeur. En cas de forte crue cela crée donc artificiellement un rétrécissement.
+
+- Seuil avec profil de crête associé (type '**Geometric weir (Crest profile)**')
+
+---
+
+:bulb: **Conseils :**
+<ul>
+
+_Il est donc conseillé de créer un profil désactivé (juste en amont) avec le même nom que le seuil. La géométrie explicite de ce profil sera alors prise en compte (en particulier en lit majeur)._
+
+_Il est également conseillé d'avoir profil en amont du pont et en aval du pont à une distance d'environ la largeur du lit mineur._
+
+_Pour les secteurs fortement influencés par les seuils, les coefficients de seuil (champs **flowratecoeff**) peuvent permettre de caler les hauteurs simulées de manière prépondérante par rapport aux coefficients de Strickler._
+
+</ul>
+
+---
+
+![seuil1.png](images/notice_LIDO_CETMEF_2020/seuil1.png)
+![seuil2.png](images/notice_LIDO_CETMEF_2020/seuil2.png)
 
 
 
+### 4.3.3. Ouvrages
+
+
+Il est possible de définir des ouvrages depuis l'interface.
+
+Cette fonctionnalité permet aux utilisateurs du code Mascaret d'introduire dans leurs modèles des singularités en décrivant ces dernières avec des grandeurs géométriques.
+
+Le plugin effectue un prétraitement spécifique qui a pour tâche de convertir la description géométrique de la singularité en une « loi de débitance » compatible avec le formalisme existant actuellement dans Mascaret ([§ 4.3](4.3. Singularités)).
+
+Il y a deux façons décrire ci-dessous pour ajouter un ouvrage à un profil :
+- à travers l'édition des profils
+- à travers l'édition des ouvrages avec le bouton « **New** »
+
+Il faut savoir que lorsque l'on choisit un profil à la création de l'ouvrage. Le profil est stocké, c'està-dire qu'il n'est donc pas modifié si le profil change par la suite. Pour prendre en compte des modifications du profil sur l'ouvrage, il faut alors l'éditer et cliquer sur le bouton « **update profile** ».
+
+####  4.3.3.1 Ajout d'un ouvrage
+
+Cliquez sur le bouton ![profil.png](images/icones/profil.png) « **Cross section** »  puis sélectionnez le profil que vous voulez.
+Vous devriez arriver sur la fenêtre d'édition du profil. Pour la création d'un ouvrage, il faut cliquer sur le bouton « **Hydraulic Structure** » .
+
+![gui_profile2.png](images/windows/gui_profile2.png)
+
+Une fenêtre s'ouvre où vous devez préciser le type de structure, son nom et un commentaire (facultatif) :
+
+![ouvrage_1.png](images/windows/ouvrage_1.png)
+
+Pour remplir les caractéristiques de l'ouvrage, il faut cliquer sur le menu « **Structures** » puis sélectionner l'ouvrage dans la liste et cliquer sur « **Edit**». Il restera alors à remplir les informations pour la création de la loi.
+
+##### **Ajout d'un ouvrage à travers l'édition**
+
+Il faut ouvrir le menu « ** Structure** » ![bridge.png](images/icones/bridge.png).
+
+Sur la fenêtre suivante, appuyez sur le bouton « **New** » pour créer un nouvel ouvrage.
+![ouvrage_2.png](images/windows/ouvrage_2.png)
+Il est alors demandé de choisir un profil dans la liste déroulante et de choisir un type de structure.
+
+![ouvrage_3.png](images/windows/ouvrage_3.png)
+
+Lors de la validation, l'interface d'édition permettant de remplir les informations pour la création de la loi d'ouvrage s'ouvre.
+
+####  4.3.3.2 Paramètres de l'ouvrage et construction de la loi
+La fenêtre d'édition est décomposée en 4 parties.
+- La première partie rassemble le choix du nom, l'ajout de commentaire, le choix de la méthode (encadré en jaune ci-dessous) qui dépend du type d'ouvrage et le bouton permettant la mise à jour du profil avec celui actuel (cadre orange ci-dessous), car il garde en mémoire celui de la construction. Cette partie comporte également la case d'activation de l'ouvrage ( encadré en rouge ci-dessous). Notez que la loi est calculée seulement si la case d'activation est cochée. De plus, comme il ne peut y avoir qu'un ouvrage activé par profil, seul le dernier ouvrage activé sera pris en compte. Cette première partie est commune à l'ensemble des types de structure et indépendante du choix de la méthode.
+- La seconde partie ( encadré en bleu ci-dessous) dépend la méthode de calcul de la loi. Il faut entrer les paramètres de l'ouvrage nécessaires au calcul de la méthode.
+- La troisième partie ( encadré en violet, ci-dessous) dépend du type d'ouvrage. Cette partie décrit la géométrie des travées, dalots, buses, ou arches ainsi que leurs nombres. À partir ces informations nous construisons des polygones qui sont utilisés pour le calcul des surfaces des différentes méthodes.
+- La quatrième partie ( encadré en vert ci-dessous) contient les paramètres numériques pour le calcul de la loi comme la discrétisation de celle-ci et ces limitations en termes de hauteur d'eau et/ou de débit (dépend de la méthode de calcul). Cette partie contient également les coefficients paramétriques des lois de seuil (DSeuil), d'orifice (DOrifice) ou de Borda (Dborda).
+
+![ouvrage_4.png](images/windows/ouvrage_4.png)
+
+####  4.3.3.3 Description des types d'ouvrages
