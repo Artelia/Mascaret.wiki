@@ -8,7 +8,7 @@ Elle doit être renseignée en priorité afin de définir les bornes des différ
 
 La couche est de type point. L'emplacement de ces points n'a pas besoin d'être exact, seules les infos contenues dans la table sont utiles.
 
-Sur la couche "extremities", basculer en mode édition, cliquer sur « ajouter une entité », puis cliquer sur la carte pour ajouter un point à chaque extrémité et confluence.
+Sur la couche "**extremities**", basculer en mode édition, cliquer sur « ajouter une entité », puis cliquer sur la carte pour ajouter un point à chaque extrémité et confluence.
 
 ![extremties1.png](images/windows/extremties1.png)
 

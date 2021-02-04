@@ -128,7 +128,7 @@ A la fin, pensez à mettre à jour les bases de données de modèles fabriqués 
     - Sélectionner le modèle que vous souhaitez mettre à jour, a priori celui qui vient d'être créé (il sera écrasé par le modèle importé).
     - Cliquer droit sur le modèle dans la rubrique Schéma puis cliquer sur "**Restore**"
     ![postgres_import2.png](images/windows/postgres_import2.png)
-    - Onglet ‘General' :
+    - Onglet 'General' :
         - Format : "**Custom or tar**"
         - Filename : choisir le fichier en "**.sql**" ou "**.backup**" à restaurer
         - Role name : saisir le user d'authentification métier (s'il existe) au serveur postgres. Exemple : "mascaret" (sinon "postgres", qui est le user qui a tous les droits)
