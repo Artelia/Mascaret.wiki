@@ -347,3 +347,134 @@ La fenêtre d'édition est décomposée en 4 parties.
 ![ouvrage_4.png](images/windows/ouvrage_4.png)
 
 ####  4.3.3.3 Description des types d'ouvrages
+
+Cette partie décrit les différents types d'ouvrage implémentés dans le plugin. Notez que chaque ouvrage est attaché à un « profil en travers » ce qui permet de définir entre autre la cote du fond et la section sous l'ouvrage pour le calcul des lois de débitance.
+D'une manière générale, la partie du débit qui est susceptible de passer par surverse au niveau de l'ouvrage est toujours considérée comme suivant une loi de seuil.
+
+##### **Pont Cadre**
+
+Le pont cadre (voir ci-dessous) est un pont composé d'un tablier et de travées rectangulaires que nous considérons de même hauteur et qui sont séparées par des piles qui sont également considérées de même forme et de même largeur.
+
+![pont_cadre.png](images/others/pont_cadre.png)
+
+Les informations pour décrire le pont sont :
+- l'abscisse du pied de la culée
+- la cote du haut du tablier (au-delà de laquelle il y aura une surverse par-dessus l'ouvrage)
+- l'épaisseur du tablier
+- le nombre de travées ou le nombre de piles
+- la largeur de chaque travée
+- la largeur des piles
+
+Les quatre méthodes de calcul des lois de perte de charges qui sont disponibles pour ce type d'ouvrage, sont :
+- Perte de charge selon les abaques de Bradley version 1978
+- Perte de charge selon les abaques de Bradley version 1972
+- Loi d'orifice
+- Perte de charge « à la Borda » 
+
+On notera que seul ce type de pont a pour méthode de calcul la méthode de Bradley (version 72 et
+78).
+
+D'ailleurs, des informations complémentaires sont demandées dans le cadre des méthodes de Bradley:
+- la forme de la culée
+- la forme des piles et leur longueur
+- Le biais de l'ouvrage
+- La prise en compte de biais de la culée ou/et les piles
+
+##### **Pont arche**
+Le pont arche est composé de travées dont la partie haute est constituée d'une arche semi-circulaire ou semi-elliptique positionnées sous le tablier. Pour ce type de pont, la largeur des piles est la même pour l'ensemble des piles.
+
+Les informations demandées pour permettre la construction géométrique sont :
+- l'abscisse du pied de la culée ;
+- la cote du haut du tablier du pont (au-delà de laquelle il y aura une surverse par-dessus l'ouvrage) ;
+- le nombre de travées ou le nombre de piles ;
+- la largeur des piles ;
+- la largeur de chaque travée ;
+- La description de l'arche :
+  - la cote du sommet des piles, Zp. Pour cela, on a𝑖𝑙𝑒
+  - la cote maximale de l'arche, <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg">) peut donc s'écrire de la forme suivant𝑥𝐴𝑟 le rapport de la charge avale sur la charge amont : r=H𝑐 est la largeur caractéristique.ℎ (à renseigner seulement dans le cas où l'arche a une forme semi-elliptique)
+
+![pont_arch.png](images/others/pont_arch.png)
+
+
+Les arches sont décrites par une forme soit d'ellipse soit de demi-cercle. Dans les deux cas, il faudra préciser la cote du sommet des piles de pont où l'arche commence (Cette cote de sommet est prise identique de chaque côté de l'arche).
+
+Lorsque la forme est un demi-cercle, la construction de l'arche est assez simple. Un demi-cercle est donc tracé à partir de la cote du sommet des piles avec un rayon faisant la moitié de la largeur de la travée.
+
+![pont_arch2.png](images/others/pont_arch2.png)
+
+
+Dans le cadre d'une forme elliptique, l'ellipse démarre à la cote du sommet des piles, puis atteint la
+cote maximale (qui doit bien sûr être inférieur à la cote du tablier).
+
+Sur la ci-dessus, nous pouvons voir que l'ellipse est formée de deux rayons l'un nommé a et l'autre nommé b. Le rayon b est calculé avec la cote du sommet des piles (<!-- $Z_{pile}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xCsi2EsiWI.svg">) et la cote maximale (donnée <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg">). Il est consiédé comme deux fois la disatnce entre la cote maximale et la cote du sommet de la pile, soit b est égale à :
+
+<!-- $$
+b = 2 * (Z_{max Arch} - Z_{pile})
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\ifY1nNRjc3.svg"></div>
+
+Notez que <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg"> doit toujours être supérieur à <!-- $Z_{pile}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xCsi2EsiWI.svg">.
+
+Le rayon a est calculé à travers l'équation de l'ellipse. L'équation pour un point P quelconque de coordonnée (x,z) sur l'ellipse de centre O <!-- $(x_o,z_o)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\7vJr821tK8.svg"> peut s'écrire de la façon suivante:
+
+<!-- $$
+\frac{(x-x_o )^2}{a^2} +\frac{(z-z_o )^2}{b^2} =1
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\7O9l9R9ATr.svg"></div>
+
+On a alors a qui s'écrit :
+
+<!-- $$
+a=\sqrt{\frac{(x-x_o )^2}{(1-\frac{(z-z_o )^2}{b^2}}}
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\An3TqVpORY.svg"></div>
+
+Les coordonnées du point O <!-- $(x_o,z_o)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\7vJr821tK8.svg"> sont définie de la manière suivante :
+
+<!-- $$
+x_o=X_{trav}+\frac{L_{trav}}{2},  z_o=Z_{max Arch}-b
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\GhJ024lXCC.svg"></div>
+
+Où <!-- $L_{trav}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\ulvqFBbK5p.svg"> est la largeur de la travée, <!-- $X_{trav}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xsqxS8G01y.svg"> est l'abscisse du début de la travée.
+
+En prenant le P à la position <!-- $(X_{trav}, Z_{pile})$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Q0btH8hi5q.svg">,  il est donc possible de calculé les rayons a et b. A partir de ces rayons, l'ellipse est construite puis elle est découpée pour garder l'arc d'intérêt.
+
+Pour ce type d'ouvrage, seules deux méthodes de calcul de la perte de charge sont disponibles :
+- Loi d'orifice
+- Perte de charge « à la Borda »
+
+##### **Dalot**
+L'ouvrage de type dalot est un ouvrage composé de travées rectangulaires pouvant avoir des cotes de radier de hauteurs différentes. Pour ce type de pont, l'écart entre deux travées (que l'on considère ici un peu abusivement comme des piles) peut avoir des largeurs variables.
+
+Les informations demandées pour la géométrie de l'ouvrage sont :
+- l'abscisse du pied de la culée ;
+- la cote du haut du tablier du pont (au-delà de laquelle il y aura une surverse par-dessus l'ouvrage) ;
+- le nombre de travées ou le nombre de piles ;
+- les largeurs des piles ;
+- la largeur, la hauteur et la cote du radier pour chaque travée ;
+
+Pour ce type d'ouvrage, les deux méthodes de calcul de la perte de charge disponibles sont :
+- Loi d'orifice
+- Perte de charge « à la Borda »
+
+![pont_dalot.png](images/others/pont_dalot.png)
+
+##### **Buse**
+
+L'ouvrage de type buse est un ouvrage composé d'ouvertures circulaires pouvant être positionnées à une abscisse et à une cote de radier donnée.
+
+![pont_buse.png](images/others/pont_buse.png)
+
+Ainsi, les informations demandées pour la géométrie de l'ouvrage sont :
+- la cote du haut du tablier du pont (au-delà de laquelle il y aura une surverse par-dessus l'ouvrage) ;
+- le nombre d'ouvertures;
+- le diamètre, l'abscisse et la cote du radier de chaque ouverture ;
+
+Comme pour le Dalot, les deux méthodes de calcul de la perte de charge disponibles sont :
+- Loi d'orifice
+- Perte de charge « à la Borda »
