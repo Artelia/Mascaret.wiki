@@ -35,6 +35,7 @@ Maintenant que la base de données est créée, le plugin peut être installé.
 
 # 4. Installation et paramétrage de QGis :fr:
 Cette installation et paramétrage doit être fait sur tous les postes utilisateurs qui doivent accéder serveur postgres soit installé localement soit accessible à distance et commun à différents utilisateurs.
+
 ---
 
 :warning: **Attention :**

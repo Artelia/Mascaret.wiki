@@ -9,10 +9,18 @@ Type de culées | M
 3 | &ge; 0.3
 
 Pour le coefficient DKe :
-$$0.2 \leq M \leq 1$$
+<!-- $$
+0.2 \leq M \leq 1
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\DJsRruNLzD.svg"></div>
 
 Pour le coefficient DKs :
-$$0.3 \leq M \leq 1$$
+<!-- $$
+0.3 \leq M \leq 1
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\ebSlPSCL2y.svg"></div>
 
 Pour le coefficient  DKp :
 
