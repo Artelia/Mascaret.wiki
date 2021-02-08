@@ -293,9 +293,62 @@ _Pour les secteurs fortement influencés par les seuils, les coefficients de seu
 
 ---
 
-![seuil1.png](images/notice_LIDO_CETMEF_2020/seuil1.png)
-![seuil2.png](images/notice_LIDO_CETMEF_2020/seuil2.png)
+Extrait  du guide notice LIDO (CETMEF Février 2000):
+<blockquote > 
 
+### 8.2.1 Seuil dénoyé
+
+La singularité est définie par la loi <!-- $Z_{amont} = f(Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xXuhChpoOs.svg">, ce qui caractérise un seuil dénoyé, car le niveau aval n'infulence pas le niveau amont. Elle est utilisable autant en régime permanent que nn permanent. Pour ce type type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditions hydrauliques connues au niveau du seuil.
+
+![seuil1.png](images/notice_LIDO_CETMEF_2020/seuil3.png)
+<!-- $$
+Q = Q_d = mL\sqrt{2g} (Z_{amont}- Z_0)^{3/2}
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\BZNr0FyCFa.svg"></div>
+
+m :coefficient de débit
+
+L: Largeur du seuil en mètre
+
+On doit définir pour un débit de référence, une cote amont de référence.
+
+### 8.2.2 Seuil noyé
+La singularité est définie par la loi $Z_{amont} =f(Z_{avl},Q)$, ce qui caractérise un seuil noyé, car le niveau aval influence le niveau amont. Elle est utilisable autant en régime permanent que non permanent.
+
+Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditinos hydrauliques connues, au niveau du seuil.
+
+![seuil4.png](images/notice_LIDO_CETMEF_2020/seuil4.png)
+
+La loi de singularité se détermine en ayant pour un débit de référence (connu) et deux cotes aval de référence (connues), les deux cotes amont correspondantes caracérisant ainsi la loi de singularité.
+
+Deux cas de figure se présentent:
+<ul>
+ <li> <u>On est en régime d'écoulement dénoyé et on passe en écoulement noyé, on applique alors la formule:</u><br>
+
+<!-- $Q= Q_d$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\oDym7Th3f4.svg"> vu précédement, puis lorsque le régime pass en noyé, dès que <!-- $R= ( \frac{Z_{aval}-Z_0}{Z_{amont}-Z_0}  ) R_0$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\YgZgT8tSDT.svg">, on obtient <!-- $Q=Q_n=CQ_d$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\PZUppPWNio.svg"> avec la fonction parabolique:
+
+<!-- $$
+k(R) = -25 R^2 + 40 R -15
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\BsfvExUX5s.svg"></div>
+
+<!-- $$
+ k(1)=0 \quad k(R_0)=1
+$$ --> 
+
+<div align="center"><img style="background: white;" src="svg\zUn33wBvKz.svg"></div>
+
+où <!-- $R_0 = 0.8$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\8bXJYvAbmR.svg"> dans la version de LIDO
+</li>
+<li> <u>On est en régime d'écoulement noyé et on applique la formule :</u><br>
+<!-- $Q=Q_n=CQ_d$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\PZUppPWNio.svg">
+ avec C : coefficient noyé/dénoyé tel que <!-- $C= ( \frac{Z_{aval}-Z_0}{Z_{amont}-Z_0}  )$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\pxd1bwREAc.svg"> 
+ et k à définir grâce à la formule au-dessus.
+</li>
+
+</blockquote>
 
 
 ### 4.3.3. Ouvrages
@@ -479,3 +532,155 @@ Ainsi, les informations demandées pour la géométrie de l'ouvrage sont :
 Comme pour le Dalot, les deux méthodes de calcul de la perte de charge disponibles sont :
 - Loi d'orifice
 - Perte de charge « à la Borda »
+
+
+### 4.3.4 Ouvrage mobile
+Dans cette partie, on se concentre sur les ouvrages mobiles, l'implémentation des paramètres et leur prise en compte à travers l'application avec l'utilisation des API de Mascaret.
+
+#### 4.3.4.1	Description de la régulation
+
+Il y a deux types d'informations à récupérer, celles liées à la description de la partie mobile de l'ouvrage et celles liées à la régulation à proprement parlé.
+
+Ces informations sur l'ouvrage sont :
+-	La partie mobile ; le radier pour un seuil ou par le sommet de l'ouverture de l'ouvrage pour une vanne levante par exemple (c'est-à-dire soit une fermeture de la vanne par le bas ou soit par le haut).
+-	La vitesse de mouvement de cette partie mobile. Par défaut la vitesse sera très grande pour pouvoir se déplacé en un pas de temps de simulation 
+-	La butée qui sera la cote à ne pas dépasser lors du mouvement
+-	L'incrément de mouvement qui précisera le déplacement maximum à chaque pas de temps de régulation. Cela correspond à un « cran » d'ouverture ou de fermeture de la vanne.
+	
+Les informations liées à la régulation, quant à elles, sont :
+-	Le pas de temps de la régulation qui doit être supérieur et ou égal au pas de temps de calcul.
+-	La variable de régulation (la cote ou le débit)
+-	La valeur de régulation
+-	La tolérance possible à cette valeur
+-	Les informations sur le point de contrôle de cette régulation :
+-	L'abscisse du point de contrôle
+-	Le bief du point de contrôle
+-	La localisation du point par rapport à l'ouvrage (aval ou amont). Cette information permet de déterminer si la vanne s'ouvre ou se ferme. 
+
+#### 4.3.4.2	Etape de régulation
+Lorsque le pas de temps de régulation est atteint, la valeur au point de contrôle est récupérée.
+
+Si la différence entre cette valeur et celle de la régulation est inférieur à la tolérance alors le calcul continue jusqu'au pas de temps de régulation suivant.
+
+Dans le cas contraire, un mouvement de la partie mobile de l'ouvrage doit être effectué. Le déplacement possible entre deux pas de temps de simulation est calculé en fonction de la vitesse de mouvement de l'ouvrage, et de ses contraintes comme la butée.
+
+Si ce déplacement est supérieur à l'incrément de mouvement alors l'ouvrage se déplace de la valeur de l'incrément. Les ouvertures (ou travées) de l'ouvrage sont alors recalculées avant de mettre à jour la loi d'ouvrage qui est actualisé dans le modèle avec l'utilisation des API mascaret. Enfin les itérations en temps continuent jusqu'au pas de régulation suivant.
+
+Si le déplacement est inférieur à l'incrément, il faudra alors plusieurs pas de temps pour atteindre l'incrément. A chaque pas de temps, les ouvertures sont recalculées ainsi que les lois d'ouvrage. Lorsque la somme des déplacements atteint la valeur de l'incrément de mouvement, plus rien ne se passe jusqu'au prochain pas de régulation.
+
+Il faut noter que le déplacement reste contraint par la butée ou sa limite d'ouverture. Par exemple, il n'y a pas de mouvement si la vanne essaie de se fermer et que la buté est déjà atteinte ou encore qu'elle essaie de s'ouvrir quand la vanne est à la cote de radier de l'ouvrage.
+
+Il faut noter également que si le déplacement au pas de régulation suivant n'est pas fini, alors le déplacement qui restait à faire sera ignoré.
+
+Enfin, les conditions de fermeture ou d'ouverture de la vanne sont définies à partir de la variable de régulation (<!-- $H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\HJaqRjjAdi.svg"> cote de régulation ou $Q_{reg}$ débit de régulation), sa valeur, et sa position. Les conditions sont les suivantes :
+- Pour la variable cote de valeur H (<!-- $H_{aval}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\wikM7hwWOm.svg"> et <!-- $H_{amont}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\l1IviOjslq.svg"> sont les valeurs respectivement pour un point en position aval et amont) :
+  - Si <!-- $H_{amont}<H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\TiJ8b8vA1D.svg"> ou  <!-- $H_{aval}>H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\ZycGJi8rZQ.svg"> alors la vanne se ferme
+  - Si <!-- $H_{aval}<H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\29d5bUSeMT.svg"> ou  <!-- $H_{amont}>H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\4TiaRBfumF.svg"> alors la vanne s'ouvre
+- Pour la variable débit de valeur Q (<!-- $Q_{aval}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\hmjW0SP0Px.svg"> sont les valeurs pour un point en position aval et amont de l'ouvrage) :
+  - Si  <!-- $Q_{aval}>Q_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\FeOIVC8vQh.svg"> alors la vanne se ferme
+  - Si <!-- $Q_{aval}<Q_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\rHutJ1BgFe.svg"> alors la vanne s'ouvre
+  
+#### 4.3.4.3 Paramètre d'ouvrage mobile
+Avant toute chose, il faut cocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation.
+
+![run2.png](images/windows/run2.png)
+
+Dans le cas où le type de loi d'ouvrage permet l'utilisation de partie mobile (loi de type borda, ou loi d'orifice), une case d'activation ajoutant la possibilité d'utilisation d'une vanne mobile est cochable (voir figure ci-dessous).
+
+![struct_mob1.png](images/windows/struct_mob1.png)
+
+Après que la case soit cochée, le bouton « **Paramètre Vanne** » devrait pouvoir être accessible. En cliquant dessus, vous ouvrirez une fenêtre dans laquelle il faudra rentrer les paramètres de la vanne mobile.
+
+![struct_mob2.png](images/windows/struct_mob2.png)
+
+Les paramètres sont décomposés en deux familles, les paramètres liés à la vanne et ceux de la régulation.
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Lorsque les paramètres de régulation seront complétés, il faudra faire attention que le pas de temps de régulation soit supérieur et ou égal au pas de temps de calcul._
+
+_Il conviendra également de s'assurer que le pas de temps de régulation est au moins égal au temps nécessaire pour déplacer la partie mobile de l'ouvrage d'un incrément de mouvement selon la vitesse de manœuvre de l'ouvrage car si non le mouvement sera inférieur à l'incrément de mouvement._
+
+</ul>
+
+---
+
+### 4.3.5	Seuil Mobile
+L'objet du développement réalisé est de pouvoir manœuvrer des seuils mobiles ou barrages, décrits sous forme « Crête de seuil – Coefficient de débit », avec Mascaret.
+
+#### 4.3.5.1	Description des méthodes 
+Le code source de Mascaret a donc été modifié pour prendre en compte la manœuvre des barrages selon deux méthodes :
+-	Méthode 1 : on décrit la manœuvre de la crête du seuil en fonction de temps. Cela permet de reproduire les manœuvres d'un barrage enregistrées par un automate ou dans un cahier de consignes lors d'une crue passée.
+-	Méthode 2 : le barrage est manœuvré pour tenir une côte d'exploitation amont qui sera en général la retenue normale du barrage.
+
+Ces méthodes ne permettent pas de gérer les vannes séparément.
+
+---
+
+:warning: **Attention :**
+<ul>
+_Il faut noter qu'il y a une limite de de 500 seuil mobile ou barrages et que la méthode 1 permet d'avoir que 500 point pour décrire la crête du seuil en fonction de temps._
+
+</ul>
+
+---
+
+#### 4.3.5.2	Paramètre du seuil mobile
+
+Avant toute chose, il faut décocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation, car l'utilisation de seuil mobile n'est pas compatible avec le lancement avec API.
+  
+![run3.png](images/windows/run3.png)
+
+- Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» [c.f. § 4.3.2 ](#432-Seuils).
+
+- Par la suit, vous pouvez trouver le menu sous **Tools> Movable Dam** pour que le seuil soit consideré comme mobile.
+
+ ![struct_mob3.png](images/windows/struct_mob3.png)
+
+- Sélectionner un seuil pour pouvoir choisir entre les deux méthodes calcul à disposition. La sélection devrait se surligner en bleu comme dans la Figure ci-desssous.
+ 
+![struct_mob4.png](images/windows/struct_mob4.png)
+
+- Après avoir choisi la méthode, il faut cliquer sur '**Edit**' pour pouvoir éditer les paramètres. 
+
+Notez enfin qu'il faut cocher la case pour activer le seuil mobile dans les calculs.
+
+##### **Méthode 1**
+Cette méthode impose le déplacement de la cote de crête du seuil. 
+Il est possible dans le GUI (Figure 21):
+-	d'ajouter ou de supprimer les lignes avec les boutons **Add Line** et **Delete Line**
+
+-	de nettoyer les données du tableau avec le bouton **Clear data**
+-	d'importer un fichier CSV de données avec le bouton **Import** :  
+    -	Dans le fichier importé, si le premier caractère de la ligne est « # », alors la ligne est considéré comme un commentaire et sera ignorée.
+    -	Le CSV doit utiliser le séparateur « ; » pour ces colonnes de la manière suivant :
+```
+      Time0 ; cote0
+      Time1 ;  cote1
+      … 
+
+```      
+
+Puis cliquer sur **OK** pour valider les modifications.
+
+![struct_mob5.png](images/windows/struct_mob5.png)
+
+##### **Méthode 2**
+
+Cette fois-ci le seuil mobile sera géré pour maintenir une cote d'exploitation en amont.
+
+Les données à renseigner sont :
+-	la cote d'exploitation (Zregulation)
+-	les cotes basse (Zbas) et haute(Zhaut)  du seuil mobile
+-	les vitesses d'abaissement (Vabaissement) et de remontée(Vrehaussement)  
+
+Il n'y a pas besoin de renseigner l'emplacement de la cote à respecter, Mascaret prend automatiquement la cote dans la section de calcul immédiatement en amont du seuil.
+
+La régulation est faite à ± 5 cm.
+
+![struct_mob6.png](images/windows/struct_mob6.png)
+
+Enfin n'oubliez pas de cliquer sur **OK** pour valider les modifications.
