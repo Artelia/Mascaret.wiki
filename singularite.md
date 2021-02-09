@@ -287,7 +287,7 @@ _Il est donc conseillé de créer un profil désactivé (juste en amont) avec le
 
 _Il est également conseillé d'avoir profil en amont du pont et en aval du pont à une distance d'environ la largeur du lit mineur._
 
-_Pour les secteurs fortement influencés par les seuils, les coefficients de seuil (champs **flowratecoeff**) peuvent permettre de caler les hauteurs simulées de manière prépondérante par rapport aux coefficients de Strickler._
+_Pour les secteurs fortement influencés par les seuils, les coefficients de seuil (champs '**flowratecoeff**') peuvent permettre de caler les hauteurs simulées de manière prépondérante par rapport aux coefficients de Strickler._
 
 </ul>
 
@@ -314,7 +314,7 @@ L: Largeur du seuil en mètre
 On doit définir pour un débit de référence, une cote amont de référence.
 
 ### 8.2.2 Seuil noyé
-La singularité est définie par la loi $Z_{amont} =f(Z_{avl},Q)$, ce qui caractérise un seuil noyé, car le niveau aval influence le niveau amont. Elle est utilisable autant en régime permanent que non permanent.
+La singularité est définie par la loi <!-- $Z_{amont} =f(Z_{aval},Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\XxjqijrCfT.svg">, ce qui caractérise un seuil noyé, car le niveau aval influence le niveau amont. Elle est utilisable autant en régime permanent que non permanent.
 
 Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditinos hydrauliques connues, au niveau du seuil.
 
@@ -358,7 +358,7 @@ Il est possible de définir des ouvrages depuis l'interface.
 
 Cette fonctionnalité permet aux utilisateurs du code Mascaret d'introduire dans leurs modèles des singularités en décrivant ces dernières avec des grandeurs géométriques.
 
-Le plugin effectue un prétraitement spécifique qui a pour tâche de convertir la description géométrique de la singularité en une « loi de débitance » compatible avec le formalisme existant actuellement dans Mascaret ([§ 4.3](4.3. Singularités)).
+Le plugin effectue un prétraitement spécifique qui a pour tâche de convertir la description géométrique de la singularité en une « loi de débitance » compatible avec le formalisme existant actuellement dans Mascaret (voir [§ 4.3](#43-Singularités)).
 
 Il y a deux façons décrire ci-dessous pour ajouter un ouvrage à un profil :
 - à travers l'édition des profils
@@ -444,8 +444,8 @@ Les informations demandées pour permettre la construction géométrique sont :
 - la largeur des piles ;
 - la largeur de chaque travée ;
 - La description de l'arche :
-  - la cote du sommet des piles, Zp. Pour cela, on a𝑖𝑙𝑒
-  - la cote maximale de l'arche, <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg">) peut donc s'écrire de la forme suivant𝑥𝐴𝑟 le rapport de la charge avale sur la charge amont : r=H𝑐 est la largeur caractéristique.ℎ (à renseigner seulement dans le cas où l'arche a une forme semi-elliptique)
+  - la cote du sommet des piles, <!-- $Z_{pile}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xCsi2EsiWI.svg">. 
+  - la cote maximale de l'arche, <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg">) (à renseigner seulement dans le cas où l'arche a une forme semi-elliptique)
 
 ![pont_arch.png](images/others/pont_arch.png)
 
@@ -460,7 +460,7 @@ Lorsque la forme est un demi-cercle, la construction de l'arche est assez simple
 Dans le cadre d'une forme elliptique, l'ellipse démarre à la cote du sommet des piles, puis atteint la
 cote maximale (qui doit bien sûr être inférieur à la cote du tablier).
 
-Sur la ci-dessus, nous pouvons voir que l'ellipse est formée de deux rayons l'un nommé a et l'autre nommé b. Le rayon b est calculé avec la cote du sommet des piles (<!-- $Z_{pile}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xCsi2EsiWI.svg">) et la cote maximale (donnée <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg">). Il est consiédé comme deux fois la disatnce entre la cote maximale et la cote du sommet de la pile, soit b est égale à :
+Sur la figure ci-dessus, nous pouvons voir que l'ellipse est formée de deux rayons l'un nommé a et l'autre nommé b. Le rayon b est calculé avec la cote du sommet des piles (<!-- $Z_{pile}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xCsi2EsiWI.svg">) et la cote maximale (donnée <!-- $𝑍_{max Arch}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\jJXF8p09Y3.svg">). Il est consiédé comme deux fois la distance entre la cote maximale et la cote du sommet de la pile, soit b est égale à :
 
 <!-- $$
 b = 2 * (Z_{max Arch} - Z_{pile})
@@ -572,7 +572,7 @@ Il faut noter que le déplacement reste contraint par la butée ou sa limite d'o
 
 Il faut noter également que si le déplacement au pas de régulation suivant n'est pas fini, alors le déplacement qui restait à faire sera ignoré.
 
-Enfin, les conditions de fermeture ou d'ouverture de la vanne sont définies à partir de la variable de régulation (<!-- $H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\HJaqRjjAdi.svg"> cote de régulation ou $Q_{reg}$ débit de régulation), sa valeur, et sa position. Les conditions sont les suivantes :
+Enfin, les conditions de fermeture ou d'ouverture de la vanne sont définies à partir de la variable de régulation (<!-- $H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\HJaqRjjAdi.svg"> cote de régulation ou <!-- $Q_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\ZNVKiaSzfb.svg"> débit de régulation), sa valeur, et sa position. Les conditions sont les suivantes :
 - Pour la variable cote de valeur H (<!-- $H_{aval}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\wikM7hwWOm.svg"> et <!-- $H_{amont}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\l1IviOjslq.svg"> sont les valeurs respectivement pour un point en position aval et amont) :
   - Si <!-- $H_{amont}<H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\TiJ8b8vA1D.svg"> ou  <!-- $H_{aval}>H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\ZycGJi8rZQ.svg"> alors la vanne se ferme
   - Si <!-- $H_{aval}<H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\29d5bUSeMT.svg"> ou  <!-- $H_{amont}>H_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\4TiaRBfumF.svg"> alors la vanne s'ouvre
@@ -622,6 +622,7 @@ Ces méthodes ne permettent pas de gérer les vannes séparément.
 
 :warning: **Attention :**
 <ul>
+
 _Il faut noter qu'il y a une limite de de 500 seuil mobile ou barrages et que la méthode 1 permet d'avoir que 500 point pour décrire la crête du seuil en fonction de temps._
 
 </ul>
@@ -634,7 +635,7 @@ Avant toute chose, il faut décocher dans les **Help > Setting > Options** l'uti
   
 ![run3.png](images/windows/run3.png)
 
-- Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» [c.f. § 4.3.2 ](#432-Seuils).
+- Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» , voir [§ 4.3.2 ](#432-Seuils).
 
 - Par la suit, vous pouvez trouver le menu sous **Tools> Movable Dam** pour que le seuil soit consideré comme mobile.
 
