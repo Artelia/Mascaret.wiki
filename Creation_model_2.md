@@ -16,21 +16,21 @@ Les casiers sont pris en compte dans les calculs si le paramètre '**Presence of
 
 Il est également possible d'activer ou de désactiver les liaisons et les casiers pour tester leur influence. Attention à rester cohérent lors des désactivations : les liaisons ne sont pas désactivées automatiquement lorsqu'on désactive un casier.
 
-### 4.5.1 Couche Basins
-#### 4.5.1.1 Création d'un casier
+### 4.5.1. Couche Basins
+#### 4.5.1.1. Création d'un casier
 - Sélectionner la couche Basin et basculer en mode édition
 - Ajouter une entité
 
 ![casier3.png](images/windows/casier3.png)
 
-#### 4.5.1.2 Saisie d'un casier
+#### 4.5.1.2. Saisie d'un casier
 Le casier est décrit par une loi hauteur – surface – volume. Chacun de ces paramètres doit être saisi sous forme d'une série régulière de nombres entiers séparés d'un espace. En particulier, l'écart entre les hauteurs doit être constant (ex : 1m).
 
 La loi surface - volume peut être saisie à la main :
 
 ![casier4.png](images/windows/casier4.png)
 
-#### 4.5.1.3 Génération de la loi surface – volume
+#### 4.5.1.3. Génération de la loi surface – volume
 
 La loi surface - volume peut également être générée automatiquement si un MNT décrivant ces casiers est chargé dans le projet. Les paramètres hauteur – surface - volume des casiers sélectionnés sont alors calculés tous les mètres à partir du point bas du casier.
 - Charger le MNT dans le projet et le renommer DEM_basins.
@@ -66,8 +66,8 @@ A l'exécution de l'action, les messages suivants peuvent apparaître dans la fe
 
 Il est possible de vérifier la loi surface volume ainsi générée pour un casier. En découpant au préalable le MNT sur le casier, l'algorithme **Grass7 r.lake.layer** permet de calculer la surface et le volume occupées par un lac dans le casier à une hauteur donnée. La loi surface volume du plugin mascaret et l'algorithme **r.lake.layer** s'accordent ainsi généralement à 0.1 % près.
 
-### 4.5.2 Couche Links
-#### 4.5.2.1 Création d'une liaison casiers-casiers et casiers-biefs
+### 4.5.2. Couche Links
+#### 4.5.2.1. Création d'une liaison casiers-casiers et casiers-biefs
 - Configurer les options d'accrochage dans le menu Préférences.
 
 ![casier12.png](images/windows/casier12.png)
@@ -76,7 +76,7 @@ Il est possible de vérifier la loi surface volume ainsi générée pour un casi
 
 ![casier13.png](images/windows/casier13.png)
 
-#### 4.5.2.2 Saisie d'une liaison
+#### 4.5.2.2. Saisie d'une liaison
 
 Le premier onglet concerne les informations générales de la liaison. Toutes ces informations doivent être saisies à l'exception de l'abscisse calculée automatiquement et du numéro de casier de fin de liaison s'il s'agit d'une liaison casier – bief.
 
@@ -86,7 +86,7 @@ Les onglets suivants concernent le type de liaison choisie : respectivement seui
 
 ![casier15.png](images/windows/casier15.png)
 
-### 4.5.3 Désactivation de casiers et liaisons
+### 4.5.3. Désactivation de casiers et liaisons
 
 Pour déterminer l'influence d'un ou plusieurs casiers sur la dynamique de crue, il est possible de les désactiver en fixant l'attribut active à False. Les liaisons associées doivent également être désactivées.
 
@@ -96,7 +96,7 @@ Ces casiers et liaisons désactivées n'apparaissent alors plus dans la zone d'i
 
 ![casier17.png](images/windows/casier17.png)
 
-### 4.6 Sortie
+### 4.6. Sortie
 Dans Mascaret, deux possibilités pour les sorties de résultats (voir [§ 4.9](#49-Paramètres-de-calcul)) :
 - l'ensemble des points de calcul
 - des points définis par l'opérateur
@@ -107,16 +107,16 @@ L'emplacement doit être très précis : l'abscisse du point doit correspondre e
 Le code correspond au code site hydro.
 Le champ '**zéro**' (zéro d'échelle de la station hydro en m NGF) permet de faire la correspondance entre les observations en cote locale et le modèle en NGF.
 
-## 4.7 Lois et observations
+## 4.7. Lois et observations
 Dans le plugin, deux possibilités pour définir les lois.
-### 4.7.1 La table '**laws**'
+### 4.7.1. La table '**laws**'
 - Pour conserver le fonctionnement avec Fudaa, on peut encore travailler en temps relatif et créer les lois (hydrogrammes, etc...) manuellement pour chaque crue.
     * =>   Mais l'utilisation de la méthode '**event**' est plus pratique
 - Elle sert désormais surtout à définir la courbe de tarage aval le cas échéant
     - Le nom de la loi doit correspondre au nom de l'extrémité à laquelle elle s'applique.
     - Pour que la **courbe de tarage** soit utilisable en événementiel, il faut lui définir des dates de validité. Plusieurs courbes de tarage peuvent être renseignées avec des dates différentes.
 
-### 4.7.2 La table d'Événements ('**events**')
+### 4.7.2. La table d'Événements ('**events**')
 La table '**events**' permet de définir des événements.
 
 ---
@@ -157,7 +157,7 @@ _En cochant run (t comme true dans la colonne de droite), cela active la prise e
 
 ---
 
-### 4.7.3  Observations
+### 4.7.3.  Observations
 
 Le menu des observations ("**obs**" ![lawObs.png](images/icones/lawObs.png)) contient l'ensemble des données mesurées aux stations. Elle permet de comparer les résultats aux observations mais également de créer les fichiers lois pour les différents hydrogrammes et limnigrammes pour les conditions aux limites.
 Le menu se décompose en 4 partie :
@@ -169,7 +169,7 @@ Le menu se décompose en 4 partie :
 ![obs1_fr.png](images/windows/obs1_fr.png)
 
 
-#### 4.7.3.1 Ajout d'observation
+#### 4.7.3.1. Ajout d'observation
 Pour ajouter des obseravation il y a 2 méthodes possible. 
 
 La première est d'utiliser le bouton '**Import**' permettant l'importation à partir d'un fichier.
@@ -209,16 +209,16 @@ _A priori il faut faire débuter les événements un pas de temps après le déb
 ---
 
 
-#### 4.7.3.2 Editer des Observations
+#### 4.7.3.2. Editer des Observations
 Pour editer des observations, il faut choisir la variable à editer si la station à 2 variables a disposition. Puis utiliser le bouton '**Edit H Values**' ou '**Edit Q values**' en fonction du choix de la variables.
 ![obs5.png](images/windows/obs5_fr.png)
 
-#### 4.7.3.3 Suppression
+#### 4.7.3.3. Suppression
 
 Il est possible de supprimer soit la station soit l'une des variables de la station. Ce sont réspéctivement les boutons '**Delete Sation**' et '**Delete H Values**'  ou '**Delete Q values**'.
 
 
-## 4.8 Laisses de crues
+## 4.8. Laisses de crues
 
 Pour la création de laisse de crue, il y a deux méthodes possibles. La première est d'ajouter un point géométrique:
 - Selectionner '**Flood marks**'
@@ -277,7 +277,7 @@ _Avec cette méthode d'ajout, il faut préciser l'abscisse et le numero de branc
 ---
 
 
-## 4.9 Paramètres de calcul
+## 4.9. Paramètres de calcul
 Après avoir rempli ces différentes couches qui permettent de renseigner les conditions géométriques, hydrauliques et limites du modèle, on peut le paramétrer et effectuer des runs.
 Dans le plugin Mascaret, cliquer sur le pictogramme '**Parameters**' ![parameter.png](images/icones/parameter.png) depuis la fenêtre principale.
 
@@ -320,7 +320,7 @@ _En permanent, la logique voudrait que l'on utilise des conditions limites const
 ---
 
 
-## 4.9.1 Option de débordement progressif
+## 4.9.1. Option de débordement progressif
 
 Extrait  du guide notice LIDO (CETMEF Février 2000):
 <blockquote align="center"> 
@@ -362,6 +362,4 @@ Pour information, cette fonctionnalité de déboredement progressif ne semble pa
 NB : L'option _type de débordement progressif en zone de stockage_ fonctionne de la même manière que cette option.
 
 </blockquote>
-
-
 

@@ -276,3 +276,4 @@ _Il est également conseillé d'avoir profil en amont du pont et en aval du pont
 Les pertes de charge à la Borda (automatiques) peuvent permettre de prendre en compte l'effet de la différence entre la hauteur amont et aval.
 
 Il est possible de rajouter un autre perte de charge dans la couche '**hydraulic_head**'.
+

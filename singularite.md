@@ -4,7 +4,7 @@ Pour rappel, dans Mascaret, on appelle singularité toute section de la rivière
 - L'équation dynamique est spécifique à chaque singularité. Elle s'exprime de manière générale sous la forme:<div align="center"><!-- $F(Q, Z_{am}, Z_{av}) = 0. $ --> <img style="transform: translateY(0.1em); background: white;" src="svg\LsZzmUoNqy.svg"> </div>
 F constitue alors la « loi de débitance » de la singularité qui est utilisée dans Mascaret sous forme discrétisée.
 
-### 4.3.1 Description des lois
+### 4.3.1. Description des lois
 Ce chapitre présente les différents types de lois implémentées dans le plugin. Comme expliqué idessus, la « loi de débitance » de la singularité, qui est utilisée dans Mascaret sous forme  discrétisée, est de manière générale sous la forme:<div align="center"><!-- $F(Q, Z_{am}, Z_{av}) = 0. $ --> <img style="transform: translateY(0.1em); background: white;" src="svg\LsZzmUoNqy.svg"> </div>
 
 Par ailleurs, Mascaret impose que pour chaque cote amont, il y a un couple débit, cote aval unique. Et pour chaque débit différent, une même liste de cote aval doit être indiquée.
@@ -15,7 +15,7 @@ Lors de tests menés par Artelia en 2019, il a été remarqué qu'au moment du p
 
 Par la suite, on décrit les différentes lois d'ouvrage implémentés dans le plugin ainsi que la correction apportée pour stabiliser le passage en charge.
 
-#### 4.3.1.1 **Loi de seuil**
+#### 4.3.1.1. **Loi de seuil**
 
 La loi de seuil n'est pas une méthode proposée dans le plugin Mascaret, mais elle est utilisée dans l'ensemble des lois d'ouvrage dès que l'ouvrage est en surverse sur le tablier.
 
@@ -59,7 +59,7 @@ $$ -->
 
 <div align="center"><img style="background: white;" src="svg\MKKxxRGwRv.svg"></div>
 
-#### 4.3.1.2 **Loi d'ouvrage de type orifice**
+#### 4.3.1.2. **Loi d'ouvrage de type orifice**
 La loi d'ouvrage de type orifice utilise deux lois de débitance différentes, la loi d'orifice et la loi de seuil. Cette dernière est décrite précédemment. La loi d'ouvrage de type orifice peut être décomposé en 3 parties :
 1. La première, tant que la charge amont est inférieure à la ( cote haute de l'ouverture ($H_{hole}$). Le débit calculé est celui de la loi de seuil
 2. La seconde, lorsque l'ouvrage est en charge et ne surverse pas. La loi d'orifice est appliquée.
@@ -79,7 +79,7 @@ $$ -->
 <div align="center"><img style="background: white;" src="svg\TQ50hgAFdJ.svg"></div> 
 Où <!-- $c_{fo}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\cfo.svg"> (ou DOrifice) est le coefficient de débit de l'orifice, par défaut égale à 1. <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> est la surface mouillée.
 
-#### 4.3.1.3 **Loi d'ouvrage de type Borda**
+#### 4.3.1.3. **Loi d'ouvrage de type Borda**
 
 La loi d'ouvrage de type Borda utilise également deux lois de débitance différentes, la loi de seuil et la perte de charge « à la Borda ». La loi de seuil est déjà décrite précédemment.
 
@@ -131,7 +131,7 @@ $$ -->
 <div align="center"><img style="background: white;" src="svg\6zTze7EaaE.svg"></div>
 Où  <!-- $c_{fbord}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\sgE8xlVW42.svg"> (ou DBorda) est le coefficient de débit de borda par défaut égale à 1 qui a été ajouté à la formulation de base pour permettre la calibration du modèle.
 
-#### 4.3.1.4	**Loi d'ouvrage de type Bradley**
+#### 4.3.1.4.	**Loi d'ouvrage de type Bradley**
 La loi d'ouvrage de type Bradley est une loi utilisé seulement pour les ouvrages de type pont cadre. Elle est composée de la loi de seuil, la loi d'orifice et la méthode de Bradley. La loi de seuil et la loi d'orifice sont décrites plus haut.
 
 La loi d'ouvrage de type Bradley peut être décomposé également en 3 phases :
@@ -214,7 +214,7 @@ $$ -->
 
 Où <!-- $V_{\alpha}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\isC69QBtFe.svg"> la vitesse au niveau de l'ouvrage, les coefficients <!-- $\alpha_2$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\JmUZciQF29.svg"> et <!-- $\alpha_1$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\oQLyVrcvC4.svg"> sont égaux à 1 car nous considérons la vitesse moyenne répartie uniformément dans notre modélisation.
 
-#### 4.3.1.5  **Traitement du passage en charge**
+#### 4.3.1.5.  **Traitement du passage en charge**
 
 Lors des tests d'Artelia en 2019, il a pu être noté une divergence du débit lorsqu'il y avait un changement de loi au moment du passage en charge de l'ouvrage. Pour pallier à ce problème, la loi a été artificiellement raidie lorsqu'on trace la cote amont en fonction de la cote aval à un débit fixé.
 Cela permet d'avoir une transition plus franche lors du changement de type d'écoulement et stabilise l'évolution du débit lors du passage.
@@ -296,7 +296,7 @@ _Pour les secteurs fortement influencés par les seuils, les coefficients de seu
 Extrait  du guide notice LIDO (CETMEF Février 2000):
 <blockquote > 
 
-### 8.2.1 Seuil dénoyé
+### 8.2.1. Seuil dénoyé
 
 La singularité est définie par la loi <!-- $Z_{amont} = f(Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xXuhChpoOs.svg">, ce qui caractérise un seuil dénoyé, car le niveau aval n'infulence pas le niveau amont. Elle est utilisable autant en régime permanent que nn permanent. Pour ce type type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditions hydrauliques connues au niveau du seuil.
 
@@ -313,7 +313,7 @@ L: Largeur du seuil en mètre
 
 On doit définir pour un débit de référence, une cote amont de référence.
 
-### 8.2.2 Seuil noyé
+### 8.2.2. Seuil noyé
 La singularité est définie par la loi <!-- $Z_{amont} =f(Z_{aval},Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\XxjqijrCfT.svg">, ce qui caractérise un seuil noyé, car le niveau aval influence le niveau amont. Elle est utilisable autant en régime permanent que non permanent.
 
 Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditinos hydrauliques connues, au niveau du seuil.
@@ -351,7 +351,7 @@ où <!-- $R_0 = 0.8$ --> <img style="transform: translateY(0.1em); background: w
 </blockquote>
 
 
-### 4.3.3 Ouvrages
+### 4.3.3. Ouvrages
 
 
 Il est possible de définir des ouvrages depuis l'interface.
@@ -366,7 +366,7 @@ Il y a deux façons décrire ci-dessous pour ajouter un ouvrage à un profil :
 
 Il faut savoir que lorsque l'on choisit un profil à la création de l'ouvrage. Le profil est stocké, c'està-dire qu'il n'est donc pas modifié si le profil change par la suite. Pour prendre en compte des modifications du profil sur l'ouvrage, il faut alors l'éditer et cliquer sur le bouton « **update profile** ».
 
-####  4.3.3.1 Ajout d'un ouvrage
+####  4.3.3.1. Ajout d'un ouvrage
 
 Cliquez sur le bouton ![profil.png](images/icones/profil.png) « **Cross section** »  puis sélectionnez le profil que vous voulez.
 Vous devriez arriver sur la fenêtre d'édition du profil. Pour la création d'un ouvrage, il faut cliquer sur le bouton « **Hydraulic Structure** » .
@@ -391,7 +391,7 @@ Il est alors demandé de choisir un profil dans la liste déroulante et de chois
 
 Lors de la validation, l'interface d'édition permettant de remplir les informations pour la création de la loi d'ouvrage s'ouvre.
 
-####  4.3.3.2 Paramètres de l'ouvrage et construction de la loi
+####  4.3.3.2. Paramètres de l'ouvrage et construction de la loi
 La fenêtre d'édition est décomposée en 4 parties.
 - La première partie rassemble le choix du nom, l'ajout de commentaire, le choix de la méthode (encadré en jaune ci-dessous) qui dépend du type d'ouvrage et le bouton permettant la mise à jour du profil avec celui actuel (cadre orange ci-dessous), car il garde en mémoire celui de la construction. Cette partie comporte également la case d'activation de l'ouvrage ( encadré en rouge ci-dessous). Notez que la loi est calculée seulement si la case d'activation est cochée. De plus, comme il ne peut y avoir qu'un ouvrage activé par profil, seul le dernier ouvrage activé sera pris en compte. Cette première partie est commune à l'ensemble des types de structure et indépendante du choix de la méthode.
 - La seconde partie ( encadré en bleu ci-dessous) dépend la méthode de calcul de la loi. Il faut entrer les paramètres de l'ouvrage nécessaires au calcul de la méthode.
@@ -400,7 +400,7 @@ La fenêtre d'édition est décomposée en 4 parties.
 
 ![ouvrage_4.png](images/windows/ouvrage_4.png)
 
-####  4.3.3.3 Description des types d'ouvrages
+####  4.3.3.3. Description des types d'ouvrages
 
 Cette partie décrit les différents types d'ouvrage implémentés dans le plugin. Notez que chaque ouvrage est attaché à un « profil en travers » ce qui permet de définir entre autre la cote du fond et la section sous l'ouvrage pour le calcul des lois de débitance.
 D'une manière générale, la partie du débit qui est susceptible de passer par surverse au niveau de l'ouvrage est toujours considérée comme suivant une loi de seuil.
@@ -534,10 +534,10 @@ Comme pour le Dalot, les deux méthodes de calcul de la perte de charge disponib
 - Perte de charge « à la Borda »
 
 
-### 4.3.4 Ouvrage mobile
+### 4.3.4. Ouvrage mobile
 Dans cette partie, on se concentre sur les ouvrages mobiles, l'implémentation des paramètres et leur prise en compte à travers l'application avec l'utilisation des API de Mascaret.
 
-#### 4.3.4.1	Description de la régulation
+#### 4.3.4.1.	Description de la régulation
 
 Il y a deux types d'informations à récupérer, celles liées à la description de la partie mobile de l'ouvrage et celles liées à la régulation à proprement parlé.
 
@@ -557,7 +557,7 @@ Les informations liées à la régulation, quant à elles, sont :
 -	Le bief du point de contrôle
 -	La localisation du point par rapport à l'ouvrage (aval ou amont). Cette information permet de déterminer si la vanne s'ouvre ou se ferme. 
 
-#### 4.3.4.2	Etape de régulation
+#### 4.3.4.2.	Etape de régulation
 Lorsque le pas de temps de régulation est atteint, la valeur au point de contrôle est récupérée.
 
 Si la différence entre cette valeur et celle de la régulation est inférieur à la tolérance alors le calcul continue jusqu'au pas de temps de régulation suivant.
@@ -580,7 +580,7 @@ Enfin, les conditions de fermeture ou d'ouverture de la vanne sont définies à 
   - Si  <!-- $Q_{aval}>Q_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\FeOIVC8vQh.svg"> alors la vanne se ferme
   - Si <!-- $Q_{aval}<Q_{reg}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\rHutJ1BgFe.svg"> alors la vanne s'ouvre
   
-#### 4.3.4.3 Paramètre d'ouvrage mobile
+#### 4.3.4.3. Paramètre d'ouvrage mobile
 Avant toute chose, il faut cocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation.
 
 ![run2.png](images/windows/run2.png)
@@ -608,10 +608,10 @@ _Il conviendra également de s'assurer que le pas de temps de régulation est au
 
 ---
 
-### 4.3.5	Seuil Mobile
+### 4.3.5.	Seuil Mobile
 L'objet du développement réalisé est de pouvoir manœuvrer des seuils mobiles ou barrages, décrits sous forme « Crête de seuil – Coefficient de débit », avec Mascaret.
 
-#### 4.3.5.1	Description des méthodes 
+#### 4.3.5.1.	Description des méthodes 
 Le code source de Mascaret a donc été modifié pour prendre en compte la manœuvre des barrages selon deux méthodes :
 -	Méthode 1 : on décrit la manœuvre de la crête du seuil en fonction de temps. Cela permet de reproduire les manœuvres d'un barrage enregistrées par un automate ou dans un cahier de consignes lors d'une crue passée.
 -	Méthode 2 : le barrage est manœuvré pour tenir une côte d'exploitation amont qui sera en général la retenue normale du barrage.
@@ -629,7 +629,7 @@ _Il faut noter qu'il y a une limite de de 500 seuil mobile ou barrages et que la
 
 ---
 
-#### 4.3.5.2	Paramètre du seuil mobile
+#### 4.3.5.2.	Paramètre du seuil mobile
 
 Avant toute chose, il faut décocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation, car l'utilisation de seuil mobile n'est pas compatible avec le lancement avec API.
   
@@ -685,3 +685,4 @@ La régulation est faite à ± 5 cm.
 ![struct_mob6.png](images/windows/struct_mob6.png)
 
 Enfin n'oubliez pas de cliquer sur **OK** pour valider les modifications.
+
