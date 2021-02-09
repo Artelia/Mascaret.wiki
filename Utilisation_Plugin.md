@@ -98,8 +98,9 @@ Pour ouvrir le modèle depuis un autre poste sur lequel le plugin Mascaret est i
 Pour exporter le modèle, il y a deux façons :
 - cliquer sur le bouton ![dbExtractModel.png](images/icones/dbExtractModel.png). Possible si le serveur postgres est en local sur le PC, mais pas s'il est à distance
 - export d'un backup depuis pgAdmin : suivre procédure « **BACKUP dans Pgadmin 4** » cidessous
-    - Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.        Pour cela deux solutions possibles :
-        - depuis le plugin Mascaret ~~cf. 4.5.5~~ Suppression des résultats d'un run
+    - Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.
+    Pour cela deux solutions possibles :
+        - depuis le plugin Mascaret avec le bouton ![croix.png](images/icones/croix.png) (voir [§ 5.7](Calcul_et_exploitation#57-Suppression-des-résultats-d-un-run))
         - vider les valeurs des tables suivantes depuis pgAdmin : _runs_, _results_, _results_sect_,  _results_var_, _run_graph_ et si la base de donnée a était créé avec une ancienne version du plugin, il faut également le faire avec les tables _resultats_, _resultats_basin_ et _resultats_links_
          Pour chaque table, cliquer doit > Truncate> Truncate, OK
 ![postgres_export1.png](images/windows/postgres_export1.png)

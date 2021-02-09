@@ -130,7 +130,8 @@ _A priori il faut faire débuter les événements un pas de temps après le déb
 
 ---
 Dans le plugin, on peut définir des événements (typiquement une crue) et travailler en temps absolu.
-L'ensemble des données d'observations doivent alors être préalablement chargées dans la base. cf. Menu 'observation' décrit au chapitre ~~4.4.9 Paramètres de calcul~~ :
+L'ensemble des données d'observations doivent alors être préalablement chargées dans la base. cf. Menu 'observation' décrit au chapitre [§ 4.7.3](#473-Observations) :
+
 ![param1.png](images/windows/param1.png)
 
 Une fois les données chargées, on fait appel à ses données via des formules ('method', [§ 4.1.1](Creation_model#411Extrémités) et [§ 4.4](#44-Apports-intermédiaires)) qui font le lien entre les données à une station et l'hydrogramme d'entrée. Le code hydro (1 lettre et 7 chiffres pour le moment) de la station sert de clé.

@@ -252,7 +252,7 @@ Extrait  du guide notice LIDO (CETMEF Février 2000):
 ### 4.2.5. Ponts
 Il y a 2 façons de décrire les ponts :
 - description sous la forme d'un profil, en restant en écoulement à surface libre
-- ajout d'un ouvrage sous forme d'une singularité (~~voir 4.4.3.3 Ouvrages (nouveauté)~~), avec un pré-traitement (transparent pour l'utilisateur) qui calcule la loi de l'ouvrage.
+- ajout d'un ouvrage sous forme d'une singularité (voir [§ 4.3.3](#433-Ouvrages)), avec un pré-traitement (transparent pour l'utilisateur) qui calcule la loi de l'ouvrage.
 Les ponts peuvent être décrits dans le profil en travers en utilisant la fente de Preismann.
 
 Extrait  du guide notice LIDO (CETMEF Février 2000):

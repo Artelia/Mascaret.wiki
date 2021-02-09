@@ -351,7 +351,7 @@ où <!-- $R_0 = 0.8$ --> <img style="transform: translateY(0.1em); background: w
 </blockquote>
 
 
-### 4.3.3. Ouvrages
+### 4.3.3 Ouvrages
 
 
 Il est possible de définir des ouvrages depuis l'interface.
