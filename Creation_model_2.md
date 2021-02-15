@@ -279,7 +279,7 @@ _Avec cette méthode d'ajout, il faut préciser l'abscisse et le numero de branc
 
 ## 4.9. Paramètres de calcul
 Après avoir rempli ces différentes couches qui permettent de renseigner les conditions géométriques, hydrauliques et limites du modèle, on peut le paramétrer et effectuer des runs.
-Dans le plugin Mascaret, cliquer sur le pictogramme '**Parameters**' ![parameter.png](images/icones/parameter.png) depuis la fenêtre principale.
+Dans le plugin Mascaret, **cliquez** sur le pictogramme '**Parameters**' ![parameter.png](images/icones/parameter.png) depuis la fenêtre principale.
 
 ![bar_tools_param.png](images/windows/bar_tools_param.png)
 
@@ -322,7 +322,7 @@ _En permanent, la logique voudrait que l'on utilise des conditions limites const
 
 ## 4.9.1. Option de débordement progressif
 
-Extrait  du guide notice LIDO (CETMEF Février 2000):
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
 <blockquote align="center"> 
 
 L'option _Type de débordement progressif en lit majeur_ permet de considérer qu'il n'y a pas d'écoulement dans le lit majeur tant qu'il n'y a pas eu de débordement au-dessus des limites lit mineur/lit majeur.

@@ -8,29 +8,54 @@ Elle doit être renseignée en priorité afin de définir les bornes des différ
 
 La couche est de type point. L'emplacement de ces points n'a pas besoin d'être exact, seules les infos contenues dans la table sont utiles.
 
-Sur la couche "**extremities**", basculer en mode édition, cliquer sur « ajouter une entité », puis cliquer sur la carte pour ajouter un point à chaque extrémité et confluence.
+* Sur la couche "**extremities**", basculer en mode édition, cliquer sur « **ajouter une entité**», puis cliquer sur la carte pour ajouter un point à chaque extrémité et confluence.
 
 ![extremties1.png](images/windows/extremties1.png)
 
 
-Compléter. Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Taring curve =f(Z) pour les courbes de tarage en condition limite aval.
+* Puis compléter les différents champs. 
 
-NB : Les extremités sont visibles sur la carte uniquement si l'on zoome suffisamment.
+Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Taring curve =f(Z) pour les courbes de tarage en condition limite aval.
 
-Toujours en mode édition, renseigner le champ "méthod" dans la table attributaire sous la forme :
+Warning
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Les extremités sont visibles sur la carte uniquement si l'on zoome suffisamment._
+
+</ul>
+
+---
+
+Toujours en mode édition, renseigner le champ "méthod" dans la table attributaire sous la forme dans le cas d'une modélisation à partir d'un événement :
 ```
 coefficient*Code_SiteHydro[t-decalage] 
 ```
-où "decalage" est un retard temporel en heure
+où "**decalage**" est un retard temporel en heure
 
 Cela permet de prendre en compte le fait que les observations utilisées en condition limite ou pour les apports ne sont pas forcément localisées au lieu l'injection dans le modèle et qu'il faut parfois :
 - les décaler temporellement (décalage = retard temporel)
 - les multiplier par un coefficient pour prendre en compte certains apports ignorés dans la modélisation et faire transiter les bons volumes dans le modèle.
 
-NB : Il est possible de complexifier la formule, par exemple en ajoutant les débits de 2 affluents :
+
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_Il est possible de complexifier la formule, par exemple en ajoutant les débits de 2 affluents :_
+
 ```
 a1*Code_SiteHydro1[t-decalage1]+a2*Code_SiteHydro2[t-decalage2]
 ```
+
+</ul>
+
+---
+
 
 ![extremties2.png](images/windows/extremties2.png)
 Désactiver le mode édition pour enregistrer les modifications.
@@ -53,7 +78,8 @@ Exemple de numérotation :
         - Désactiver le mode édition pour enregistrer les modifications.
     - Sélectionner l'objet source grâce aux fonctions de sélection de Qgis : axe du cours d'eau
     - Copier : **Ctrl+C** ou **Editer Copier les entités**
-    - Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png)) : "**branchs**". Désactiver le mode édition pour enregistrer les modifications.
+    - Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png) : "**branchs**". 
+    - Désactiver le mode édition pour enregistrer les modifications.
 
 ### 4.1.3. Zones de frottements, planimétrage, maillage
 Dans une même branche, il est possible de définir différentes zones de frottement. Pour cela :
@@ -68,7 +94,7 @@ C'est également dans cette couche que l'on règle pour chaque zone :
 
 Ces paramètres déterminent la façon dont Mascaret va prendre en compte les informations géométriques et la finesse de spatialisation des calculs.
 
-Extrait  du guide notice LIDO (CETMEF Février 2000):
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
 
 <blockquote align="left" width="100%">
 <center>
@@ -79,7 +105,7 @@ La sections de calcul sont des sections en travers où le code numérique va cal
 
 Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
 
-L'équation de la ligne d'eau entre deux sectinos de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cotre pour chacune de sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «Ecoulement permanent dans un bief» page 18).
+L'équation de la ligne d'eau entre deux sectinos de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cotre pour chacune de sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
 
 L'utilisateur à le choix entre:
    - **utiliser les profils en travers seuls comme sections de calcul** (pour des biefs homogènes ayant des profils proches et sans singularité quelconque).
@@ -121,7 +147,7 @@ _Afficher les étiquettes de la topo avec le nom du profil._
 ### 4.2.2. Création des profils
 La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils en travers du modèle avec la description du profil, le lit mineur et majeur, les zones de stockage, etc.
 
-Extrait  du guide notice LIDO (CETMEF Février 2000):
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > ![profil1.png](images/notice_LIDO_CETMEF_2020/profil1.png)
 
 - Tracer les profils en travers
@@ -139,8 +165,18 @@ _Si l'on dispose de levé géomètre (couche '**topo**'), positionner les profil
 
 _Être perpendiculaire aux écoulements en lit mineur et en lit majeur. Pour cela utiliser des lignes brisées._ 
 
-_Extrait  du guide notice LIDO (CETMEF Février 2000):_
-> ![profil2.png](images/notice_LIDO_CETMEF_2020/profil2.png)
+_**Extrait  du guide notice LIDO (CETMEF Février 2000):**_
+<blockquote>
+* <B>pour réprésenter une rivière comportant une ou plusieurs singularités</B> (seuils dont les conditions hydrauliques ne sont pas connues, points, rétrécissements/élargissements, changement de pente, ...), les profils seront pris de manière à décrire au mieux les variations de la géométrie: un profil à l'amont, un à l'aval et deux encadrant la singularité géométrique.
+<center>
+ <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil2_b.png" alt = "profil2_b.png"> 
+</center>
+
+Si on ne respecte pas ce principe, on a une mauvaiser réprésentation de la géométrie de la rivière qui engendre des erreurs sur la représentativité des résulats de la modélisation.
+<center>
+ <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil2_c.png" alt = "profil2_c.png"> 
+</center>
+</blockquote>
 
 _Créer un profil à chaque changement significatif de largeur du lit mineur et rupture de pente du profil en long._
 
@@ -154,7 +190,7 @@ _Ne pas faire se couper les différents profils en travers._
 - De la même façon que précédemment, sélectionner l'objet source grâce aux fonctions de sélection de Qgis :
     1. profils en travers
     2. levés topos et bathy (complémentaires au MNT Lidar) si possible au format x, z (où x est l'abscisse depuis la rive gauche du profil), sinon au format x, y, z
-    3. • Copier : Ctrl+C ou Editer Copier les entités
+    3. • Copier : **Ctrl+C** ou **Editer Copier les entités**
 - Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png)) :
     1. '**profiles**'
     2. '**topo**'
@@ -171,9 +207,17 @@ _Ne pas faire se couper les différents profils en travers._
 _En cas de méandres importants du lit mineur, le modélisateur peut
 éventuellement recalculer à part les pk à partir d'un axe représentatif des écoulements en lit majeur et remplacer les pk initialement calculé. Dans ce cas il sera nécessaire de diminuer les Ks en lit mineur pour ralentir les écoulements du fait d'une distance plus courte entre les profils._
 
-_Extrait  du guide notice LIDO (CETMEF Février 2000):_
-> ![profil2.png](images/notice_LIDO_CETMEF_2020/profil3.png)
-> ![profil4.png](images/notice_LIDO_CETMEF_2020/profil4.png)
+_**Extrait  du guide notice LIDO (CETMEF Février 2000):**_
+<blockquote>
+* <B>représentation de la rivière pour un lit sans méandre.</B> Les profils doivent être perpendiculaires à l'ace de l'écoulement pour que les hypothèses de la modélisation 1D soit vérifiée.
+<center>
+ <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil3_b.png" alt = "profil3_b.png"> 
+</center>
+* <B>représentation de la rivière en temps de forte crue avec lit à forts méandre ou lits décalés.</B> Lorsque son écoulement préférentiel n'est ps le lit mineur, mais le lit majeur alors modifier les profils, pour qu'ils soient perpendiculaires à ce nouvel écoulement.
+<center>
+ <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil4_b.png" alt = "profil4_b.png"> 
+</center>
+</blockquote>
 
 </ul>
 
@@ -235,17 +279,17 @@ _Dans le cas de présence de pont, attention de ne pas avoir de point de la sect
 - Le cas échéant, cliquer sur '**Zone sélection**', sélectionner la fin/le début des zones de stockage rive gauche/droite puis cliquer sur '**Left/Right Storage Area**'. La zone est alors colorée en vert.
 
 
-Extrait  du guide notice LIDO (CETMEF Février 2000):
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > ![alti1.png](images/notice_LIDO_CETMEF_2020/alti1.png)
 
 ![gui_profile_fr.png](images/windows/gui_profile_fr.png)
 
-Extrait  du guide notice LIDO (CETMEF Février 2000):
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > C'est données regroupent la topographie (lit majeur) et la bathymétrie (lit mineur). On doit tout d'abord identifier, sur le secteur intéressé, les zones suivantes:
->- __le lit mineur__, qui est la sone où s'écoule la rivière en temps normal, sans débordement.
->- __le lit majeur__, qui est la zone où la rivière s'écoule en temps de crue débordante, au-delà du lit mineur.
->- __la zone de stockage__, qui est considérée comme un réservoir se remplissant en montée de crue, et se vidant en descente. On considère que la vitesses sont nulles ou perpendiculaires à l'axe privilégié de l'écoulement défini par le lit actif.
->- __le champ d'inondation__, qui comprend les zones de stockage et les deux lits.
+>- <u>le lit mineur</u>, qui est la sone où s'écoule la rivière en temps normal, sans débordement.
+>- <u>le lit majeur</u>, qui est la zone où la rivière s'écoule en temps de crue débordante, au-delà du lit mineur.
+>- <u>la zone de stockage</u>, qui est considérée comme un réservoir se remplissant en montée de crue, et se vidant en descente. On considère que la vitesses sont nulles ou perpendiculaires à l'axe privilégié de l'écoulement défini par le lit actif.
+>- <u>le champ d'inondation</u>, qui comprend les zones de stockage et les deux lits.
 
 > ![alti3.png](images/notice_LIDO_CETMEF_2020/alti3.png)
 
@@ -256,7 +300,7 @@ Il y a 2 façons de décrire les ponts :
 Les ponts peuvent être décrits dans le profil en travers en utilisant la fente de Preismann.
 
 Extrait  du guide notice LIDO (CETMEF Février 2000):
-> **Fente de Preissmann**: La rivière suit son cours en passant sous différents ouvrages tels que des ponts ou des buses. Dans le cas particulier d'arches, il est nécessaire de laisser une coupure en clef de voûte pour permettre au calcul de rester dans le cadre de ses hypothèses de surface libre tout en modélisant une éventuelle mise en charge. Cette coupure, appelée fente de Preissmann, (d'une largeur généralement prise égale à 0.01m) permet au code numérique de faire « monter » l'eau au dessus de l'arche, sans passage en charge. De plus, les limites du lit mineur doivent être extérieures au pont pour prendre en compte tout le lot mineur (cf. « Délimitation du lit mineur »  page suivante)
+> **Fente de Preissmann**: La rivière suit son cours en passant sous différents ouvrages tels que des ponts ou des buses. Dans le cas particulier d'arches, il est nécessaire de laisser une coupure en clef de voûte pour permettre au calcul de rester dans le cadre de ses hypothèses de surface libre tout en modélisant une éventuelle mise en charge. Cette coupure, appelée **fente de Preissmann**, (d'une largeur généralement prise égale à 0.01m) permet au code numérique de faire « monter » l'eau au dessus de l'arche, sans passage en charge. De plus, les limites du lit mineur doivent être extérieures au pont pour prendre en compte tout le lot mineur (cf. « Délimitation du lit mineur »  page suivante)
 ![pont3.png](images/notice_LIDO_CETMEF_2020/pont3.png)
 ---
 

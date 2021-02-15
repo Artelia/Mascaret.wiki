@@ -1,4 +1,4 @@
-# 5. Fichiers Mascaret
+# 6. Fichiers Mascaret
 
 L’exécutable utilisée est sous windows : 
 ```

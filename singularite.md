@@ -1,6 +1,6 @@
 ## 4.3. Singularités
 Pour rappel, dans Mascaret, on appelle singularité toute section de la rivière où les équations de Saint-Venant ne sont pas appliquées. Pour permettre la réalisation des calculs de ligne d'eau, il est alors nécessaire d'utiliser, à la place des équations de Saint-Venant, de nouvelles équations (relations de transfert) définissant la « loi » de la singularité traitée.
-- L'équation de continuité est toujours réduite à Qam = Qav traduisant ainsi l'égalité du débit de chaque côté de la singularité et l'absence de stockage dans la singularité elle-même.
+- L'équation de continuité est toujours réduite à <!-- $Q_{am} = Q_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\0zvonxesYu.svg"> traduisant ainsi l'égalité du débit de chaque côté de la singularité et l'absence de stockage dans la singularité elle-même.
 - L'équation dynamique est spécifique à chaque singularité. Elle s'exprime de manière générale sous la forme:<div align="center"><!-- $F(Q, Z_{am}, Z_{av}) = 0. $ --> <img style="transform: translateY(0.1em); background: white;" src="svg\LsZzmUoNqy.svg"> </div>
 F constitue alors la « loi de débitance » de la singularité qui est utilisée dans Mascaret sous forme discrétisée.
 
@@ -61,7 +61,7 @@ $$ -->
 
 #### 4.3.1.2. **Loi d'ouvrage de type orifice**
 La loi d'ouvrage de type orifice utilise deux lois de débitance différentes, la loi d'orifice et la loi de seuil. Cette dernière est décrite précédemment. La loi d'ouvrage de type orifice peut être décomposé en 3 parties :
-1. La première, tant que la charge amont est inférieure à la ( cote haute de l'ouverture ($H_{hole}$). Le débit calculé est celui de la loi de seuil
+1. La première, tant que la charge amont est inférieure à la ( cote haute de l'ouverture (<!-- $H_{hole}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\elCZ108YsT.svg">). Le débit calculé est celui de la loi de seuil
 2. La seconde, lorsque l'ouvrage est en charge et ne surverse pas. La loi d'orifice est appliquée.
 3. La dernière, lorsque l'ouvrage surverse. Le débit est obtenu en faisant la somme de celui passant par l'orifice calculé avec loi d'orifice et le débit de surverse calculé avec la loi de
 seuil.
@@ -84,7 +84,7 @@ Où <!-- $c_{fo}$ --> <img style="transform: translateY(0.1em); background: whit
 La loi d'ouvrage de type Borda utilise également deux lois de débitance différentes, la loi de seuil et la perte de charge « à la Borda ». La loi de seuil est déjà décrite précédemment.
 
 La loi d'ouvrage de type Borda peut-être décomposée en 3 parties :
-- La première partie est utilisée lorsque la surface mouillée, au niveau de l'ouvrage, est très petite voire nulle. Lors de cette phase, le débit ou la cote amont ne peut être calculé avec la méthode de Borda car on trouve un rapport de la section mouillée à l'aval (<!-- $S_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sav.svg">) sur la section mouillée au niveau de l'ouvrage 𝑆𝑤 trop faible. Cela donne des valeurs aberrantes de débit trop faible. Cela donne des valeurs aberrantes de débit ou de hauteur d'eau. La méthode de Borda est correcte à partir d'un écoulement est dénoyé. 
+- La première partie est utilisée lorsque la surface mouillée, au niveau de l'ouvrage, est très petite voire nulle. Lors de cette phase, le débit ou la cote amont ne peut être calculé avec la méthode de Borda car on trouve un rapport de la section mouillée à l'aval (<!-- $S_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sav.svg">) sur la section mouillée au niveau de l'ouvrage <!-- $S_{w}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\rTmiIjGddP.svg"> trop faible. Cela donne des valeurs aberrantes de débit trop faible. Cela donne des valeurs aberrantes de débit ou de hauteur d'eau. La méthode de Borda est correcte à partir d'un écoulement est dénoyé. 
 C'est pour cette raison qu'il a été décidé de limiter avec le Froude (**Fr**) pris localement au niveau de l'ouvrage. Lorsque **Fr**>1 ou <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> non-existant, la cote amont est calculé avec la loi de seuil par dichotomie permettant de palier au problème de seuil multiple et de cote de radier différente. Et lorsque **Fr**<1, on passe à la seconde phase. Le Froude localement au niveau de l'ouvrage peut s'écrire avec la formule suivante :
 <!-- $$
 Fr = \frac{q}{S_w \sqrt{g L_c}}
@@ -169,7 +169,7 @@ Il dépend du paramètre d'obstruction M et du type de culée :
 
 ![type_cule.png](images/others/type_cule.png)
 
-L'effet d'obstruction des piles doit être pris en compte à travers le coefficient 𝐷𝐾p. Pour cela, on a besoin du coefficient dK correspondant à M=1. Ce coefficient est donné par l'[abaque](Abaques_bradley#Coefficient-DK) en fonction du type de de piles (décrite ci-dessous) et de J, paramètre d'obstruction des piles donné par l'équation suivante :
+L'effet d'obstruction des piles doit être pris en compte à travers le coefficient DKp. Pour cela, on a besoin du coefficient dK correspondant à M=1. Ce coefficient est donné par l'[abaque](Abaques_bradley#Coefficient-DK) en fonction du type de de piles (décrite ci-dessous) et de J, paramètre d'obstruction des piles donné par l'équation suivante :
 <!-- $$
 J = \frac{N_p}{W_p \cdot b}
 $$ --> 
@@ -293,7 +293,7 @@ _Pour les secteurs fortement influencés par les seuils, les coefficients de seu
 
 ---
 
-Extrait  du guide notice LIDO (CETMEF Février 2000):
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
 <blockquote > 
 
 ### 8.2.1. Seuil dénoyé
