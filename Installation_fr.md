@@ -1,5 +1,3 @@
-L'installation du plugin est détaillée sur le site du plugin :
-[https://github.com/Artelia/Mascaret/wiki](https://github.com/Artelia/Mascaret/wiki)
 Les 3 premières étapes peuvent être faite sur un poste accessible à différents utilisateurs pour centraliser les bases de données.
 # 1. Installation de PostgreSQL :fr:
 cf. [https://www.postgresql.org/download/](https://www.postgresql.org/download/)
@@ -67,7 +65,7 @@ Dans QGIS, rajouter une couche postgis : **Couches > Ajouter une couche > Ajoute
 * Renseigner ensuite le nom d'utilisateur (normalement "mascaret" ou à défaut "postgres") et le mot de passe défini à l'installation dans la fenêtre « **Authentification** »
 * Mémoriser le mot de passe et tester la connexion. Si pas de message d'erreur faire ok.
 ![create_data_base.png](images/others/create_data_base.png)
-* Se connecter ensuite à la base de donnée en cliquant sur le bouton ‘Connecter'. Le schéma « **public** » doit apparaître dans la fenêtre .
+* Se connecter ensuite à la base de donnée en cliquant sur le bouton '**Connecter**'. Le schéma « **public** » doit apparaître dans la fenêtre .
 
 ---
 
@@ -78,10 +76,10 @@ _Dans le cas où l'hote est une IP d'une machine distance, la fonction d'export 
 
 </ul>
 
----
+---****
 
 ### 4.2.2. Réseau
-Pour configurer le proxy sous QGis, aller dans Préférences > Options > Réseau
+Pour configurer le proxy sous QGis, aller dans **Préférences > Options > Réseau**
 ![proxy_config.png](images/others/proxy_config.png)
 
 
@@ -124,13 +122,26 @@ _Dans le cas contraire, la fonctionnalité d'export ne sera pas disponible depui
 ---
  
 
-L'exécutable Mascaret contenu dans le plugin est compilé pour un PC windows 64 bits. Pour les PC en 32 bits, il est possible de remplacer l'exécutable Mascaret (~~cf. 4.8 Fichiers Mascaret~~) par un exécutable compilé pour 32 bits.
+L'exécutable Mascaret contenu dans le plugin est compilé pour un PC windows 64 bits. Pour les PC en 32 bits, il est possible de remplacer l'exécutable Mascaret ( [§5](mascaret_fichier#5-Fichiers-Mascaret)) par un exécutable compilé pour 32 bits.
+
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Après l'installation du plugin, il faut créer un premier modèle même vide pour que toutes les fonctions soit bien initialisé. Surtout si vous prévoyez importer un modèle._
+
+</ul>
+
+---
+
 Le plugin est alors prêt pour utilisation.
 
 
 ## 4.4. Mise à jour du plugin
 La mise à jour du plugin s'effectue de la même façon que l'installation.
-Chercher l'extension « Mascaret » dans l'onglet « Installées » puis mettre à jour l'extension.
+Chercher l'extension « **Mascaret** » dans l'onglet « **Installées** » puis mettre à jour l'extension.
 Ensuite, pensez à mettre à jour les bases de données de modèles fabriqués avec une autre version du
 plugin : [§ 3.7.](Utilisation_Plugin#37-Mise-à-jour-la-base-de-données-d-un-modèle)
  

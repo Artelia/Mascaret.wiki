@@ -7,7 +7,7 @@ Il reprend certaines informations de guide précédents :
 
 # 2. Versions du plugin :fr:
 Ce guide est numéroté comme la version du plugin Qgis Mascaret à laquelle il fait référence, avec l'ajout d'une lettre permettant de suivre des modifications de la documentation uniquement.
-La version officielle du plugin est la version 1.0.3.
+
 La version expérimentale du plugin est la version 3.6.0.
 
 
@@ -17,7 +17,9 @@ Les sources sont sur le Github d'Artelia :
 [https://github.com/Artelia/Mascaret](https://github.com/Artelia/Mascaret)
 ![git_branch.png](images/others/git_branch.png)
 La maintenance en condition opérationnelle est assurée par Artelia, membre du Consortium « Open Telemac Mascaret ».
-Les éventuelles anomalies peuvent être signalées sous [https://github.com/Artelia/Mascaret/issues](https://github.com/Artelia/Mascaret/issues)
+
+Les éventuelles anomalies peuvent être signalées sous [https://github.com/Artelia/Mascaret/issues](https://github.com/Artelia/Mascaret/issues).
+
 
 Pour cela il faut se créer un compte.
 
