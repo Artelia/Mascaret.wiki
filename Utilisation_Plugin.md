@@ -3,7 +3,7 @@
 Pour ouvrir le plugin en vue d'une utilisation, il faut :
 
 - Cliquer sur le bouton ![icon_base.png](images/icones/icon_base.png) dans la barre d'outils
-- Dans la fenêtre qui s'ouvre, choisir la base de donnée dans laquelle on veut travailler dans le déroulant situé en bas à gauche de la fenêtre.
+- Dans la fenêtre qui s'ouvre, choisir la base de donnée dans laquelle on veut travailler dans la liste déroulante situé en bas à gauche de la fenêtre.
 - un message « connexion etablished » apparaît alors.
 
 Ne pas fermer cette fenêtre tant qu'on travaille dans cette base de données.
@@ -49,8 +49,8 @@ L'enregistrement du projet QGis n'est pas obligatoire, sauf pour garder les couc
 Que l'on crée ou ouvre un modèle déjà existant (voir plus bas), différentes couches s'affichent dans l'interface graphique de QGIS. 
 Il s'agit de la couche :
 - « **Mas_nomduprojet** » qui précise le mode de fonctionnement du modèle ( mode scénario ou avec des lois),
-- les différentes singularités présentent sur le site (seuil, barrage) d'étude,
-- les extrémités libres du modèle auxquelles doivent être renseignées les conditions limites du modèle,
+- les différentes singularités (seuil, barrage) présentent sur le site d'étude,
+- les extrémités libres du modèle auxquelles doivent être fournies les conditions limites du modèle,
 - les laisses des crues qui peuvent être associés à un événement,
 - les points de sorties qui sont des points de calculs où il est possible de comparer observations et prévisions
 - les profils en travers réalisés sur le terrain pour renseigner la géométrie du site ainsi que les lits mineur et majeur du cours d'eau et zones de stockage
@@ -97,7 +97,7 @@ Pour ouvrir le modèle depuis un autre poste sur lequel le plugin Mascaret est i
 ## 3.5. Exporter un modèle
 Pour exporter le modèle, il y a deux façons :
 - cliquer sur le bouton ![dbExtractModel.png](images/icones/dbExtractModel.png). Possible si le serveur postgres est en local sur le PC, mais pas s'il est à distance
-- export d'un backup depuis pgAdmin : suivre procédure « **BACKUP dans Pgadmin 4** » cidessous
+- export d'un backup depuis pgAdmin : suivre procédure « **BACKUP dans Pgadmin 4** » ci-dessous
     - Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.
     Pour cela deux solutions possibles :
         - depuis le plugin Mascaret avec le bouton ![croix.png](images/icones/croix.png) (voir [§ 5.7](Calcul_et_exploitation#57-Suppression-des-résultats-d-un-run))
@@ -137,9 +137,9 @@ A la fin, pensez à mettre à jour les bases de données de modèles fabriqués 
         ![postgres_import3.png](images/windows/postgres_import3.png)
     - cliquer sur "Restore" en bas à droite de la fenêtre
 
-## 3.7. Mise à jour la base de données d'un modèle
-Lors d'un chargement de modèle fabriqué à partir d'une autre version du plugin que celle installée sur le poste actuellement, une fenêtre demande l'autorisation de mettre à jours le modèle où il faut cliquer sur "yes".
+## 3.7. Mise à jour de la base de données d'un modèle
+Lors d'un chargement de modèle construit à partir d'une autre version du plugin que celle installée sur le poste actuellement, une fenêtre demande l'autorisation de mettre à jour le modèle.
 ![postgres_import3.png](images/windows/update_table.png) 
 
-Il est possible également de refuser la mise à jours pour faire un exporter votre modèle de la version actuelle avant de recharger le modèle pour accepter la mise à jours automatique.
+Il est possible de refuser la mise à jour pour faire un export de sauvegarde de votre modèle avant de recharger le modèle pour accepter la mise à jour automatique.
 

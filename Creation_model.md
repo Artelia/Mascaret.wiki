@@ -1,6 +1,6 @@
 # 4. Construction d'un modèle
 ## 4.1. Réseau
-Les couches à remplir en priorité sont les couches **extremities**" puis "**branchs**". Les autres couches peuvent alors être remplies dans n'importe quel ordre.
+Les couches à remplir en priorité sont les couches "**extremities**" puis "**branchs**". Les autres couches peuvent alors être remplies dans n'importe quel ordre.
 ### 4.1.1. Extrémités
 
 Elle contient les conditions aux limites amont et aval et les noeuds du modèle en cas de confluence.
@@ -15,7 +15,7 @@ La couche est de type point. L'emplacement de ces points n'a pas besoin d'être 
 
 * Puis compléter les différents champs. 
 
-Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Taring curve =f(Z) pour les courbes de tarage en condition limite aval.
+Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Rating curve=f(Z) pour les courbes de tarage en condition limite aval.
 
 Warning
 
@@ -30,7 +30,7 @@ _Les extremités sont visibles sur la carte uniquement si l'on zoome suffisammen
 
 ---
 
-Toujours en mode édition, renseigner le champ "méthod" dans la table attributaire sous la forme dans le cas d'une modélisation à partir d'un événement :
+Toujours en mode édition, renseigner le champ "méthod" dans la table attributaire sous la forme suivante dans le cas d'une modélisation à partir d'un événement :
 ```
 coefficient*Code_SiteHydro[t-decalage] 
 ```
@@ -88,6 +88,7 @@ Dans une même branche, il est possible de définir différentes zones de frotte
 - Ouvrir la table d'attributs
     - vérifier/corriger les champs **zoneabsstart** et **zoneabsend** (on doit avoir zoneabsend=zoneabsstart pour chaque transition entre deux "**zonenum**")
     - renseigner les champs **minbedcoef**, **majbedcoef** avec les coefficients de Strickler (Ks) du lit mineur et du lit majeur.
+
 C'est également dans cette couche que l'on règle pour chaque zone :
 - le **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils
 - le **maillage** : "**mesh**" découpage horizontal, distance (en m) entre deux profils lors du calcul.
@@ -101,15 +102,15 @@ Ces paramètres déterminent la façon dont Mascaret va prendre en compte les in
     <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
 </center>
 
-La sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
+Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
 
 Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
 
-L'équation de la ligne d'eau entre deux sectinos de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cotre pour chacune de sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
+L'équation de la ligne d'eau entre deux sections de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cote pour chacune des sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
 
 L'utilisateur à le choix entre:
    - **utiliser les profils en travers seuls comme sections de calcul** (pour des biefs homogènes ayant des profils proches et sans singularité quelconque).
-   - **donner un nombre de sections de calcul entre chaque couple de deux profils appartenant au mêm bief**, les sections de calcul seront alors celles définies entre les profils (équidistantes les unes des autres) ainsi que les profils qui auront servi à définir les couples (le plus conseillé dès que l'étude contient des singularités, des changements de pente donc des possibilités de passage local en régime torrentiel).
+   - **donner un nombre de sections de calcul entre chaque couple de deux profils appartenant au mêm bief**, les sections de calcul seront alors celles définies entre les profils (équidistantes les unes des autres) ainsi que les profils qui auront servi à définir les couples (le plus conseillé dès que l'étude contient des singularités, des changements de pente et donc des possibilités de passage local en régime torrentiel).
 
 <center>
  <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim3.png" alt = "planim3.png"> 
@@ -172,7 +173,7 @@ _**Extrait  du guide notice LIDO (CETMEF Février 2000):**_
  <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil2_b.png" alt = "profil2_b.png"> 
 </center>
 
-Si on ne respecte pas ce principe, on a une mauvaiser réprésentation de la géométrie de la rivière qui engendre des erreurs sur la représentativité des résulats de la modélisation.
+Si on ne respecte pas ce principe, on a une mauvaise réprésentation de la géométrie de la rivière qui engendre des erreurs sur la représentativité des résultats de la modélisation.
 <center>
  <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil2_c.png" alt = "profil2_c.png"> 
 </center>
@@ -180,7 +181,7 @@ Si on ne respecte pas ce principe, on a une mauvaiser réprésentation de la gé
 
 _Créer un profil à chaque changement significatif de largeur du lit mineur et rupture de pente du profil en long._
 
-_Bien prolonger les profils en lit majeur jusqu'aux coteaux du zit majeur._
+_Bien prolonger les profils en lit majeur jusqu'aux coteaux du lit majeur._
 
 _Ne pas faire se couper les différents profils en travers._
 </ul>
@@ -209,11 +210,11 @@ _En cas de méandres importants du lit mineur, le modélisateur peut
 
 _**Extrait  du guide notice LIDO (CETMEF Février 2000):**_
 <blockquote>
-* <B>représentation de la rivière pour un lit sans méandre.</B> Les profils doivent être perpendiculaires à l'ace de l'écoulement pour que les hypothèses de la modélisation 1D soit vérifiée.
+* <B>représentation de la rivière pour un lit sans méandre.</B> Les profils doivent être perpendiculaires à l'axe de l'écoulement pour que les hypothèses de la modélisation 1D soit vérifiée.
 <center>
  <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil3_b.png" alt = "profil3_b.png"> 
 </center>
-* <B>représentation de la rivière en temps de forte crue avec lit à forts méandre ou lits décalés.</B> Lorsque son écoulement préférentiel n'est ps le lit mineur, mais le lit majeur alors modifier les profils, pour qu'ils soient perpendiculaires à ce nouvel écoulement.
+* <B>représentation de la rivière en temps de forte crue avec lit à forts méandres ou lits décalés.</B> Lorsque son écoulement préférentiel n'est pas le lit mineur, mais le lit majeur il convient alors de modifier les profils, pour qu'ils soient perpendiculaires à ce nouvel écoulement.
 <center>
  <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil4_b.png" alt = "profil4_b.png"> 
 </center>
@@ -233,7 +234,7 @@ _**Extrait  du guide notice LIDO (CETMEF Février 2000):**_
 
 Sélectionner la couche '**profiles**' grâce aux fonctionnalités Qgis
 - Charger le raster MNT Lidar
-    - auparavant il peut être utilise de construire un vrt (ou asc) pour agréger les différentes
+    - auparavant il peut être utile de construire un vrt (ou asc) pour agréger les différentes
 dalle lidar sur le domaine d'étude.
     - si c'est lourd, éviter de l'afficher en décochant « Par défaut les couches supplémentaires sont affichées » dans le menu Qgis (**Préférences > Option > Rendu**)
 - Depuis la fenêtre principale du plugin : ![mntExtract.png](images/icones/mntExtract.png)'**Extract MNT for profile**' 
@@ -269,7 +270,7 @@ _Attention de ne pas avoir de couche affichée par-dessus la couche '**profiles*
 :warning: **Attention :**
 <ul>
 
-_Dans le cas de présence de pont, attention de ne pas avoir de point de la section d'écoulement qui appartiendrait au lit majeur car cela provoquerait ensuite un plantagede Mascaret._
+_Dans le cas de présence de pont, attention de ne pas avoir de point de la section d'écoulement qui appartiendrait au lit majeur car cela provoquerait ensuite un plantage de Mascaret._
 
 </ul>
 
@@ -286,7 +287,7 @@ _Dans le cas de présence de pont, attention de ne pas avoir de point de la sect
 
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > C'est données regroupent la topographie (lit majeur) et la bathymétrie (lit mineur). On doit tout d'abord identifier, sur le secteur intéressé, les zones suivantes:
->- <u>le lit mineur</u>, qui est la sone où s'écoule la rivière en temps normal, sans débordement.
+>- <u>le lit mineur</u>, qui est la zone où s'écoule la rivière en temps normal, sans débordement.
 >- <u>le lit majeur</u>, qui est la zone où la rivière s'écoule en temps de crue débordante, au-delà du lit mineur.
 >- <u>la zone de stockage</u>, qui est considérée comme un réservoir se remplissant en montée de crue, et se vidant en descente. On considère que la vitesses sont nulles ou perpendiculaires à l'axe privilégié de l'écoulement défini par le lit actif.
 >- <u>le champ d'inondation</u>, qui comprend les zones de stockage et les deux lits.

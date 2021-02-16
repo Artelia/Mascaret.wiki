@@ -76,10 +76,11 @@ _Dans le cas où l'hote est une IP d'une machine distance, la fonction d'export 
 
 </ul>
 
----****
+---
 
 ### 4.2.2. Réseau
 Pour configurer le proxy sous QGis, aller dans **Préférences > Options > Réseau**
+
 ![proxy_config.png](images/others/proxy_config.png)
 
 
@@ -97,7 +98,7 @@ Une icône ![icon_base.png](images/icones/icon_base.png) doit apparaître dans l
 Si ce n'est pas possible ou pour tester une version béta,
 
 * Télécharger le plugin sur : [http://plugins.qgis.org/plugins/Mascaret/](http://plugins.qgis.org/plugins/Mascaret/)
-* Dézipper et le copier dans Chemin des 
+* Dézipper et le copier dans répertoire des plugins
 ```
 %APPDATA%\QGIS\profil\python\plugins\mascaret
 ```

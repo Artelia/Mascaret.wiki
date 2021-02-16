@@ -11,7 +11,7 @@ Par ailleurs, Mascaret impose que pour chaque cote amont, il y a un couple débi
 
 Pour les calculs des « lois de débitance », on a fixé soit la cote aval et le débit pour calculer la cote amont, soit la cote aval et la cote amont pour calcul le débit. En fonction des valeurs récupérées, une interpolation linéaire est faite pour obtenir la « loi de débitance » satisfaisant les contraintes liées à Mascaret.
 
-Lors de tests menés par Artelia en 2019, il a été remarqué qu'au moment du passage en charge (changements de loi régissant l'écoulement) des divergences de débit se produisaient dans la plupart des lois d'ouvrage. Pour pallier à ce problème, ils ont artificiellement ajouté des points dans la « loi de débitance ».
+Lors de tests menés par Artelia en 2019, il a été remarqué qu'au moment du passage en charge (changements de loi régissant l'écoulement) des divergences de débit se produisaient dans la plupart des lois d'ouvrage. Pour pallier à ce problème, des points sont artificiellement ajoutés dans la « loi de débitance ».
 
 Par la suite, on décrit les différentes lois d'ouvrage implémentés dans le plugin ainsi que la correction apportée pour stabiliser le passage en charge.
 
@@ -40,7 +40,7 @@ $g$ : l'accélération de la gravité égale à 9.81 <!-- $m.s^{-2}$ --> <img st
 
 On pose 𝑟 le rapport de la charge avale sur la charge amont : <!-- $r=\frac{H_{av}}{H_{am}}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\3KhJs2aeku.svg">
 
-La formulation du débit traversant le seuil est écrite en fonction d'un coefficient K permettant de permettant de balayé l'ensemble des états du seuil. La valeur du coefficient K permettant de dépend du rapport de la charge entre l'amont et l'aval, selon l'équation suivante :
+La formulation du débit traversant le seuil est écrite en fonction d'un coefficient K permettant de balayer l'ensemble des états du seuil. La valeur du coefficient K dépend du rapport de la charge entre l'amont et l'aval, selon l'équation suivante :
 <!-- $$
 \left \{
    \begin{array}{r l  l l l l}
@@ -85,7 +85,7 @@ La loi d'ouvrage de type Borda utilise également deux lois de débitance diffé
 
 La loi d'ouvrage de type Borda peut-être décomposée en 3 parties :
 - La première partie est utilisée lorsque la surface mouillée, au niveau de l'ouvrage, est très petite voire nulle. Lors de cette phase, le débit ou la cote amont ne peut être calculé avec la méthode de Borda car on trouve un rapport de la section mouillée à l'aval (<!-- $S_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sav.svg">) sur la section mouillée au niveau de l'ouvrage <!-- $S_{w}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\rTmiIjGddP.svg"> trop faible. Cela donne des valeurs aberrantes de débit trop faible. Cela donne des valeurs aberrantes de débit ou de hauteur d'eau. La méthode de Borda est correcte à partir d'un écoulement est dénoyé. 
-C'est pour cette raison qu'il a été décidé de limiter avec le Froude (**Fr**) pris localement au niveau de l'ouvrage. Lorsque **Fr**>1 ou <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> non-existant, la cote amont est calculé avec la loi de seuil par dichotomie permettant de palier au problème de seuil multiple et de cote de radier différente. Et lorsque **Fr**<1, on passe à la seconde phase. Le Froude localement au niveau de l'ouvrage peut s'écrire avec la formule suivante :
+C'est pour cette raison qu'il a été décidé de limiter avec le nombre de Froude (**Fr**) pris localement au niveau de l'ouvrage. Lorsque **Fr**>1 ou <!-- $S_w$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Sw.svg"> non-existant, la cote amont est calculé avec la loi de seuil par dichotomie permettant de palier au problème de seuil multiple et de cote de radier différente. Et lorsque **Fr**<1, on passe à la seconde phase. Le nombre de Froude local au niveau de l'ouvrage peut s'écrire avec la formule suivante :
 <!-- $$
 Fr = \frac{q}{S_w \sqrt{g L_c}}
 $$ --> 
@@ -148,7 +148,7 @@ Ces coefficients sont trouvés en fonction des paramètres calculés M, J, e, <!
 
 Ces différents paramètres ont chacun des critères. S'ils ne sont pas respectés alors les résultats sont à considérer avec précaution (on sort du domaine d'application de la méthode). Ces critères sont présentés en annexe, voir [les abaques](Abaques_bradley)
 
-Il y a deux formulations possibles Bradley 72 et Bradley 78 qui ont été implémentées. La différence entre ces deux méthodologies est l'abaque pour le coefficient de base, DKb.
+Il y a deux formulations possibles Bradley 72 et Bradley 78 qui ont été implémentées. La différence entre ces deux méthodologies est limitée à l'abaque pour le coefficient de base, DKb.
 
 On détaille ci-dessous le calcul des différents coefficients permettant d'obtenir la perte de charge due à l'ouvrage.
 
@@ -298,7 +298,7 @@ _Pour les secteurs fortement influencés par les seuils, les coefficients de seu
 
 ### 8.2.1. Seuil dénoyé
 
-La singularité est définie par la loi <!-- $Z_{amont} = f(Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xXuhChpoOs.svg">, ce qui caractérise un seuil dénoyé, car le niveau aval n'infulence pas le niveau amont. Elle est utilisable autant en régime permanent que nn permanent. Pour ce type type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditions hydrauliques connues au niveau du seuil.
+La singularité est définie par la loi <!-- $Z_{amont} = f(Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xXuhChpoOs.svg">, ce qui caractérise un seuil dénoyé, car le niveau aval n'influence pas le niveau amont. Elle est utilisable autant en régime permanent que non permanent. Pour ce type type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditions hydrauliques connues au niveau du seuil.
 
 ![seuil1.png](images/notice_LIDO_CETMEF_2020/seuil3.png)
 <!-- $$
@@ -307,7 +307,7 @@ $$ -->
 
 <div align="center"><img style="background: white;" src="svg\BZNr0FyCFa.svg"></div>
 
-m :coefficient de débit
+m: coefficient de débit
 
 L: Largeur du seuil en mètre
 
@@ -320,7 +320,7 @@ Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du
 
 ![seuil4.png](images/notice_LIDO_CETMEF_2020/seuil4.png)
 
-La loi de singularité se détermine en ayant pour un débit de référence (connu) et deux cotes aval de référence (connues), les deux cotes amont correspondantes caracérisant ainsi la loi de singularité.
+La loi de singularité se détermine en ayant pour un débit de référence (connu) et deux cotes aval de référence (connues), les deux cotes amont correspondantes caractérisant ainsi la loi de singularité.
 
 Deux cas de figure se présentent:
 <ul>
@@ -402,7 +402,7 @@ La fenêtre d'édition est décomposée en 4 parties.
 
 ####  4.3.3.3. Description des types d'ouvrages
 
-Cette partie décrit les différents types d'ouvrage implémentés dans le plugin. Notez que chaque ouvrage est attaché à un « profil en travers » ce qui permet de définir entre autre la cote du fond et la section sous l'ouvrage pour le calcul des lois de débitance.
+Cette partie décrit les différents types d'ouvrages implémentés dans le plugin. Notez que chaque ouvrage est attaché à un « profil en travers » ce qui permet de définir entre autre la cote du fond et la section sous l'ouvrage pour le calcul des lois de débitance.
 D'une manière générale, la partie du débit qui est susceptible de passer par surverse au niveau de l'ouvrage est toujours considérée comme suivant une loi de seuil.
 
 ##### **Pont Cadre**
@@ -496,7 +496,7 @@ $$ -->
 
 Où <!-- $L_{trav}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\ulvqFBbK5p.svg"> est la largeur de la travée, <!-- $X_{trav}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\xsqxS8G01y.svg"> est l'abscisse du début de la travée.
 
-En prenant le P à la position <!-- $(X_{trav}, Z_{pile})$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Q0btH8hi5q.svg">,  il est donc possible de calculé les rayons a et b. A partir de ces rayons, l'ellipse est construite puis elle est découpée pour garder l'arc d'intérêt.
+En prenant le P à la position <!-- $(X_{trav}, Z_{pile})$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\Q0btH8hi5q.svg">,  il est donc possible de calculer les rayons a et b. A partir de ces rayons, l'ellipse est construite puis elle est découpée pour garder l'arc d'intérêt.
 
 Pour ce type d'ouvrage, seules deux méthodes de calcul de la perte de charge sont disponibles :
 - Loi d'orifice
@@ -585,7 +585,7 @@ Avant toute chose, il faut cocher dans les **Help > Setting > Options** l'utilis
 
 ![run2.png](images/windows/run2.png)
 
-Dans le cas où le type de loi d'ouvrage permet l'utilisation de partie mobile (loi de type borda, ou loi d'orifice), une case d'activation ajoutant la possibilité d'utilisation d'une vanne mobile est cochable (voir figure ci-dessous).
+Dans le cas où le type de loi d'ouvrage permet l'utilisation de partie mobile (loi de type borda, ou loi d'orifice), une case à cocher ajoutant la possibilité d'utilisation d'une vanne mobile est activable (voir figure ci-dessous).
 
 ![struct_mob1.png](images/windows/struct_mob1.png)
 
@@ -637,7 +637,7 @@ Avant toute chose, il faut décocher dans les **Help > Setting > Options** l'uti
 
 - Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» , voir [§ 4.3.2 ](#432-Seuils).
 
-- Par la suit, vous pouvez trouver le menu sous **Tools> Movable Dam** pour que le seuil soit consideré comme mobile.
+- Par la suite, vous pouvez trouver le menu sous **Tools> Movable Dam** pour que le seuil soit consideré comme mobile.
 
  ![struct_mob3.png](images/windows/struct_mob3.png)
 

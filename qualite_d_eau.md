@@ -1,5 +1,5 @@
 # 4.10. Qualité d'eau 
-Plusieur étapes sont a effectué lors de l'ajout d'utilisation de l'un des modules de qualité d'eau:
+Plusieur étapes sont à effectuer lors de l'utilisation de l'un des modules de qualité d'eau:
 - l'onglet **Water Quality** de la table **extremities**
 - la table **tracer_lateral_inflows** dans le cas d'un apport.
  - Ainsi que de compléter les deux menus  :
@@ -11,11 +11,11 @@ Plusieur étapes sont a effectué lors de l'ajout d'utilisation de l'un des modu
 ## 4.10.1. Menu de création des lois 
  - Cliquer sur le menu ![lawWQ.png](images/icones/lawWQ.png)
 
-Le menu permet d'éditer, de supprimer, ou de créer de nouvelle loi ainsi que de les visualiser.
+Le menu permet d'éditer, de supprimer, ou de créer de nouvelles lois ainsi que de les visualiser.
 
 ![law1_wq.png](images/windows/law1_wq.png)
 
-- En cliquant sur "**New Law**", un menu d'édition de la loi selectionnée s'ouvre.
+- En cliquant sur "**Edit Law**", un menu d'édition de la loi selectionnée s'ouvre.
 
 ![law2_wq.png](images/windows/law2_wq.png)
 
@@ -33,11 +33,11 @@ Exemple dans le cas du module thermique où il n'y a que la variable températur
 ```
 
 ## 4.10.2. Table de création de lois
-Pour associer les lois avec des extrémités, il faut se rendre dans l'onglet '**Water Quality**' lorsque vous ouvrez la table '**extremities**' ou lorsqu'une une nouvelle extrémité est créée. 
+Pour associer les lois avec des extrémités, il faut se rendre dans l'onglet '**Water Quality**' lorsque vous ouvrez la table '**extremities**' ou lorsqu'une nouvelle extrémité est créée. 
 
 ![table_wq.png](images/windows/table_wq.png)
 
-Il est également possible de créer des apports pour les tracers. La table correspondante est la table
+Il est également possible de créer des apports pour les traceurs. La table correspondante est la table
 '**tracer_lateral_inflows**'. 
 
 ![table1_wq.png](images/windows/table1_wq.png)
@@ -52,12 +52,12 @@ Dans ce premier onglet, il faut choisir le module de qualité d'eau qui sera ajo
 ![param1_wq.png](images/windows/param1_wq.png)
 
 Les différents modules de qualité d'eau à disposition sont:
-- Thermique
-- Micropole
+- Thermic
+- Micropol
 - EUTRO
 - Biomass
 - O2
-- Traceur de transport pure (ajout de traceur par l'utilisateur)
+- Transport de traceur pur, sans réaction (ajout de traceur par l'utilisateur)
 
 
 ---
@@ -74,7 +74,7 @@ _Cocher bien la case d'activation du module de qualité d'eau pour qu'il soit pr
 ### 4.10.3.2. Initialisation pour la qualité d'eau 
 
 L'onglet '**Initial Concentrations**' permet d'ajouter l'initialisation des biefs si besoin. 
-L'édition s'effectue comme la création de loi. Cependant au lieu d'avoir le temps dans la première colonne, il y a le numero de la branch (1er colonne) et l'abscisse du Pk (2nd colonne) avant les valeurs des traceurs.
+L'édition s'effectue comme la création de loi. Cependant, au lieu d'avoir le temps dans la première colonne, il y a le numero de la branch (1er colonne) et l'abscisse du Pk (2nd colonne) avant les valeurs des traceurs.
 
 ![param2_wq.png](images/windows/param2_wq.png)
 
@@ -93,21 +93,21 @@ _Cocher la case de l'initialisation voulue._
 
 
 ### 4.10.3.3 Paramètres générales
-Dans cet onglet, on choisi les différents paramètres pour le module choisi comme :
+Dans cet onglet, on choisit les différents paramètres pour le module choisi comme :
 - la fréquence de calcul des traceurs.
 - la méthode de convection
-- la méthode de diffusion
-- le transport du traceur si il est par convection ou par diffusion ou encore les deux.
+- l'option de diffusion
+- les processus pris en compte pour chaque traceur (convection, diffusion)
 
 
 ![param5_wq.png](images/windows/param5_wq.png)
 
-- le bouton '**Physical parameters**' : permet de choisir les différentes grandeurs physiques des tracers. Les variables dans le menu dépendent du module choisi (voir l'exemple de la biomass ci-dessous).
+- le bouton '**Physical parameters**' : permet de choisir les différentes grandeurs physiques des traceurs. Les variables dans le menu dépendent du module choisi (voir l'exemple de la biomass ci-dessous).
     - le bouton '**Default Values**' permet de mettre les valeurs par defaut.
 
 ![param7_wq.png](images/windows/param7_wq.png)
 
-- le bouton '**meteo parameters**' : est utilisé seulement dans le cas du module thermique, pour ajouter les conditions météo dans le temps.
+- le bouton '**meteo parameters**' : est utilisé seulement dans le cas du module thermic, pour prendre en compte la variation des conditions météo dans le temps.
     - Le menu des paramètres météorologique permet de choisir le choix de la météo en la cochant dans la liste.
 
     ![meteo_wq.png](images/windows/meteo_wq.png)
@@ -115,7 +115,7 @@ Dans cet onglet, on choisi les différents paramètres pour le module choisi com
     - De plus, il est possible dans ce menu de d'éditer/ supprimer ou créer une météo.
         - Pour la création d'une météo, il faut cliquer sur le bouton '**New Setting**'.
         - Puis ajouter les données météorologiques. 
-        - Dans le cas d'une modélisation d'évèenement, il est possible d'ajouter une date de référence pour dater données.
+        - Dans le cas d'une modélisation d'évènement, il est possible d'ajouter une date de référence pour dater les données.
         - Enfin, un fichier météo peut être importer avec le bouton '**Import**' lors de la création d'une météo. Exemple de fichier:
         ```
         # Test
