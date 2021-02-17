@@ -13,14 +13,15 @@ Pour le coefficient DKe :
 0.2 \leq M \leq 1
 $$ --> 
 
-<div align="center"><img style="background: white;" src="svg\DJsRruNLzD.svg"></div>
+<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=0.2%20%5Cleq%20M%20%5Cleq%201%0D"></div>
 
 Pour le coefficient DKs :
 <!-- $$
 0.3 \leq M \leq 1
 $$ --> 
 
-<div align="center"><img style="background: white;" src="svg\ebSlPSCL2y.svg"></div>
+<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=0.3%20%5Cleq%20M%20%5Cleq%201%0D"></div> 
+
 
 Pour le coefficient  DKp :
 
@@ -116,7 +117,7 @@ M/ Valeur de e | 0 | 0.80 | 0.85 | 0.90 | 0.95 | 1.00 | 1.00
 
 ## Coefficient DKs de Type A
 
-M/<!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\phi.svg"> | 0 | 10 | 20 | 30 | 40 | 45 | >45
+M/<!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cphi"> | 0 | 10 | 20 | 30 | 40 | 45 | >45
 ------|-------|--------|------|-------|-------|-------|-------
 0.000 | 0.000 | -0.100 | -0.199 | -0.348 | -0.501 | -0.599|  -0.599
 0.300 | 0.000 | -0.100 | -0.199 | -0.348 | -0.501 | -0.599|  -0.599
@@ -132,7 +133,7 @@ M/<!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" 
 
 ## Coefficient DKs de Type B
 
-M/<!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\phi.svg"> | 0 | 15 | 30  | 45 | >45
+M/<!-- $\phi$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cphi"> | 0 | 15 | 30  | 45 | >45
 ------|-------|--------|------|-------|-------
 0.000 | 0.000 | -0.094 | -0.266 | -0.494 | -0.594
 0.300 | 0.000 | -0.094 | -0.266 | -0.494 | -0.594
