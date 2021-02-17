@@ -109,7 +109,7 @@
 - [6. Fichiers Mascaret](mascaret_fichier#6-Fichiers-Mascaret)
 
 # Appendices
-- [Abaques de la méthode de Bradley :Fr:](Abaques_bradley#Abaques-de-la-méthode-de-Bradley)
+- [Abaques de la méthode de Bradley :fr: ](Abaques_bradley#Abaques-de-la-méthode-de-Bradley)
 
 # [Bibliography](Biblio#Bibliography)
 
