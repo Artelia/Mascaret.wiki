@@ -50,7 +50,6 @@
         - [4.2.3. Extraction de la géométrie du MNT sur les profils](Creation_model#423-extraction-de-la-géométrie-du-mnt-sur-les-profils)
         - [4.2.4. Construction manuelle des points altimétriques de chaque profil](Creation_model#424-construction-manuelle-des-points-altimétriques-de-chaque-profil)
         - [4.2.5. Ponts](Creation_model#425-ponts)
-
     - [4.3. Singularités](singularite#43-singularités)
         - [4.3.1. Description des lois](singularite#431-description-des-lois)
             - [4.3.1.1. Loi de seuil](singularite#4311-loi-de-seuil)

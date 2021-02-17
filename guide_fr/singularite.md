@@ -359,15 +359,12 @@ k(R) = -25 R^2 + 40 R -15
 $$ --> 
 
 <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=k(R)%20%3D%20-25%20R%5E2%20%2B%2040%20R%20-15%0D"></div>  
-
-
 <!-- $$
- k(1)=0 \quad k(R_0)=1
+k(1)=0 \quad  k(R_0)=1
 $$ --> 
 
-<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%20k(1)%3D0%20%5Cquad%20k(R_0)%3D1%0D"></div>  
-
-
+<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=k(1)%3D0%20%5Cquad%20%20k(R_0)%3D1%0D"></div>
+ 
 où <!-- $R_0 = 0.8$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=R_0%20%3D%200.8"> dans la version de LIDO
 </li>
 <li> <u>On est en régime d'écoulement noyé et on applique la formule :</u><br>
