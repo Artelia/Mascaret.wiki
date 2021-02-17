@@ -1,5 +1,6 @@
 ## 4.3. Singularités
 Pour rappel, dans Mascaret, on appelle singularité toute section de la rivière où les équations de Saint-Venant ne sont pas appliquées. Pour permettre la réalisation des calculs de ligne d'eau, il est alors nécessaire d'utiliser, à la place des équations de Saint-Venant, de nouvelles équations (relations de transfert) définissant la « loi » de la singularité traitée.
+<img style="transform: translateY(0.1em); background: white;" src="svg\0zvonxesYu.png"> 
 - L'équation de continuité est toujours réduite à <!-- $Q_{am} = Q_{av}$ --> <img style="transform: translateY(0.1em); background: white;" src="svg\0zvonxesYu.svg"> traduisant ainsi l'égalité du débit de chaque côté de la singularité et l'absence de stockage dans la singularité elle-même.
 - L'équation dynamique est spécifique à chaque singularité. Elle s'exprime de manière générale sous la forme:<div align="center"><!-- $F(Q, Z_{am}, Z_{av}) = 0. $ --> <img style="transform: translateY(0.1em); background: white;" src="svg\LsZzmUoNqy.svg"> </div>
 F constitue alors la « loi de débitance » de la singularité qui est utilisée dans Mascaret sous forme discrétisée.
