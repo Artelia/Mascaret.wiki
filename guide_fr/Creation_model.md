@@ -88,6 +88,18 @@ Dans une même branche, il est possible de définir différentes zones de frotte
 - Ouvrir la table d'attributs
     - vérifier/corriger les champs **zoneabsstart** et **zoneabsend** (on doit avoir zoneabsend=zoneabsstart pour chaque transition entre deux "**zonenum**")
     - renseigner les champs **minbedcoef**, **majbedcoef** avec les coefficients de Strickler (Ks) du lit mineur et du lit majeur.
+Warning
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Les zones doivent être numéroté unique dans l'ordre croissant des Pk. _
+
+</ul>
+
+---   
 
 C'est également dans cette couche que l'on règle pour chaque zone :
 - le **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils
