@@ -95,7 +95,7 @@ Warning
 :warning: **Attention :**
 <ul>
 
-_Les zones doivent être numéroté unique dans l'ordre croissant des Pk. _
+_Les zones doivent être numérotées  dans l'ordre croissant des Pk avec un numéro unique par zone. _
 
 </ul>
 
