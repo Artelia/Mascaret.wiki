@@ -701,8 +701,8 @@ Cette fois-ci le seuil mobile sera géré pour maintenir une cote d'exploitation
 
 Les données à renseigner sont :
 -	la cote d'exploitation (Zregulation)
--	les cotes basse (Zbas) et haute(Zhaut)  du seuil mobile
--	les vitesses d'abaissement (Vabaissement) et de remontée(Vrehaussement)  
+-	les cotes basse (Zbottom) et haute(Ztop)  du seuil mobile
+-	les vitesses d'abaissement (Vlowering) et de remontée(Vraising)  
 
 Il n'y a pas besoin de renseigner l'emplacement de la cote à respecter, Mascaret prend automatiquement la cote dans la section de calcul immédiatement en amont du seuil.
 
