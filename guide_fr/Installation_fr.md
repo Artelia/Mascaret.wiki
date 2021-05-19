@@ -27,7 +27,6 @@ Après installation, il faut à présent créer une base de données, nécessair
 Se rendre dans postgreSQL via pgAdmin (Logiciel de gestion de la base PostgreSQL, à installer également).
 
 * Cliquer doit sur **Database -> New database**. La nommer « nomdelabasededonnee »
-* Rajouter une extension postgis : **Extension -> New extension -> La renommer Postgis**
 
 Maintenant que la base de données est créée, le plugin peut être installé.
 
