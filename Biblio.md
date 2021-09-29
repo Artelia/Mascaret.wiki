@@ -4,3 +4,5 @@ BRADLEY. (1960). Hydraulics of bridge waterways. Washington: Bureau of Public Ro
 
 CARLIER, M. (1972). Hydraulique générale et appliquée. Eyrolles. 
 
+Vigicrues (27 février 2015) Guide d'utilisation - SCORES V1.3.3
+
