@@ -106,6 +106,7 @@
     - [5.5 Bouton 'Basin results'](Calcul_et_exploitation#55-bouton-basin-results)
     - [5.6 Bouton déplacement d'ouvrage mobile](Calcul_et_exploitation#56-bouton-déplacement-douvrage-mobile)
     - [5.7 Suppression des résultats d'un run](Calcul_et_exploitation#57-suppression-des-résultats-dun-run)
+    - [5.8 Calucul des Scores](Calcul_et_exploitation#58-Calcul-des-Scores)
 - [6. Fichiers Mascaret](mascaret_fichier#6-Fichiers-Mascaret)
 
 # Appendices
