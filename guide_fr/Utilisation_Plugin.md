@@ -96,8 +96,29 @@ Pour ouvrir le modèle depuis un autre poste sur lequel le plugin Mascaret est i
 
 ## 3.5. Exporter un modèle
 Pour exporter le modèle, il y a deux façons :
-- cliquer sur le bouton ![dbExtractModel.png](images/icones/dbExtractModel.png). Possible si le serveur postgres est en local sur le PC, mais pas s'il est à distance
-- export d'un backup depuis pgAdmin : suivre procédure « **BACKUP dans Pgadmin 4** » ci-dessous
+- cliquer sur le bouton ![dbExtractModel.png](images/icones/dbExtractModel.png). Possible si le serveur postgres est en local sur le PC, mais pas s'il est à distance 
+
+- export d'un backup depuis pgAdmin : suivre procédure « **BACKUP dans Pgadmin 4** » décrite par la suite. Notez que l'importation se fera également dans Pgadmin 4.
+
+**GUI** ![dbExtractModel.png](images/icones/dbExtractModel.png)
+
+Lorsque vous cliquez sur le bouton une interface graphique, s'ouvre vous permettant de choisir si vous voulez enregistrer l'ensemble des résultats (il faut cocher la **"Export all Results"**) ou juste certain (en cochant les scénarios que vous voulez), ou bien encore aucun résultats (si rien est coché).
+
+![export1.png](images/windows/export1.png)
+
+Puis cliquez sur le bouton **"Export"** pour l'exportation se fasse.
+Cela générera deux fichiers. Le premier fichier est un fichier métadata que nous utiliserons lors des importations. Il contient :
+ * la version du plugin
+ * la version de PostgreSQL
+ * le nom du schéma
+ * la date d'export
+ * le nom du schéma contenue dans le fichier *.psql
+
+Le second fichier contient les information PostgreSQL.
+
+
+**BACKUP dans Pgadmin 4** 
+
     - Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.
     Pour cela deux solutions possibles :
         - depuis le plugin Mascaret avec le bouton ![croix.png](images/icones/croix.png) (voir [§ 5.7](Calcul_et_exploitation#57-Suppression-des-résultats-d-un-run))
@@ -122,7 +143,40 @@ Pour exporter le modèle, il y a deux façons :
 
 Pour importer le modèle, il y a deux façons :
 - cliquer sur le bouton ![dbImportModel.png](images/icones/dbImportModel.png)
-- import d'un backup depuis pgAdmin : suivre procédure « **RESTORE dans Pgadmin 4** » ci-dessous
+- import d'un backup depuis pgAdmin : suivre procédure « **RESTORE dans Pgadmin 4** » décrite par la suite.
+
+**GUI** ![dbImportModel.png](images/icones/dbImportModel.png)
+
+Lorsque vous cliquez sur l'importation une interface graphique s'ouvre (voir image ci-dessous).
+
+![import1.png](images/windows/import1.png)
+En cliquant sur le bouton ayant **"..."**, il est possible de choisir le fichier à importer. Celui a sélectionné est le fichier métadata (*.json).
+
+Après la sélection du fichier, les champs **"Model Name"**, **"Plugin Version"** et **"Postgres Version"** sont affiché.
+Chacun de valeur des champs pourra se colorer en 3 couleur :
+* vert: Ok pour l'importation
+* orange:  l'importation sera possible mais des actions seront à mener.
+* rouge:  l'importation est impossible 
+
+
+Pour le **"Model Name"** :
+* Vert : Il n'y aura pas de conflit pour le nom du modèle
+* Orange : lors de l'importation, il sera demandé si vous voulez écraser ou importer le modèle avec un autre nom
+
+Pour le **"Plugin version"** :
+* Vert : le modèle vient d'une version du plugin similaire
+* Orange : le modèle vient d’une version antérieure du plugin. Il sera alors le mettre à jours à son ouverture.
+* Rouge : le modèle vient version plus récente au plugin. Il faudra alors mettre à jours son plugin avant l'importation
+
+Pour le **"Postgres Version"** :
+* Vert : importation possible
+* Rouge: importation impossible sûrement dû à un PostgreSQL trop ancien par rapport à celui utilisé pour l'exportation.
+
+
+
+
+« **RESTORE dans Pgadmin 4** »
+
 A la fin, pensez à mettre à jour les bases de données de modèles fabriqués avec une autre version du plugin : [§ 3.7](#37-Mise-à-jour-la-base-de-données-d-un-modèle)
     - Créer un nouveau modèle : cliquer droit sur la rubrique **Schemas -> Create -> Schema**. Compléter le nom (Name) et cliquer sur Save.
 ![postgres_import1.png](images/windows/postgres_import1.png)

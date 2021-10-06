@@ -1,22 +1,22 @@
 # 6. Fichiers Mascaret
 
-L’exécutable utilisée est sous windows dans le répertoire suivant: 
+L'exécutable utilisée est sous windows dans le répertoire suivant: 
 ```
 C:\Users\xxx\AppData\Roaming\QGIS\QGIS3\profiles\default\python\plugins\Mascaret\bin
 ```
-Les fichiers nécessaires à l’exécution de Mascaret sont créés dans le répertoire : 
+Les fichiers nécessaires à l'exécution de Mascaret sont créés dans le répertoire : 
 ```
 C:\Users\xxx\AppData\Roaming\QGIS\QGIS3\profiles\default\python\plugins\Mascaret\mascaret 
 ```
-et l’exécution de Mascaret s’y s’effectue.
+et l'exécution de Mascaret s'y s'effectue.
 
 
 - mascaret.geo : fichier descriptif de la géométrie de Mascaret, en particulier des profils en travers.
 - mascaret.casier (uniquement si présence de casiers) : fichier descriptif des lois hauteur - volume des casiers
-- mascaret.lig : fichier descriptif de la ligne d’eau calculée par Mascaret à un instant donné
-- mascaret.xcas : c’est le fichier descriptif du modèle Mascaret. Il contient des informations sur les casiers et leur liaison le cas échéant.
-    - mascaret_init.xcas : sert au calcul d’initialisation en permanent qui permet de générer le .lig à partir du quel le calcul non permanent démarre.
-- mascaret.lis : fichier listing (= de logs) du modèle qui permet de suivre l’avancement des variables calculées et les messages d’erreur **en cas de plantage**.
+- mascaret.lig : fichier descriptif de la ligne d'eau calculée par Mascaret à un instant donné
+- mascaret.xcas : c'est le fichier descriptif du modèle Mascaret. Il contient des informations sur les casiers et leur liaison le cas échéant.
+    - mascaret_init.xcas : sert au calcul d'initialisation en permanent qui permet de générer le .lig à partir du quel le calcul non permanent démarre.
+- mascaret.lis : fichier listing (= de logs) du modèle qui permet de suivre l'avancement des variables calculées et les messages d'erreur **en cas de plantage**.
     - Un message d'erreur peu explicite mais qui peut parfois en dire long
     - Utilisation du fichier listing (pour identifier d'où vient le plantage)
     Exemples :
