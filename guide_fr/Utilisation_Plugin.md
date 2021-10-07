@@ -102,11 +102,11 @@ Pour exporter le modèle, il y a deux façons :
 
 **GUI** ![dbExtractModel.png](images/icones/dbExtractModel.png)
 
-Lorsque vous cliquez sur le bouton une interface graphique, s'ouvre vous permettant de choisir si vous voulez enregistrer l'ensemble des résultats (il faut cocher la **"Export all Results"**) ou juste certain (en cochant les scénarios que vous voulez), ou bien encore aucun résultats (si rien est coché).
+Lorsque vous cliquez sur le bouton, une interface graphique s'ouvre vous permettant de choisir si vous voulez enregistrer l'ensemble des résultats (il faut cocher la **"Export all Results"**) ou juste certains (en cochant les scénarios que vous voulez), ou bien encore aucun résultat (si rien n'est coché).
 
 ![export1.png](images/windows/export1.png)
 
-Puis cliquez sur le bouton **"Export"** pour l'exportation se fasse.
+Puis cliquez sur le bouton **"Export"** pour que l'exportation se fasse.
 Cela générera deux fichiers. Le premier fichier est un fichier métadata que nous utiliserons lors des importations. Il contient :
  * la version du plugin
  * la version de PostgreSQL
@@ -122,7 +122,7 @@ Le second fichier contient les information PostgreSQL.
     - Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.
     Pour cela deux solutions possibles :
         - depuis le plugin Mascaret avec le bouton ![croix.png](images/icones/croix.png) (voir [§ 5.7](Calcul_et_exploitation#57-Suppression-des-résultats-d-un-run))
-        - vider les valeurs des tables suivantes depuis pgAdmin : _runs_, _results_, _results_sect_,  _results_var_, _run_graph_ et si la base de donnée a était créé avec une ancienne version du plugin, il faut également le faire avec les tables _resultats_, _resultats_basin_ et _resultats_links_
+        - vider les valeurs des tables suivantes depuis pgAdmin : _runs_, _results_, _results_sect_,  _results_var_, _run_graph_ et si la base de donnée a été créée avec une ancienne version du plugin, il faut également le faire avec les tables _resultats_, _resultats_basin_ et _resultats_links_
          Pour chaque table, cliquer doit > Truncate> Truncate, OK
 ![postgres_export1.png](images/windows/postgres_export1.png)
         - Cliquer **droit** sur le modèle dans la rubrique "**Schemas**" puis cliquer sur "**Backup**"
@@ -152,11 +152,11 @@ Lorsque vous cliquez sur l'importation une interface graphique s'ouvre (voir ima
 ![import1.png](images/windows/import1.png)
 En cliquant sur le bouton ayant **"..."**, il est possible de choisir le fichier à importer. Celui a sélectionné est le fichier métadata (*.json).
 
-Après la sélection du fichier, les champs **"Model Name"**, **"Plugin Version"** et **"Postgres Version"** sont affiché.
-Chacun de valeur des champs pourra se colorer en 3 couleur :
-* vert: Ok pour l'importation
-* orange:  l'importation sera possible mais des actions seront à mener.
-* rouge:  l'importation est impossible 
+Après la sélection du fichier, les champs **"Model Name"**, **"Plugin Version"** et **"Postgres Version"** sont affichés.
+Les valeurs des champs pourra se colorer en 3 couleur :
+* Vert: Ok pour l'importation
+* Orange:  l'importation sera possible mais des actions seront à mener.
+* Rouge:  l'importation est impossible 
 
 
 Pour le **"Model Name"** :
@@ -165,12 +165,12 @@ Pour le **"Model Name"** :
 
 Pour le **"Plugin version"** :
 * Vert : le modèle vient d'une version du plugin similaire
-* Orange : le modèle vient d’une version antérieure du plugin. Il sera alors le mettre à jours à son ouverture.
-* Rouge : le modèle vient version plus récente au plugin. Il faudra alors mettre à jours son plugin avant l'importation
+* Orange : le modèle vient d’une version antérieure du plugin. Il sera alors le mettre à jour à son ouverture.
+* Rouge : le modèle vient version plus récente au plugin. Il faudra alors mettre à jour son plugin avant l'importation
 
 Pour le **"Postgres Version"** :
 * Vert : importation possible
-* Rouge: importation impossible sûrement dû à un PostgreSQL trop ancien par rapport à celui utilisé pour l'exportation.
+* Rouge: importation impossible sans doute à cause d'un PostgreSQL trop ancien par rapport à celui utilisé pour l'exportation.
 
 
 
