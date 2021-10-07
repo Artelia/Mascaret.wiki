@@ -458,7 +458,7 @@ La différence est que le score est calculé avec seulement l'observation sur le
 :bulb: **Astuce :**
 <ul>
 
-_Comme vu précédemment, il est possible dans le cas de calcul sans évènement de lié une observation à un profile et donc en modifiant la **"Reference Time"** du modèle de calculer des scores. Cependant l'observation sur ce profile n'est pas visualisable car les données du modèle non pas de date de référence._
+_Comme vu précédemment, il est possible dans le cas de calcul sans évènement de lié une observation à un profile et donc en modifiant la **"Reference Time"** du modèle de calculer des scores. Cependant l'observation sur ce profil n'est pas visualisable car les données du modèle n'ont pas de date de référence._
 
 </ul>
 
