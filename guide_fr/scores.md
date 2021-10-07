@@ -22,7 +22,7 @@ Puis nous décrirons les autres erreurs :
 
 Plusieurs notations seront, d'ailleurs, reprises tous le long des descriptions. Elles sont données indifféremment pour l'une ou l'autre des variables hauteur ou débit :
 * <!-- $H_{obs}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=H_%7Bobs%7D"> (ou <!-- $Q_{obs}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bobs%7D">) : est la valeur observée
-* $H_{mod}$ (ou <!-- $Q_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bmod%7D">): est la valeur prévue par un modèle donné
+* <!-- $H_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=H_%7Bmod%7D"> (ou <!-- $Q_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bmod%7D">): est la valeur prévue par un modèle donné
 * $n$ : le nombre de valeurs considérées
 * <!-- $\overline{H_{obs}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Coverline%7BH_%7Bobs%7D%7D"> ou <!-- $\overline{Q_{obs}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Coverline%7BQ_%7Bobs%7D%7D">: moyenne arithmétique des hauteurs ou débits observés
 #### 5.8.1.1 **Scores d'erreurs simples**
@@ -190,7 +190,7 @@ Ce critère se prête bien aux calculs par classes, avec rephasage ou en phase d
 #### 5.8.1.3 **Erreurs sur les volumes**
 Il s'agit, en débit uniquement, de comparer les volumes des crues observées et simulées, qui se calculent par l'intégrale des courbes d'observations et de prévisions (c'est à dire l'aire comprise sous ces courbes), soit :
 
-$\int Q_{mod}(t) − \int Q_{obs}(t)$ 
+<!-- $\int Q_{mod}(t) − \int Q_{obs}(t)$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cint%20Q_%7Bmod%7D(t)%20%E2%88%92%20%5Cint%20Q_%7Bobs%7D(t)"> 
 
 Cela donne après discrétisation :
 <!-- $[\sum_{i=1}^n Q_{mod}(t) . \Delta t] - [\sum_{i=1}^n Q_{obs}(t) . \Delta t] $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%5Csum_%7Bi%3D1%7D%5En%20Q_%7Bmod%7D(t)%20.%20%5CDelta%20t%5D%20-%20%5B%5Csum_%7Bi%3D1%7D%5En%20Q_%7Bobs%7D(t)%20.%20%5CDelta%20t%5D">
