@@ -193,7 +193,7 @@ Pour le **"Postgres Version"** :
 * Sélectionner le modèle que vous souhaitez mettre à jour, a priori celui qui vient d'être créé (il sera écrasé par le modèle importé).
 * Cliquer droit sur le modèle dans la rubrique Schéma puis cliquer sur "**Restore**"
 
-    ![postgres_import2.png](images/windows/postgres_import2.png)
+![postgres_import2.png](images/windows/postgres_import2.png)
 
 * Onglet 'General' :
     * Format : "**Custom or tar**"
@@ -201,7 +201,7 @@ Pour le **"Postgres Version"** :
     * Role name : saisir le user d'authentification métier (s'il existe) au serveur postgres. Exemple : "mascaret" (sinon "postgres", qui est le user qui a tous les droits)
 * Onglet "**Restore options**", choisir Pre-data, Data, et Post-data et Clean before restore
 
-        ![postgres_import3.png](images/windows/postgres_import3.png)
+![postgres_import3.png](images/windows/postgres_import3.png)
 
 * cliquer sur "Restore" en bas à droite de la fenêtre
 
