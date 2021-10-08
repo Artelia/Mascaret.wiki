@@ -305,7 +305,8 @@ L'accès au calcul global des scores peut être fait dans la section **Post-trea
 :warning: **Attention :**
 <ul>
 
-_Le calcul des scores global est fait sur un scénario où l'ensemble des observations sont pris en comptes. C'est à dire par exemple pour le calcul de l'erreur moyenne de l'ensemble des écarts <!-- $[ H_{mod}(t)-H_{obs}(t) ]$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5D"> est sommé sans distinction des observations avant de la divisé par le nombre d'élément._
+_Le calcul des scores global est fait sur un scénario où l'ensemble des observations sont pris en comptes.
+Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts <!-- $[ H_{mod}(t)-H_{obs}(t) ]$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5D"> est  calculé sans distinction entre les différentes observation. Puis la moyenne est calculé à partir de ces écarts calculés._
 
 </ul>
 
