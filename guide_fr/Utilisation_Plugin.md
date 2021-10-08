@@ -126,7 +126,7 @@ Le second fichier contient les information PostgreSQL.
          Pour chaque table, cliquer doit > Truncate> Truncate, OK
 ![postgres_export1.png](images/windows/postgres_export1.png)
         - Cliquer **droit** sur le modèle dans la rubrique "**Schemas**" puis cliquer sur "**Backup**"
-![postgres_import1.png](images/windows/postgres_import1.png)
+![postgres_import1.png](images/windows/postgres_export2.png)
     - Onglet "General" :
         - Filename : choisir un nom en "**.sql**" ou "**.backup**" et l'emplacement du fichier en cliquant sur « ... »
         - Format : "**Tar**"
