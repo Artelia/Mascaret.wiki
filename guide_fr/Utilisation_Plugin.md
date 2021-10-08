@@ -119,23 +119,30 @@ Le second fichier contient les information PostgreSQL.
 
 **BACKUP dans Pgadmin 4** 
 
-    - Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.
-    Pour cela deux solutions possibles :
-        - depuis le plugin Mascaret avec le bouton ![croix.png](images/icones/croix.png) (voir [§ 5.7](Calcul_et_exploitation#57-Suppression-des-résultats-d-un-run))
-        - vider les valeurs des tables suivantes depuis pgAdmin : _runs_, _results_, _results_sect_,  _results_var_, _run_graph_ et si la base de donnée a été créée avec une ancienne version du plugin, il faut également le faire avec les tables _resultats_, _resultats_basin_ et _resultats_links_
-         Pour chaque table, cliquer doit > Truncate> Truncate, OK
+Au préalable, supprimer les résultats de simulations pour réduire la taille du fichier backup.
+
+* Pour cela deux solutions possibles :
+    * depuis le plugin Mascaret avec le bouton ![croix.png](images/icones/croix.png) (voir [§ 5.7](Calcul_et_exploitation#57-Suppression-des-résultats-d-un-run))
+    * vider les valeurs des tables suivantes depuis pgAdmin : _runs_, _results_, _results_sect_,  _results_var_, _run_graph_ et si la base de donnée a été créée avec une ancienne version du plugin, il faut également le faire avec les tables _resultats_, _resultats_basin_ et _resultats_links_ <br>
+Pour chaque table, cliquer doit > Truncate> Truncate, OK
+
 ![postgres_export1.png](images/windows/postgres_export1.png)
-        - Cliquer **droit** sur le modèle dans la rubrique "**Schemas**" puis cliquer sur "**Backup**"
+
+* Cliquer **droit** sur le modèle dans la rubrique "**Schemas**" puis cliquer sur "**Backup**"
+
 ![postgres_import1.png](images/windows/postgres_export2.png)
-    - Onglet "General" :
-        - Filename : choisir un nom en "**.sql**" ou "**.backup**" et l'emplacement du fichier en cliquant sur « ... »
-        - Format : "**Tar**"
-        - Encoding : "**UTF8**"
-        - Role name : saisir le user d'authentification métier (s'il existe) au serveur postgres.
+
+* Onglet "General" :
+        * Filename : choisir un nom en "**.sql**" ou "**.backup**" et l'emplacement du fichier en cliquant sur « ... »
+        * Format : "**Tar**"
+        * Encoding : "**UTF8**"
+        * Role name : saisir le user d'authentification métier (s'il existe) au serveur postgres.
         Exemple : "mascaret" (sinon "postgres", qui est le user qui a tous les droits)
-    - Onglet "**Dump options**", choisir Yes pour Pre-data, Data, et Post-data
+    * Onglet "**Dump options**", choisir Yes pour Pre-data, Data, et Post-data
+
 ![postgres_import2.png](images/windows/postgres_import2.png)
-    - cliquer sur "**Backup**" en bas à droite de la fenêtre
+
+* cliquer sur "**Backup**" en bas à droite de la fenêtre
 
 => On obtient le fichier désiré.
 
