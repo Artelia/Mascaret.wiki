@@ -102,7 +102,7 @@ Pour exporter le modèle, il y a deux façons :
 
 **GUI** ![dbExtractModel.png](images/icones/dbExtractModel.png)
 
-Lorsque vous cliquez sur le bouton, une interface graphique s'ouvre vous permettant de choisir si vous voulez enregistrer l'ensemble des résultats (il faut cocher la **"Export all Results"**) ou juste certains (en cochant les scénarios que vous voulez), ou bien encore aucun résultat (si rien n'est coché).
+Lorsque vous cliquez sur le bouton, une interface graphique s'ouvre vous permettant de choisir si vous voulez enregistrer l'ensemble des résultats (il faut cocher la case **"Export all Results"**) ou juste certains (en cochant les scénarios que vous voulez), ou bien encore aucun résultat (si rien n'est coché).
 
 ![export1.png](images/windows/export1.png)
 
@@ -112,7 +112,7 @@ Cela générera deux fichiers. Le premier fichier est un fichier métadata que n
  * la version de PostgreSQL
  * le nom du schéma
  * la date d'export
- * le nom du schéma contenue dans le fichier *.psql
+ * le nom du schéma contenu dans le fichier *.psql
 
 Le second fichier contient les information PostgreSQL.
 
@@ -153,7 +153,7 @@ Lorsque vous cliquez sur l'importation une interface graphique s'ouvre (voir ima
 En cliquant sur le bouton ayant **"..."**, il est possible de choisir le fichier à importer. Celui a sélectionné est le fichier métadata (*.json).
 
 Après la sélection du fichier, les champs **"Model Name"**, **"Plugin Version"** et **"Postgres Version"** sont affichés.
-Les valeurs des champs pourra se colorer en 3 couleur :
+Les valeurs des champs pourront se colorer en 3 couleur :
 * Vert: Ok pour l'importation
 * Orange:  l'importation sera possible mais des actions seront à mener.
 * Rouge:  l'importation est impossible 
@@ -165,8 +165,8 @@ Pour le **"Model Name"** :
 
 Pour le **"Plugin version"** :
 * Vert : le modèle vient d'une version du plugin similaire
-* Orange : le modèle vient d’une version antérieure du plugin. Il sera alors le mettre à jour à son ouverture.
-* Rouge : le modèle vient version plus récente au plugin. Il faudra alors mettre à jour son plugin avant l'importation
+* Orange : le modèle vient d’une version antérieure du plugin. Il faudra alors le mettre à jour à son ouverture.
+* Rouge : le modèle vient d'une version plus récente du plugin. Il faudra alors mettre à jour son plugin avant l'importation
 
 Pour le **"Postgres Version"** :
 * Vert : importation possible
