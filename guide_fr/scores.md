@@ -5,14 +5,13 @@ La seconde est au niveau du profil. S'il y a des observations associées, il est
 
 Il faut noter que pour permettre le calcul des scores, les résultats du modèle sont rééchantillonnés de façon à correspondre aux temps des observations.
 
-Dans un premier temps, les formules des scores seront décrites. Pour cela nous reprenons en grande partie la documentation de l'utilitaire Scores.
-Dans un second temps, nous présenterons les GUI utilisés pour le calcul des scores.
+Dans un premier temps, les formules des scores seront décrites. Et dans un second temps, nous présenterons les GUI utilisés pour le calcul des scores.
 
 
 
 
 ### 5.8.1 Formulations des Scores
-Dans cette partie, nous allons donc reprendre les descriptions des scores faites dans la documentation d'un utilitaire, nommé Scores.
+Dans cette partie, nous allons donc reprendre les descriptions des scores faites dans le document d'utilisation du logiciel Scores, développé au sein de [Vigicrue](scorVigi).
 Nous débuterons par les scores d'erreurs "simples".
 Puis nous décrirons les autres erreurs :
 * le critère de Nash-Sutcliffe
