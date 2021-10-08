@@ -1,7 +1,7 @@
 ## 5.8 Calcul des Scores
-A travers le plugin mascaret, les scores peuvent être calculé de deux manières différentes.
-La première est globale, c'est à dire que nous prenons l'ensemble des observations lié au modèle pour calculer les scores.
-La seconde est au niveau du profile. S'il y a des observations associées, il est alors possible de calculer les scores entre les observations et les modèles.
+A travers le plugin mascaret, les scores peuvent être calculés de deux manières différentes.
+La première est globale, c'est à dire que nous prenons l'ensemble des observations liées au modèle pour calculer les scores.
+La seconde est au niveau du profil. S'il y a des observations associées, il est alors possible de calculer les scores entre les observations et les modèles.
 
 Il faut noter que pour permettre le calcul des scores, les résultats du modèle sont rééchantillonnés de façon à correspondre aux temps des observations.
 
@@ -281,7 +281,7 @@ _Appliquer le critère de persistance pour des délais de prévision très (trop
 ---
 
 ### 5.8.2 Utilisation du GUI pour le calcul des scores
-Dans cette partie, nous revenons plus en détails sur les GUI. Il y a deux variantes l'un pour le calcul global des scores, le deuxièmes pour le calcul local des scores.
+Dans cette partie, nous revenons plus en détail sur les GUI. Il y a deux variantes : l'une pour le calcul global des scores, la deuxième pour le calcul local des scores.
 
 Le GUI global est composé de quatre onglets:
 <ol>
@@ -290,7 +290,7 @@ Le GUI global est composé de quatre onglets:
   <li>L'onglet <b>"Scores Results"</b> : permet de visualiser les résultats des scores </li>
   <li>L'onglet <b>"Scores Distribution"</b> : permet de visualiser les résultats pour la distribution des erreurs</li>
 </ol> 
-Dans le cas du GUI local seul l'onglet <b>"Scores Selection"</b> n'existe pas, si non les autres restes similaires.
+Dans le cas du GUI local seul l'onglet <b>"Scores Selection"</b> n'existe pas, sinon les autres restent similaires.
 
 
 
@@ -323,11 +323,11 @@ Il faut noter qu'un bouton **"clean"** en haut à droite a été ajouté permett
 ![scores_gl3.png](images/windows/scores_gl3bis_fr.png)
 
 Cet onglet peut être divisé en trois parties :
-* La première pour choisir les scores à calculé (cadre bleu sur l'image ci-dessus)
+* La première pour choisir les scores à calculer (cadre bleu sur l'image ci-dessus)
 * La seconde permet d'ajouter les paramètres nécessaires pour le calcul des scores (cadre rouge)
 * La troisième est le bouton de lancement du calcul (cadre vert)
 
-Notons que sur la partie des paramètres, les options ou les paramètres nécessaires pour le calcul des scores s’activeront en fonction des scores coché.
+Notons que sur la partie des paramètres, les options ou les paramètres nécessaires pour le calcul des scores s’activeront en fonction des scores cochés.
 
 Dans le cas de la distribution par exemple il faut indiquer la discrétisation des quantiles (par 10%, ou par 25%, ...).
 
@@ -336,7 +336,7 @@ Dans le cas de la distribution par exemple il faut indiquer la discrétisation d
 :bulb: **Astuce :**
 <ul>
 
-_Pour le calcul des scores d'erreurs simples, il est possible que lors du calcul des erreurs relatives des valeurs d'observation soit nul. L'option "threshold value" peut être activé pour éviter ce problème. Il faut alors indiquer la valeur seuil à partir que les données d'observation soient ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées.
+_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation soit nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées.
 
 </ul>
 
@@ -349,8 +349,8 @@ Le paramètre "Reference Time" est la date initiale du modèle dans le cas d'un 
 :bulb: **Astuce :**
 <ul>
 
-_L'ajout d'une date de référence dans le cas d'un scénario non lié à un événement (scénario n'ayant pas de date initiale) permet le calcul des scores avec des donnée d'observation daté même dans le cas d'un scénario sans événement._
-_D'ailleurs, la date sera affichée en rouge tant qu'il n'y a pas eu de modification de celle-ci._
+_L'ajout d'une date de référence dans le cas d'un scénario non lié à un événement (scénario n'ayant pas de date initiale) permet le calcul des scores avec des donnée d'observation datées même dans le cas d'un scénario sans événement._
+_La date sera d'ailleurs affichée en rouge tant qu'il n'y a pas eu de modification de celle-ci._
 
 </ul>
 
@@ -365,13 +365,13 @@ Les paramètre **"Start Time"** et **"Last Time"** permet d'indiquer les dates d
 :warning: **Attention :**
 <ul>
 
-_Lors de la modification de la date de référence l'ensemble des dates (**"Persistence Start(Last) Time"** et **"Peaks Start(Last) Time"** ) seront mise à jours en fonction de la nouvelle date de référence._
+_Lors de la modification de la date de référence l'ensemble des dates (**"Persistence Start(Last) Time"** et **"Peaks Start(Last) Time"** ) seront mise à jour en fonction de la nouvelle date de référence._
 
 </ul>
 
 ---
 
-Dans le cas de la persistance, il également préciser le pas de temps sur lequel le calcul est fait.
+Dans le cas de la persistance, il faut également préciser le pas de temps sur lequel le calcul est fait.
 Et dans le cas de l'erreur sur les pointes, les coefficients alpha sont demandés pour le cas d'un calcul avec Q (**"alpha_Q"**) et H (**"alpha_Q"**).
 
 
@@ -387,15 +387,15 @@ _Dans la partie paramètres, le bouton default permet de recharger les valeurs i
 ---
 
 Lors du lancement de calcul, s’il y a un manque de données, ou une non correspondance de date par exemple, un pop-up s'ouvrira indiquant les scénarios et les scores ayant un problème.
-Enfin, quand le calcul fini, les onglets "Scores Results" ou "Scores Distribution" seront disponibles.
+Enfin, quand le calcul est fini, les onglets "Scores Results" ou "Scores Distribution" seront disponibles.
 
 **L'onglet "Scores Results"**:
 
 ![scores_gl1.png](images/windows/scores_gl4.png)
 
 Cet onglet permet de visualiser les résultats des scores à l'exception du calcul de la distribution des erreurs. 
-Notez que si des observations pour Q et H existe, le calcul sera fait pour chacune des variables.
-Les erreurs sont affichées sous forme de tableau avec en début de ligne, l'erreur calculée et en entête de colonne le cas calculé. La nomination des colonnes est faite de la façon suivante : 
+Notez que si des observations pour Q et H existent, le calcul sera fait pour chacune des variables.
+Les erreurs sont affichées sous forme de tableau avec en début de ligne l'erreur calculée et en entête de colonne le cas calculé. La nomination des colonnes est faite de la façon suivante : 
 <ul><center>
 {run} - {scénario} </br>
   {variable}</center>
@@ -408,12 +408,11 @@ Les erreurs sont affichées sous forme de tableau avec en début de ligne, l'err
 ![scores_gl1.png](images/windows/scores_gl5.png)
 
 Cet onglet est composé de deux sous onglets, l'un pour les erreurs de distribution et l'autre pour les erreurs absolues de distribution.
-Les erreurs sont affichées comme précédemment sous forme de tableau avec cette fois-ci la distribution en début de ligne et en entête de colonne pour le cas calculé.
+Les erreurs sont affichées comme précédemment sous forme de tableau avec cette fois-ci la distribution en début de ligne et le cas calculé en entête de colonne.
 
 #### 5.8.2.3 **Scores local GUI**
 
-Pour accéder au calcul des scores localement, il faut utiliser le menu le menu hydrogramme ![hydrogramme.png](images/icones/hydrogramme.png)  (voir §[§5.3](Calcul_et_exploitation#53-bouton-dhydrogramme)). 
-En sélectionnant le profil étudié, s’il y a une observation liée au profile. La case **"Compute Scores"** sera disponible (cadre rouge sur l'image ci-dessous). Il suffit alors de la cocher pour changer de mode et pouvoir calculer les scores.
+Pour accéder au calcul des scores localement, il faut utiliser le menu le menu hydrogramme ![hydrogramme.png](images/icones/hydrogramme.png)  (voir [§5.3](Calcul_et_exploitation#53-bouton-dhydrogramme)) en sélectionnant le profil étudié, s’il y a une observation liée au profil. La case **"Compute Scores"** sera disponible (cadre rouge sur l'image ci-dessous). Il suffit alors de la cocher pour changer de mode et pouvoir calculer les scores.
 
 ![scores_gl1.png](images/windows/scores_loc1.png)
 
@@ -422,7 +421,7 @@ En sélectionnant le profil étudié, s’il y a une observation liée au profil
 :bulb: **Astuce :**
 <ul>
 
-_Notez que si la case **"Compute Scores"** est décoché cela permet de revenir au tableau des résultats. Et en la cochant de nouveau, cela permet de revenir sur les onglets des scores sans que vous perdez d'information._
+_Notez que si la case **"Compute Scores"** est décoché cela permet de revenir au tableau des résultats. Et en la cochant de nouveau, cela permet de revenir sur les onglets des scores sans que vous perdiez d'information._
 
 </ul>
 
@@ -439,7 +438,7 @@ _Lors d'un changement de scénario ou de Run les données sur les scores sont re
 
 ---
 
-Lors que la case **"Compute Scores"** est coché. Les onglets permettant le calcul des scores apparaissent (voir image ci-dessous).
+Lorsque la case **"Compute Scores"** est cochée, les onglets permettant le calcul des scores apparaissent (voir image ci-dessous).
 Les onglets sont :
 <ul>
   <li>L'onglet <b>"Scores Parameters"</b> </li>
@@ -447,8 +446,8 @@ Les onglets sont :
   <li>L'onglet <b>"Scores Distribution"</b></li>
   </ul>
 
-Ils sont similaires à leurs utilisations et fonctionnement à ceux pour le calcul global. 
-La différence est que le score est calculé avec seulement l'observation sur le profile étudié.
+Ils sont similaires dans leurs utilisation et fonctionnement à ceux pour le calcul global. 
+La différence est que le score est calculé avec seulement les observations sur le profil étudié.
 
 ![scores_gl1.png](images/windows/scores_loc2.png)
 
@@ -458,7 +457,7 @@ La différence est que le score est calculé avec seulement l'observation sur le
 :bulb: **Astuce :**
 <ul>
 
-_Comme vu précédemment, il est possible dans le cas de calcul sans évènement de lié une observation à un profile et donc en modifiant la **"Reference Time"** du modèle de calculer des scores. Cependant l'observation sur ce profil n'est pas visualisable car les données du modèle n'ont pas de date de référence._
+_Comme vu précédemment, il est possible dans le cas de calcul sans évènement de lier une observation à un profil et donc en modifiant la **"Reference Time"** du modèle de calculer des scores. Cependant l'observation sur ce profil n'est pas visualisable car les données du modèle n'ont pas de date de référence._
 
 </ul>
 
