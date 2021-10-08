@@ -23,7 +23,7 @@ Puis nous décrirons les autres erreurs :
 Plusieurs notations seront, d'ailleurs, reprises tous le long des descriptions. Elles sont données indifféremment pour l'une ou l'autre des variables hauteur ou débit :
 * <!-- $H_{obs}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=H_%7Bobs%7D"> (ou <!-- $Q_{obs}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bobs%7D">) : est la valeur observée
 * <!-- $H_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=H_%7Bmod%7D"> (ou <!-- $Q_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bmod%7D">): est la valeur prévue par un modèle donné
-* $n$ : le nombre de valeurs considérées
+* n : le nombre de valeurs considérées
 * <!-- $\overline{H_{obs}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Coverline%7BH_%7Bobs%7D%7D"> ou <!-- $\overline{Q_{obs}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Coverline%7BQ_%7Bobs%7D%7D">: moyenne arithmétique des hauteurs ou débits observés
 #### 5.8.1.1 **Scores d'erreurs simples**
 Les scores d'erreurs que nous appellerons erreurs simples sont les erreurs suivantes :
@@ -336,7 +336,7 @@ Dans le cas de la distribution par exemple il faut indiquer la discrétisation d
 :bulb: **Astuce :**
 <ul>
 
-_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation soit nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées.
+_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation soit nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées._
 
 </ul>
 
