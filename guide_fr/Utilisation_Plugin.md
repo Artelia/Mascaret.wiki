@@ -149,14 +149,15 @@ Pour chaque table, cliquer doit > Truncate> Truncate, OK
 ## 3.6. Importer un modèle
 
 Pour importer le modèle, il y a deux façons :
-- cliquer sur le bouton ![dbImportModel.png](images/icones/dbImportModel.png)
-- import d'un backup depuis pgAdmin : suivre procédure « **RESTORE dans Pgadmin 4** » décrite par la suite.
+* cliquer sur le bouton ![dbImportModel.png](images/icones/dbImportModel.png)
+* import d'un backup depuis pgAdmin : suivre procédure « **RESTORE dans Pgadmin 4** » décrite par la suite.
 
 **GUI** ![dbImportModel.png](images/icones/dbImportModel.png)
 
 Lorsque vous cliquez sur l'importation une interface graphique s'ouvre (voir image ci-dessous).
 
 ![import1.png](images/windows/import1.png)
+
 En cliquant sur le bouton ayant **"..."**, il est possible de choisir le fichier à importer. Celui a sélectionné est le fichier métadata (*.json).
 
 Après la sélection du fichier, les champs **"Model Name"**, **"Plugin Version"** et **"Postgres Version"** sont affichés.
@@ -184,19 +185,27 @@ Pour le **"Postgres Version"** :
 
 « **RESTORE dans Pgadmin 4** »
 
-A la fin, pensez à mettre à jour les bases de données de modèles fabriqués avec une autre version du plugin : [§ 3.7](#37-Mise-à-jour-la-base-de-données-d-un-modèle)
-    - Créer un nouveau modèle : cliquer droit sur la rubrique **Schemas -> Create -> Schema**. Compléter le nom (Name) et cliquer sur Save.
+
+* Créer un nouveau modèle : cliquer droit sur la rubrique **Schemas -> Create -> Schema**. Compléter le nom (Name) et cliquer sur Save.
+
 ![postgres_import1.png](images/windows/postgres_import1.png)
-    - Sélectionner le modèle que vous souhaitez mettre à jour, a priori celui qui vient d'être créé (il sera écrasé par le modèle importé).
-    - Cliquer droit sur le modèle dans la rubrique Schéma puis cliquer sur "**Restore**"
+
+* Sélectionner le modèle que vous souhaitez mettre à jour, a priori celui qui vient d'être créé (il sera écrasé par le modèle importé).
+* Cliquer droit sur le modèle dans la rubrique Schéma puis cliquer sur "**Restore**"
+
     ![postgres_import2.png](images/windows/postgres_import2.png)
-    - Onglet 'General' :
-        - Format : "**Custom or tar**"
-        - Filename : choisir le fichier en "**.sql**" ou "**.backup**" à restaurer
-        - Role name : saisir le user d'authentification métier (s'il existe) au serveur postgres. Exemple : "mascaret" (sinon "postgres", qui est le user qui a tous les droits)
-    - Onglet "**Restore options**", choisir Pre-data, Data, et Post-data et Clean before restore
+
+* Onglet 'General' :
+    * Format : "**Custom or tar**"
+    * Filename : choisir le fichier en "**.sql**" ou "**.backup**" à restaurer
+    * Role name : saisir le user d'authentification métier (s'il existe) au serveur postgres. Exemple : "mascaret" (sinon "postgres", qui est le user qui a tous les droits)
+* Onglet "**Restore options**", choisir Pre-data, Data, et Post-data et Clean before restore
+
         ![postgres_import3.png](images/windows/postgres_import3.png)
-    - cliquer sur "Restore" en bas à droite de la fenêtre
+
+* cliquer sur "Restore" en bas à droite de la fenêtre
+
+A la fin, pensez à mettre à jour les bases de données de modèles fabriqués avec une autre version du plugin : [§ 3.7](#37-Mise-à-jour-la-base-de-données-d-un-modèle)
 
 ## 3.7. Mise à jour de la base de données d'un modèle
 Lors d'un chargement de modèle construit à partir d'une autre version du plugin que celle installée sur le poste actuellement, une fenêtre demande l'autorisation de mettre à jour le modèle.
