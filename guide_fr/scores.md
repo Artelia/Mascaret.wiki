@@ -11,7 +11,7 @@ Dans un premier temps, les formules des scores seront décrites. Et dans un seco
 
 
 ### 5.8.1 Formulations des Scores
-Dans cette partie, nous allons donc reprendre les descriptions des scores faites dans le document d'utilisation du logiciel Scores, développé au sein de [Vigicrue](scorVigi).
+Dans cette partie, nous allons donc reprendre les descriptions des scores faites dans le document d'utilisation du logiciel Scores, développé au sein de [Vigicrue](#scorVigi).
 Nous débuterons par les scores d'erreurs "simples".
 Puis nous décrirons les autres erreurs :
 * le critère de Nash-Sutcliffe
