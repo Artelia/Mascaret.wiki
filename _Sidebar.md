@@ -106,7 +106,7 @@
     - [5.5 Bouton 'Basin results'](Calcul_et_exploitation#55-bouton-basin-results)
     - [5.6 Bouton déplacement d'ouvrage mobile](Calcul_et_exploitation#56-bouton-déplacement-douvrage-mobile)
     - [5.7 Suppression des résultats d'un run](Calcul_et_exploitation#57-suppression-des-résultats-dun-run)
-    - [5.8 Calucul des Scores](scores#58-Calcul-des-Scores)
+    - [5.8 Calcul des Scores](scores#58-Calcul-des-Scores)
         - [5.8.1 Formulations des Scores](scores#581-Formulations-des-Scores)
             - [5.8.1.1 Scores d'erreurs simples](scores#5811-Formulations-des-Scores)
             - [5.8.1.2 Critère de Nash-Sutcliffe](scores#5812-Critère-de-Nash-Sutcliffe)
