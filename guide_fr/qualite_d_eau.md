@@ -1,4 +1,4 @@
-# 4.10. Qualité d'eau 
+# 4.11. Qualité d'eau 
 Plusieur étapes sont à effectuer lors de l'utilisation de l'un des modules de qualité d'eau:
 - l'onglet **Water Quality** de la table **extremities**
 - la table **tracer_lateral_inflows** dans le cas d'un apport.
@@ -8,7 +8,7 @@ Plusieur étapes sont à effectuer lors de l'utilisation de l'un des modules de 
 
 
 
-## 4.10.1. Menu de création des lois 
+## 4.11.1. Menu de création des lois 
  - Cliquer sur le menu ![lawWQ.png](images/icones/lawWQ.png)
 
 Le menu permet d'éditer, de supprimer, ou de créer de nouvelles lois ainsi que de les visualiser.
@@ -32,7 +32,7 @@ Exemple dans le cas du module thermique où il n'y a que la variable températur
 [...]
 ```
 
-## 4.10.2. Table de création de lois
+## 4.11.2. Table de création de lois
 Pour associer les lois avec des extrémités, il faut se rendre dans l'onglet '**Water Quality**' lorsque vous ouvrez la table '**extremities**' ou lorsqu'une nouvelle extrémité est créée. 
 
 ![table_wq.png](images/windows/table_wq.png)
@@ -43,9 +43,9 @@ Il est également possible de créer des apports pour les traceurs. La table cor
 ![table1_wq.png](images/windows/table1_wq.png)
 
 
-## 4.10.3. Menu de paramètres  
+## 4.11.3. Menu de paramètres  
 
-### 4.10.3.1. Choix du module de qualité d'eau
+### 4.11.3.1. Choix du module de qualité d'eau
 
 Dans ce premier onglet, il faut choisir le module de qualité d'eau qui sera ajouté au modèle. 
 
@@ -71,7 +71,7 @@ _Cocher bien la case d'activation du module de qualité d'eau pour qu'il soit pr
 
 ---
 
-### 4.10.3.2. Initialisation pour la qualité d'eau 
+### 4.11.3.2. Initialisation pour la qualité d'eau 
 
 L'onglet '**Initial Concentrations**' permet d'ajouter l'initialisation des biefs si besoin. 
 L'édition s'effectue comme la création de loi. Cependant, au lieu d'avoir le temps dans la première colonne, il y a le numero de la branch (1er colonne) et l'abscisse du Pk (2nd colonne) avant les valeurs des traceurs.
@@ -92,7 +92,7 @@ _Cocher la case de l'initialisation voulue._
 
 
 
-### 4.10.3.3 Paramètres générales
+### 4.11.3.3 Paramètres générales
 Dans cet onglet, on choisit les différents paramètres pour le module choisi comme :
 - la fréquence de calcul des traceurs.
 - la méthode de convection
@@ -128,7 +128,7 @@ Dans cet onglet, on choisit les différents paramètres pour le module choisi co
         ```
 ![meteo1_wq.png](images/windows/meteo1_wq.png)
 
-### 4.10.4. Onglet '**Results**'
+### 4.11.4. Onglet '**Results**'
 
 Le choix pour les sorties du modèle se font dans l'onglet '**Results**'.
 

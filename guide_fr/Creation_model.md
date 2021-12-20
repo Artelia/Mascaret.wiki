@@ -334,3 +334,31 @@ Les pertes de charge à la Borda (automatiques) peuvent permettre de prendre en 
 
 Il est possible de rajouter un autre perte de charge dans la couche '**hydraulic_head**'.
 
+### 4.2.6. Interpolation du profil
+
+Si dans l’absolu, cette possibilité est assez simple lorsque l’on travaille sur les profils planimétrés (plus de notion de géométrie réelle), la réalisation d’une fonction d’interpolation géométrique est nettement plus complexe puisqu’elle revient à réaliser un « morphing » entre deux profils.  
+
+L’une des manières serait de discrétiser le profile amont et aval et interpolé chacun des points. Cependant il n’y a pas conservation du point bas ou des cotes de débordement lors de l’interpolation, ce qui pose un problème pour avoir une surface hydraulique cohérente pour le profil interpolé.
+Nous avons alors choisi une méthode se basant sur un découpage en zone du profil avec le maintien des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
+
+![interpol1.png](images/windows/interpol1.png)
+
+Pour cela, le profil est découpé en 5 parties (voir image ci-dessus) qui seront traité de manière indépendante :
+-	Lit mineur
+-	Lit majeur gauche
+-	Lit majeur droit
+-	Zone de stockage droit
+-	Zone de stockage gauche
+
+![interpol2.png](images/windows/interpol2.png)
+
+Après la discrétisation pour chacune des rives, les largeurs sont alors l’interpolé linéairement entre la rive du profil amont et celle du profil aval afin d’obtenir la rive du profile interpolé.
+Par la suite les points des rives sont fusionnés pour obtenir la zone du profil interpolé.
+
+La même méthodologie est utilisée pour chacune des zones qui sont ensuite fusionné pour obtenir le profil final interpolé (voir figure ci-dessous).
+
+![interpol3.png](images/windows/interpol3.png)
+
+Dans le cas, où l’une des zones existe dans le profil amont ou aval et n’est pas existant dans le  second profil, alors l’interpolation des rives se font avec le point limite de la zone précédente. 
+Par exemple dans le cas où il n’y aurait pas de lit majeur gauche sur le profile aval, chaque rive du lit majeur gauche du profil amont sera interpolé avec le point de limite gauche du lit mineur du profil aval.
+
