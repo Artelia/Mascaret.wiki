@@ -1,6 +1,6 @@
 ## 5.8 Calcul des Scores
 A travers le plugin mascaret, les scores peuvent être calculés de deux manières différentes.
-La première est globale, c'est à dire que nous prenons l'ensemble des observations liées au modèle pour calculer les scores.
+La première est globale, c'est à dire que nous calculons les scores de l'ensemble des profils qui ont des observations associées.
 La seconde est au niveau du profil. S'il y a des observations associées, il est alors possible de calculer les scores entre les observations et les modèles.
 
 Il faut noter que pour permettre le calcul des scores, les résultats du modèle sont rééchantillonnés de façon à correspondre aux temps des observations.
@@ -394,12 +394,18 @@ Enfin, quand le calcul est fini, les onglets "Scores Results" ou "Scores Distrib
 ![scores_gl1.png](images/windows/scores_gl4.png)
 
 Cet onglet permet de visualiser les résultats des scores à l'exception du calcul de la distribution des erreurs. 
+Il y un sous-onglet par type de scores qui ont eux-mêmes des sous onglet de l'erreur calculé.
 Notez que si des observations pour Q et H existent, le calcul sera fait pour chacune des variables.
-Les erreurs sont affichées sous forme de tableau avec en début de ligne l'erreur calculée et en entête de colonne le cas calculé. La nomination des colonnes est faite de la façon suivante : 
+Les erreurs sont affichées sous forme de tableau avec en début de ligne le run et le scénario avec l'abscisse du profil comme suivant:
 <ul><center>
 {run} - {scénario} </br>
-  {variable}</center>
+  {abscisse}</center>
 </ul>
+Et sur chaque colonne, il y a l'observation et la variable de calcul:
+<ul><center>
+{observation} - {variable}</center>
+</ul>
+
 
 
 
@@ -408,7 +414,12 @@ Les erreurs sont affichées sous forme de tableau avec en début de ligne l'erre
 ![scores_gl1.png](images/windows/scores_gl5.png)
 
 Cet onglet est composé de deux sous onglets, l'un pour les erreurs de distribution et l'autre pour les erreurs absolues de distribution.
-Les erreurs sont affichées comme précédemment sous forme de tableau avec cette fois-ci la distribution en début de ligne et le cas calculé en entête de colonne.
+Les erreurs sont affichées comme précédemment sous forme de tableau avec cette fois-ci la distribution en début de ligne et le cas calculé en entête de colonne :
+<ul><center>
+{run} - {scénario} </br>
+  {abscisse} </br>
+  {observation} - {variable}</center>
+</ul>
 
 #### 5.8.2.3 **Scores local GUI**
 
@@ -427,16 +438,6 @@ _Notez que si la case **"Compute Scores"** est décoché cela permet de revenir 
 
 ---
 
----
-
-:bulb: **Attention :**
-<ul>
-
-_Lors d'un changement de scénario ou de Run les données sur les scores sont remise par défaut._
-
-</ul>
-
----
 
 Lorsque la case **"Compute Scores"** est cochée, les onglets permettant le calcul des scores apparaissent (voir image ci-dessous).
 Les onglets sont :
@@ -449,7 +450,7 @@ Les onglets sont :
 Ils sont similaires dans leurs utilisation et fonctionnement à ceux pour le calcul global. 
 La différence est que le score est calculé avec seulement les observations sur le profil étudié.
 
-![scores_gl1.png](images/windows/scores_loc2.png)
+![scores_gl2.png](images/windows/scores_loc2.png)
 
 
 ---
@@ -463,7 +464,8 @@ _Comme vu précédemment, il est possible dans le cas de calcul sans évènement
 
 ---
 
+Enfin notez que le fonctionnement des scores est également valide avec l'utilisation dans le cas du mutli-graph.
 
-
+![scores_gl3.png](images/windows/scores_loc3.png)
 
 
