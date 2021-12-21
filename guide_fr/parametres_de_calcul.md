@@ -90,6 +90,6 @@ Pour cela il faut aller dans le menu **Tools>Update PK** :
 
 ![update_pk2.png](images/windows/update_pk2.png)
 
-Puis de selectionner les éléments à mettre à jours et de cliquer sur update.
+Puis de sélectionner les éléments à mettre à jours et de cliquer sur update.
 
 ![update_pk.png](images/windows/update_pk.png)
