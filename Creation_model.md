@@ -256,7 +256,7 @@ dalle lidar sur le domaine d'étude.
 Depuis la fenêtre principale du plugin : ![profil.png](images/icones/profil.png) '**Cross section**'
 - Sélectionner cliquer sur la carte sur un profil
     - Une fenêtre d'édition du profil s'ouvre.
-
+![gui_profile_fr.png](images/windows/gui_profile_fr.png)
 ---
 
 :warning: **Attention :**
@@ -288,14 +288,11 @@ _Dans le cas de présence de pont, attention de ne pas avoir de point de la sect
 
 ---
 
-
 - Le cas échéant, cliquer sur '**Zone sélection**', sélectionner la fin/le début des zones de stockage rive gauche/droite puis cliquer sur '**Left/Right Storage Area**'. La zone est alors colorée en vert.
 
 
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > ![alti1.png](images/notice_LIDO_CETMEF_2020/alti1.png)
-
-![gui_profile_fr.png](images/windows/gui_profile_fr.png)
 
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > C'est données regroupent la topographie (lit majeur) et la bathymétrie (lit mineur). On doit tout d'abord identifier, sur le secteur intéressé, les zones suivantes:
@@ -339,7 +336,7 @@ Il est possible de rajouter un autre perte de charge dans la couche '**hydraulic
 Si dans l’absolu, cette possibilité est assez simple lorsque l’on travaille sur les profils planimétrés (plus de notion de géométrie réelle), la réalisation d’une fonction d’interpolation géométrique est nettement plus complexe puisqu’elle revient à réaliser un « morphing » entre deux profils.  
 
 L’une des manières serait de discrétiser le profile amont et aval et interpolé chacun des points. Cependant il n’y a pas conservation du point bas ou des cotes de débordement lors de l’interpolation, ce qui pose un problème pour avoir une surface hydraulique cohérente pour le profil interpolé.
-Nous avons alors choisi une méthode se basant sur un découpage en zone du profil avec le maintien des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
+Nous avons sommes basé sur un découpage en zone du profil avec le maintien du point bas, des cote débordement ainsi que des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
 
 ![interpol1.png](images/windows/interpol1.png)
 
