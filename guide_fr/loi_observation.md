@@ -94,7 +94,7 @@ Dans le cas particulier d’une loi de type "**Weir Zam=f(Q,Z)**", il y a quelqu
 Il a été ajouter le choix de l'abscisse pour l'affichage graphique soit en débit ("**Flowrate**") soit en fonction de la hauteur aval ("**Downstream level**").
 De plus, le table n'est plus des colonnes associées à la première mais une matrice. Il a donc des boutons permettant l'ajout et la suppression respectivement pour le débit et la hauteur en aval.
 
-#### 4.7.1.4 Formats des imports
+#### 4.7.1.4 Formats des fichiers d'importation
 
 Notez que pour faciliter l'importation d’une loi, un bouton un "**Import**" a été fait.
 Il est ainsi possible d'importer deux types de fichier:
