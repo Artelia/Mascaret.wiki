@@ -1,11 +1,73 @@
 ## 4.7. Lois et observations
 Dans le plugin, deux possibilités pour définir les lois.
-### 4.7.1. La table '**laws**'
+<!--### 4.7.1. La table '**laws**'
 - Pour conserver le fonctionnement avec Fudaa, on peut encore travailler en temps relatif et créer les lois (hydrogrammes, etc...) manuellement pour chaque crue.
     * =>   Mais l'utilisation de la méthode '**event**' est plus pratique
 - Elle sert désormais surtout à définir la courbe de tarage aval le cas échéant
     - Le nom de la loi doit correspondre au nom de l'extrémité à laquelle elle s'applique.
     - Pour que la **courbe de tarage** soit utilisable en événementiel, il faut lui définir des dates de validité. Plusieurs courbes de tarage peuvent être renseignées avec des dates différentes.
+-->
+### 4.7.1. Loi 
+# TODO
+
+Un menu permet la gestion des lois autre que celle venant d'observation ("**Hydro law**", ![lawHydro.png](images/icones/lawHydro.png)).
+* Hydrograph Q(t)
+* Limnigraph Z(t)
+* Limnihydrograph Z,Q(t)
+* Rating Curve Z=f(Q)
+* Rating Curve Q=f(Z)
+* Weir Zam=f(Q,Z)
+* Floodgate Zinf,Zup=f(t)
+
+
+Format loi:
+Il y a deux type de format :
+- celle de chroniques temporelles (Z(t), Q(t), (Zinf,Zsup)(t))
+- celle de relation (Z(Q), Q(Z), ,Zamont(Q, Zaval))
+
+Structure générale:
+```
+# commentaire
+[Unité de temps]
+[abscisse-1][ordonnée-1 1]...[ordonnée-n 1]
+.
+.
+.
+[abscisse-n][ordonnée-1 N]...[ordonnée-n N]
+```
+- [Unité de temps] : caractère (1) 
+- [abscisse] : numérique
+- [ordonnée] : numérique
+
+
+
+---
+
+:bulb: **Remarque :**
+<ul>
+
+_L'unitié de temps est seulement lorsque cette variable est présente dans le fichier.
+L'unité de temps peut prendre les valeurs suivantes:_
+<ul>
+<li>"S" : seconde</li>
+<li>"M" : minute</li>
+<li>"H" : heure</li>
+<li>"J" : jour</li>
+</ul>
+</ul>
+
+---
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Dans le cas d'une loi rélationnelle, la ligne [Unité de temps] n'existe pas._
+
+</ul>
+
+---
 
 ### 4.7.2. La table d'Événements ('**events**')
 La table '**events**' permet de définir des événements.
