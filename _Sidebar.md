@@ -95,7 +95,7 @@
     - [4.8. Laisses de crues](Laisse_de_crues#48-laisses-de-crues)
     - [4.9. Paramètres de calcul](parametres_de_calcul#49-paramètres-de-calcul)
         - [4.9.1. Option de débordement progressif](parametres_de_calcul#491-option-de-déborde)
-    - [4.11. Mise à jours de éléments géométriques](parametres_de_calcul#411-Mise-à-jours-de-éléments-géométriques)
+    - [4.10. Mise à jours de éléments géométriques](parametres_de_calcul#410-Mise-à-jours-de-éléments-géométriques)
 
     - [4.11. Qualité d'eau ](qualite_d_eau#411-Qualité-eau)
         - [4.11.1. Menu de création des lois](qualite_d_eau#4111-menu-de-création-des-lois)
