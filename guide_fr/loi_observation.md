@@ -1,0 +1,334 @@
+## 4.7. Lois et observations
+Dans le cadre du plugin, il est possible de travailler soit en relatif (c’est l'option "**creation of law files**" dans le menu paramètre) soit en événementiel (avec l'option "**Event**").
+
+Pour suivre cette logique, il y a également deux possibilités pour définir les lois, le menu loi ou l'utilisation d’observation. Ces deux possibilités peuvent être combiner au besoin.
+
+---
+
+:bulb: **Remarque :**
+<ul>
+
+_Le menu loi permet de les définir comme c’était le cas sous Fudaa-mascaret._
+_Mais l'utilisation de l'option "**Event**" est plus pratique dans le cas d'utilisation d'observation_
+</ul>
+
+---
+
+### 4.7.1. Menu Loi 
+
+Pour accéder au menu loi permettant les gérer c’est le menu "**Hydro law**", ![lawHydro.png](images/icones/lawHydro.png).
+Il existe différents types de lois :
+* Hydrogramme : "**Hydrograph Q(t)**"
+* Limnigramme : "**Limnigraph Z(t)**"
+* Limni-hydrogramme : "**Limnihydrograph (Z,Q)=f(t)**"
+* Loi de tarage Z=f(Q) : "**Rating Curve Z=f(Q)**"
+* Loi de tarage Q=f(Z) : "**Rating Curve Q=f(Z)**"
+* Loi de seuil Zam=f(Q,Z): "**Weir Zam=f(Q,Z)**"
+* Loi de type vanne : "**Floodgate (Zinf,Zup)=f(t)**"
+
+Elles peuvent être séparée en deux grandes familles :
+- celle de chroniques temporelles (Z(t), Q(t), (Z,Q)=f(t), (Zinf,Zup)=f(t))
+- celle de relation (Z=f(Q), Q=f(Z), Zam=f(Q,Z))
+
+
+#### 4.7.1.1 GUI du menu loi
+![law1_bis.png](images/windows/law1_bis.png)
+
+Le menu se décompose en 3 parties:
+-  la zone de visualisation de la loi (Zone graphique)
+- la liste des lois par type où est indiqué:
+    - le nom de la loi
+    - le nom de l'objet associé
+    - si elle est active ou non
+    - le commentaire associé
+- les boutons d'action à disposition:
+    - la création d’une nouvelle loi
+    - l'édition d'une loi sélectionnée
+    - la suppression de la loi sélectionnée
+
+#### 4.7.1.2 Création d'une loi
+Lors de la création d'une loi, une fenêtre s'ouvre pour choisir le type de loi à créer.
+
+![creation_loi.png](images/windows/law3.png)
+Après nous accédons au menu d'édition de la loi
+
+#### 4.7.1.3 Menu d'édition
+![edition_law.png](images/windows/law2_bis.png)
+Le menu d'édition se décompose en 4 parties:
+
+- les paramètres de la loi:
+    - le type de loi
+    - le nom de la loi 
+    - l'objet géométrique associé à la loi comme l'extrémité associé ou la digue associé, ...
+    - S’il y a une date de référence (utile dans le cas de l'utilisation d'événement)
+        - si coché indiqué les dates de début et fin 
+        - si non coché, il n'y a pas de date de référence
+    
+
+---
+
+:bulb: **Astuce :**
+<ul>
+_ Par exemple, lors **courbe de tarage** utilisé en événementiel, il faut lui définir des dates de validité. Plusieurs courbes de tarage peuvent alors être renseignées avec des dates différentes._
+</ul>
+
+---
+<ul>
+    <ul>
+        <ul>
+        <li>la case "**auto**" permet avec la dernière valeur temporelle, si elle existe, de calculer la date finale. </li>
+        </ul>
+    <li> Enfin le tableau des valeurs de la loi </li>
+    </ul>
+<li>les boutons d'action sont:</li>
+    <ul>
+    <li>l’importation de loi (fichier au format .loi de mascaret ou CSV)</li>
+    <li>l'ajout et la suppression des lignes du tableau de données</li>
+    </ul>
+</ul>
+
+Dans le cas particulier d’une loi de type "**Weir Zam=f(Q,Z)**", il y a quelques différences dans le GUI.
+
+![edition_law2.png](images/windows/law4.png)
+
+Il a été ajouter le choix de l'abscisse pour l'affichage graphique soit en débit ("**Flowrate**") soit en fonction de la hauteur aval ("**Downstream level**").
+De plus, le table n'est plus des colonnes associées à la première mais une matrice. Il a donc des boutons permettant l'ajout et la suppression respectivement pour le débit et la hauteur en aval.
+
+#### 4.7.1.4 Formats des imports
+
+Notez que pour faciliter l'importation d’une loi, un bouton un "**Import**" a été fait.
+Il est ainsi possible d'importer deux types de fichier:
+- des fichiers de type .loi
+- des fichiers de type .csv
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Lors de l'importation :_
+- _S'il y a une colonne en plus une erreur se produit._
+- _il n'y a pas vérification des doublons._
+- _S'il y a un doublons d'une loi de type "**Weir Zam=f(Q,Z)**", la moyenne entre les deux valeurs est prise._
+
+</ul>
+
+---
+
+**Format de type .loi**
+
+La structure générale d'un fichier est:
+```
+# commentaire
+[Unité de temps]
+[abscisse-1][ordonnée-1 1]...[ordonnée-n 1]
+.
+.
+.
+[abscisse-n][ordonnée-1 N]...[ordonnée-n N]
+```
+- [Unité de temps] : caractère (1) 
+- [abscisse] : numérique
+- [ordonnée] : numérique
+
+---
+
+:bulb: **Remarque :**
+<ul>
+
+_L'unité de temps est seulement lorsque cette variable est présente dans le fichier.
+L'unité de temps peut prendre les valeurs suivantes :_
+<ul>
+<li>"S" : seconde</li>
+<li>"M" : minute</li>
+<li>"H" : heure</li>
+<li>"J" : jour</li>
+</ul>
+</ul>
+
+---
+
+Exemple d'une loi temporelle:
+```
+# Huisserie
+# Temps (S) Cote
+ S
+ 0.000 41.850000
+ 1897200.000 41.850000
+```
+
+Exemple d'une loi relationnelle:
+```
+# Aval8
+# Debit Cote
+ 0.000 60.000000
+ 20.000 60.300000
+ 50.000 60.500000
+ 112.000 60.800000
+ 545.000 62.000000
+ 1885.000 64.000000
+ 4050.000 66.000000
+ 7120.000 68.000000
+ 11195.000 70.000000
+ 13000.000 72.000000
+```
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Dans le cas d'une loi relationnelle, la ligne [Unité de temps] n'existe pas._
+
+</ul>
+
+---
+
+Notons également que dans le cas d'une loi de type "**Weir Zam=f(Q,Z)**", il faut indiquer l'ensemble des couples (débits, hauteur aval) pour chaque hauteur amont.
+
+Exemple d’une loi de type seuil:
+```
+# test
+# Debit Cote_Aval Cote_Amont
+100 60 54
+100 65 56
+100 70 59
+200 60 65
+200 65 70
+200 70 72
+300 60 69
+300 65 80
+300 70 82
+```
+
+**Format de type .csv**
+
+Le format de type CSV est similaire, les premières lignes commençant par des "#" sont également des commentaires qui sont ignorés lors de l'importation.
+
+La structure générale d'un fichier est:
+```
+# commentaire
+[abscisse-1];[ordonnée-1 1];...;[ordonnée-n 1]
+.
+.
+.
+[abscisse-n];[ordonnée-1 N];...;[ordonnée-n N]
+```
+- [abscisse] : numérique
+- [ordonnée] : numérique
+
+Exemple de fichier CSV:
+```
+# Huisserie
+# Temps (S) Cote
+0.000;41.850000
+1897200.000;41.850000
+```
+---
+
+:warning: **Attention :**
+<ul>
+
+_L'unité temporelle est seulement en seconde._
+
+</ul>
+
+---
+
+### 4.7.2. La table d'Événements ('**events**')
+La table '**events**' permet de définir des événements.
+
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_A priori il faut faire débuter les événements un pas de temps après le début des séries_
+
+</ul>
+
+---
+Dans le plugin, on peut définir des événements (typiquement une crue) et travailler en temps absolu.
+L'ensemble des données d'observations doivent alors être préalablement chargées dans la base. cf. Menu 'observation' décrit au chapitre [§ 4.7.3](#473-Observations) :
+
+![param1.png](images/windows/param1.png)
+
+Une fois les données chargées, on fait appel à ces données via des formules ('method', [§ 4.1.1](Creation_model#411Extrémités) et [§ 4.4](#44-Apports-intermédiaires)) qui font le lien entre les données à une station et l'hydrogramme d'entrée. Le code hydro (1 lettre et 7 chiffres pour le moment) de la station sert de clé.
+
+Ouvrir la table d'attributs de la couche 'events', passer en mode édition, ajouter des lignes grâce au bouton 'ajouter une entité'. Renseigner les noms d'événements et les dates de début et fin des observations (attention à choisir des dates et 'heures:minutes' où les observations sont réellement disponibles sans quoi le calcul va planter). Ce sont sur ces périodes temporelles que seront effectués les calculs.
+
+![event1.png](images/windows/event1.png)
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_En cochant run (t comme true dans la colonne de droite), cela active la prise en compte de l'événement pour les lancements d'un run depuis la fenêtre principale._
+
+![bar_tools_run.png](images/windows/bar_tools_run.png)
+
+</ul>
+
+---
+
+### 4.7.3.  Observations
+
+Le menu des observations ("**obs**" ![lawObs.png](images/icones/lawObs.png)) contient l'ensemble des données mesurées aux stations. Elle permet de comparer les résultats aux observations mais également de créer les fichiers lois pour les différents hydrogrammes et limnigrammes pour les conditions aux limites.
+Le menu se décompose en 4 partie :
+- Une partie graphique permettant la visualisation
+- Une liste des stations
+- Une liste de choix de la variable à visualiser ou à éditer en fonction des stations
+- Une zone rassemblant les actions disponible (Edition, importation, suppression)
+
+![obs1_fr.png](images/windows/obs1_fr.png)
+
+#### 4.7.3.1. Ajout d'observation
+Pour ajouter des observations, il y a pour cela 2 méthodes possibles. 
+
+La première est d'utiliser le bouton '**Import**' permettant l'importation à partir d'un fichier.
+Les fichiers doivent être au format Scores. Exemple:
+
+![obs3.png](images/windows/obs3.png)
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_Attention à ne pas avoir de lignes vides à la fin du fichier._
+
+_Les données absentes sont indiquées par le code -99.9._
+
+_Pour une condition limite aval de type limnigraph, il faut mettre les données des hauteurs en cote NGF._
+
+</ul>
+
+---
+ 
+La seconde est d'utiliser le bouton '**New Station**', puis d'entrer le nom de la station et de choisir si la variable est H ou Q. 
+Par la suite le menu d'édition s'ouvre où il est alors possible d'ajouter ou de supprimer des lignes.
+
+![obs4.png](images/windows/obs4_fr.png)
+
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_A priori il faut faire débuter les événements un pas de temps après le début des séries observées._
+
+</ul>
+
+---
+
+#### 4.7.3.2. Editer des Observations
+Pour éditer des observations, il faut choisir la variable à éditer si la station à 2 variables à disposition. Puis utiliser le bouton '**Edit H Values**' ou '**Edit Q values**' en fonction du choix de la variable.
+
+![obs5.png](images/windows/obs5_fr.png)
+
+#### 4.7.3.3. Suppression
+
+Il est possible de supprimer soit la station soit l'une des variables de la station. Ce sont réspectivement les boutons '**Delete Sation**' et '**Delete H Values**'  ou '**Delete Q values**'.
+
+
