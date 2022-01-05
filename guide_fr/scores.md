@@ -421,7 +421,7 @@ Les erreurs sont affichées comme précédemment sous forme de tableau avec cett
   {observation} - {variable}</center>
 </ul>
 
-#### 5.8.2.3 **Scores local GUI**
+#### 5.8.2.2 **Scores local GUI**
 
 Pour accéder au calcul des scores localement, il faut utiliser le menu le menu hydrogramme ![hydrogramme.png](images/icones/hydrogramme.png)  (voir [§5.3](Calcul_et_exploitation#53-bouton-dhydrogramme)) en sélectionnant le profil étudié, s’il y a une observation liée au profil. La case **"Compute Scores"** sera disponible (cadre rouge sur l'image ci-dessous). Il suffit alors de la cocher pour changer de mode et pouvoir calculer les scores.
 
