@@ -247,7 +247,7 @@ Sélectionner la couche '**profiles**' grâce aux fonctionnalités Qgis
 
 ### 4.2.4. Construction manuelle des points altimétriques de chaque profil
 Depuis la fenêtre principale du plugin : ![profil.png](images/icones/profil.png) '**Cross section**'
-- Sélectionner cliquer sur la carte sur un profil
+- Sélectionner un profil sur la carte
     - Une fenêtre d'édition du profil s'ouvre.
 ![gui_profile_fr.png](images/windows/gui_profile_fr.png)
 ---
@@ -262,30 +262,27 @@ _Attention de ne pas avoir de couche affichée par-dessus la couche '**profiles*
 ---
 
 La fenêtre se décompose en plusieurs parties :
-- une zone graphique (encadrer noir) pour visualiser les courbes : topo, MNT, Profil, ...
-- la navigation entre les profils (encadrer en rouge)
-- Zone définissant les actions sur les topo (encadrer orange) :
+- une zone graphique (encadré noir) pour visualiser les courbes : topo, MNT, profil, ...
+- la navigation entre les profils (encadré rouge)
+- Zone définissant les actions sur la topo (encadré orange) :
     - l'importation
     - la suppression
     - la translation horizontale
     - la translation verticale
-    - l'utilisation des profils amont et aval (importation des ses profils dans la couche topo)
+    - l'utilisation des profils amont et aval (importation des ces profils dans la couche topo)
     - la suppression des profils amont et aval  
-- Les options de sélection des zones du profile (encadrer violet):
+- Les options de sélection des zones du profil (encadré violet):
     - zone de stockage gauche
     - zone de stockage droite
     - lit mineur
-- les fonctions sur le profil (encadrer bleu clair):
+- les fonctions sur le profil (encadré bleu clair):
      - la sauvegarde d'un profil
      - la vérification d'un profil
      - la suppression d'un profil
-     - l'interpolation d'un profil
-        - allez voir [§ 4.2.6](#426-Interpolation-du-profil)
+     - l'interpolation d'un profil - cf. [§ 4.2.6](#426-Interpolation-du-profil)
      - l'ajout d'un filtre sur le nombre de point d'un profil
-- la zone de gestion des points du profil (encadrer bleu foncé):
-    - bouton de 
-- l'ajout d'un structure hydraulique (encadrer vert)
-    - allez voir [§ 4.2.5](#425-Ponts)
+- la zone de gestion des points du profil (encadré bleu foncé):
+- bouton de l'ajout d'un structure hydraulique (encadré vert) - cf. [§ 4.2.5](#425-Ponts)
 
 
 Etapes de création d'un profil:
