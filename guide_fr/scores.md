@@ -305,7 +305,7 @@ L'accès au calcul global des scores peut être fait dans la section **Post-trea
 <ul>
 
 _Le calcul des scores global est fait sur un scénario où l'ensemble des observations sont pris en comptes.
-Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts <!-- $[ H_{mod}(t)-H_{obs}(t) ]$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5D"> est  calculé sans distinction entre les différentes observation. Puis la moyenne est calculé à partir de ces écarts calculés._
+Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts <!-- $[ H_{mod}(t)-H_{obs}(t) ]$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5D"> est  calculé sans distinction entre les différentes observations. Puis la moyenne est calculée à partir de ces écarts calculés._
 
 </ul>
 
@@ -336,7 +336,7 @@ Dans le cas de la distribution par exemple il faut indiquer la discrétisation d
 :bulb: **Astuce :**
 <ul>
 
-_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation soit nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées._
+_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées._
 
 </ul>
 
@@ -423,7 +423,7 @@ Les erreurs sont affichées comme précédemment sous forme de tableau avec cett
 
 #### 5.8.2.2 **Scores local GUI**
 
-Pour accéder au calcul des scores localement, il faut utiliser le menu le menu hydrogramme ![hydrogramme.png](images/icones/hydrogramme.png)  (voir [§5.3](Calcul_et_exploitation#53-bouton-dhydrogramme)) en sélectionnant le profil étudié, s’il y a une observation liée au profil. La case **"Compute Scores"** sera disponible (cadre rouge sur l'image ci-dessous). Il suffit alors de la cocher pour changer de mode et pouvoir calculer les scores.
+Pour accéder au calcul des scores localement, il faut utiliser le menu le menu hydrogramme ![hydrogramme.png](images/icones/hydrogramme.png)  (voir [§5.3](Calcul_et_exploitation#53-bouton-dhydrogramme)) en sélectionnant le profil étudié. S’il y a une observation liée au profil, la case **"Compute Scores"** sera disponible (cadre rouge sur l'image ci-dessous). Il suffit alors de la cocher pour changer de mode et pouvoir calculer les scores.
 
 ![scores_gl1.png](images/windows/scores_loc1.png)
 
@@ -447,7 +447,7 @@ Les onglets sont :
   <li>L'onglet <b>"Scores Distribution"</b></li>
   </ul>
 
-Ils sont similaires dans leurs utilisation et fonctionnement à ceux pour le calcul global. 
+Ils sont similaires dans leur utilisation et fonctionnement à ceux pour le calcul global. 
 La différence est que le score est calculé avec seulement les observations sur le profil étudié.
 
 ![scores_gl2.png](images/windows/scores_loc2.png)
