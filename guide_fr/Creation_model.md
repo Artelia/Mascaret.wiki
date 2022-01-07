@@ -245,7 +245,7 @@ Sélectionner la couche '**profiles**' grâce aux fonctionnalités Qgis
     - si c'est lourd, éviter de l'afficher en décochant « Par défaut les couches supplémentaires sont affichées » dans le menu Qgis (**Préférences > Option > Rendu**)
 - Depuis la fenêtre principale du plugin : ![mntExtract.png](images/icones/mntExtract.png)'**Extract MNT for profile**' 
 
-### 4.2.4. Construction manuelle des points altimétriques de chaque profil
+### 4.2.4. Edition de la topographie des profils
 Depuis la fenêtre principale du plugin : ![profil.png](images/icones/profil.png) '**Cross section**'
 - Sélectionner un profil sur la carte
     - Une fenêtre d'édition du profil s'ouvre.
@@ -282,7 +282,7 @@ La fenêtre se décompose en plusieurs parties :
      - l'interpolation d'un profil - cf. [§ 4.2.6](#426-Interpolation-du-profil)
      - l'ajout d'un filtre sur le nombre de point d'un profil
 - la zone de gestion des points du profil (encadré bleu foncé):
-- bouton de l'ajout d'un structure hydraulique (encadré vert) - cf. [§ 4.2.5](#425-Ponts)
+- bouton de l'ajout d'une structure hydraulique (encadré vert) - cf. [§ 4.2.5](#425-Ponts)
 
 
 Etapes de création d'un profil:
@@ -369,14 +369,13 @@ Il est possible de rajouter une autre perte de charge dans la couche '**hydrauli
 
 ### 4.2.6. Interpolation du profil
 
-Si dans l’absolu, cette possibilité est assez simple lorsque l’on travaille sur les profils planimétrés (plus de notion de géométrie réelle), la réalisation d’une fonction d’interpolation géométrique est nettement plus complexe puisqu’elle revient à réaliser un « morphing » entre deux profils.  
+Notons que l’on ne travaille pas sur des profils planimètrés mais que l'on s'appuie sur la géométrie réelle des profils.  
 
-L’une des manières serait de discrétiser le profile amont et aval et interpolé chacun des points. Cependant il n’y a pas conservation du point bas ou des cotes de débordement lors de l’interpolation, ce qui pose un problème pour avoir une surface hydraulique cohérente pour le profil interpolé.
-Nous nous sommes basé sur un découpage en zone du profil avec le maintien du point bas, des cote débordement ainsi que des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
+L’interpolation se base sur un découpage en parties du profil avec pour chaque partie le maintien du point bas, des cotes de débordement ainsi que des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
 
 ![interpol1.png](images/windows/interpol1.png)
 
-Pour cela, le profil est découpé en 5 parties (voir image ci-dessus) qui seront traité de manière indépendante :
+Pour cela, le profil est découpé en 5 parties (voir image ci-dessus) qui seront traitées de manière indépendante :
 -   Lit mineur
 -   Lit majeur gauche
 -   Lit majeur droit
