@@ -69,8 +69,8 @@ Le menu d'édition comprend notamment:
 
 :bulb: **Astuce :**
 <ul>
-_Lorsqu'une courbe de tarage (par exemple) est utilisée en événementiel, il faut lui définir des dates de validité._
-_Plusieurs courbes de tarage peuvent alors être renseignées avec des dates différentes._
+
+_Lorsqu'une courbe de tarage (par exemple) est utilisée en événementiel, il faut lui définir des dates de validité. Plusieurs courbes de tarage peuvent alors être renseignées avec des dates différentes._
 </ul>
 
 ---
@@ -81,23 +81,23 @@ _Plusieurs courbes de tarage peuvent alors être renseignées avec des dates dif
         </ul>
     <li> Enfin le tableau des valeurs de la loi </li>
     </ul>
-<li>les boutons d'action sont:</li>
+<li>les boutons d'action qui sont:</li>
     <ul>
     <li>l’importation de loi (fichier au format .loi de mascaret ou CSV)</li>
     <li>l'ajout et la suppression des lignes du tableau de données</li>
     </ul>
 </ul>
 
-Dans le cas particulier d’une loi de type "**Weir Zam=f(Q,Z)**", il y a quelques différences dans le GUI.
+Dans le cas particulier d’une loi de type "**Weir Zam=f(Q,Z)**", le GUI présente quelques spécificités :
 
 ![edition_law2.png](images/windows/law4.png)
 
-Il a été ajouter le choix de l'abscisse pour l'affichage graphique soit en débit ("**Flowrate**") soit en fonction de la hauteur aval ("**Downstream level**").
-De plus, le table n'est plus des colonnes associées à la première mais une matrice. Il a donc des boutons permettant l'ajout et la suppression respectivement pour le débit et la hauteur en aval.
+Il a été ajouté le choix de l'abscisse pour l'affichage graphique : soit le débit ("**Flowrate**") soit la hauteur aval ("**Downstream level**").
+De plus, le tableau de données est maintenant une matrice. Il a donc des boutons permettant l'ajout et la suppression respectivement pour le débit et la hauteur en aval.
 
 #### 4.7.1.4 Formats des fichiers d'importation
 
-Notez que pour faciliter l'importation d’une loi, un bouton un "**Import**" a été fait.
+Un bouton "**Import**" est disponible pour faciliter l'importation d’une loi.
 Il est ainsi possible d'importer deux types de fichier:
 - des fichiers de type .loi
 - des fichiers de type .csv
@@ -108,9 +108,9 @@ Il est ainsi possible d'importer deux types de fichier:
 <ul>
 
 _Lors de l'importation :_
-- _S'il y a une colonne en plus une erreur se produit._
+- _S'il y a une colonne en trop une erreur se produit._
 - _il n'y a pas vérification des doublons._
-- _S'il y a un doublons d'une loi de type "**Weir Zam=f(Q,Z)**", la moyenne entre les deux valeurs est prise._
+- _S'il y a un doublon dans une loi de type "**Weir Zam=f(Q,Z)**", la moyenne entre les deux valeurs est prise._
 
 </ul>
 
@@ -126,7 +126,7 @@ La structure générale d'un fichier est:
 .
 .
 .
-[abscisse-n][ordonnée-1 N]...[ordonnée-n N]
+[abscisse-N][ordonnée-1 N]...[ordonnée-n N]
 ```
 - [Unité de temps] : caractère (1) 
 - [abscisse] : numérique
@@ -137,8 +137,7 @@ La structure générale d'un fichier est:
 :bulb: **Remarque :**
 <ul>
 
-_L'unité de temps est seulement lorsque cette variable est présente dans le fichier.
-L'unité de temps peut prendre les valeurs suivantes :_
+_L'unité de temps (présente uniquement pour les lois temporelles) peut prendre les valeurs suivantes :_
 <ul>
 <li>"S" : seconde</li>
 <li>"M" : minute</li>
@@ -185,7 +184,7 @@ _Dans le cas d'une loi relationnelle, la ligne [Unité de temps] n'existe pas._
 
 ---
 
-Notons également que dans le cas d'une loi de type "**Weir Zam=f(Q,Z)**", il faut indiquer l'ensemble des couples (débits, hauteur aval) pour chaque hauteur amont.
+Notons également que dans le cas d'une loi de type "**Weir Zam=f(Q,Zav)**", il faut indiquer l'ensemble des couples (débits, cote aval) pour chaque cote amont.
 
 Exemple d’une loi de type seuil:
 ```
@@ -244,7 +243,7 @@ La table '**events**' permet de définir des événements.
 :bulb: **Astuce :**
 <ul>
 
-_A priori il faut faire débuter les événements un pas de temps après le début des séries_
+_A priori il faut faire débuter les événements un pas de temps après le début des séries._
 
 </ul>
 
@@ -256,7 +255,7 @@ L'ensemble des données d'observations doivent alors être préalablement charg�
 
 Une fois les données chargées, on fait appel à ces données via des formules ('method', [§ 4.1.1](Creation_model#411Extrémités) et [§ 4.4](#44-Apports-intermédiaires)) qui font le lien entre les données à une station et l'hydrogramme d'entrée. Le code hydro (1 lettre et 7 chiffres pour le moment) de la station sert de clé.
 
-Ouvrir la table d'attributs de la couche 'events', passer en mode édition, ajouter des lignes grâce au bouton 'ajouter une entité'. Renseigner les noms d'événements et les dates de début et fin des observations (attention à choisir des dates et 'heures:minutes' où les observations sont réellement disponibles sans quoi le calcul va planter). Ce sont sur ces périodes temporelles que seront effectués les calculs.
+Ouvrir la table d'attributs de la couche 'events', passer en mode édition, ajouter des lignes grâce au bouton 'ajouter une entité'. Renseigner les noms d'événements et les dates de début et fin des évènements (attention à choisir des dates et 'heures:minutes' où les observations sont réellement disponibles sans quoi le calcul va planter). Ce sont sur ces périodes temporelles que seront effectués les calculs.
 
 ![event1.png](images/windows/event1.png)
 
