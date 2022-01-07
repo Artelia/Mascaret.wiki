@@ -82,14 +82,14 @@ NB : L'option _type de débordement progressif en zone de stockage_ fonctionne d
 
 </blockquote>
 
-## 4.10. Mise à jours de éléments géométriques
+## 4.10. Mise à jours de l'abscisse d'éléments géométriques
 
-Il est possible de mettre à jours l'abscisse de l'ensemble ou d'une partie des éléments géométriques. 
+Il est possible de mettre à jour l'abscisse de l'ensemble ou d'une partie des éléments géométriques. 
 
 Pour cela il faut aller dans le menu **Tools>Update PK** :
 
 ![update_pk2.png](images/windows/update_pk2.png)
 
-Puis de sélectionner les éléments à mettre à jours et de cliquer sur update.
+Puis sélectionner les éléments à mettre à jour et cliquer sur update.
 
 ![update_pk.png](images/windows/update_pk.png)
