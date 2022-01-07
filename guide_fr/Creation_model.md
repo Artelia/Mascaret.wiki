@@ -371,32 +371,34 @@ Il est possible de rajouter une autre perte de charge dans la couche '**hydrauli
 
 Notons que l’on ne travaille pas sur des profils planimètrés mais que l'on s'appuie sur la géométrie réelle des profils.  
 
-L’interpolation se base sur un découpage en parties du profil avec pour chaque partie le maintien du point bas, des cotes de débordement ainsi que des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
+L’interpolation se base sur un découpage en zones du profil avec pour chaque zone le maintien du point bas, des cotes de débordement ainsi que des largeurs du profil pour garder une cohérence au niveau hydraulique, tout en gardant une représentation géométrique réaliste entre le profil amont et aval.
 
 ![interpol1.png](images/windows/interpol1.png)
 
-Pour cela, le profil est découpé en 5 parties (voir image ci-dessus) qui seront traitées de manière indépendante :
+Pour cela, le profil est découpé en 5 zones (voir image ci-dessus) qui seront traitées de manière indépendante :
 -   Lit mineur
 -   Lit majeur gauche
 -   Lit majeur droit
 -   Zone de stockage droit
 -   Zone de stockage gauche
 
+Chaque zone est ensuite séparée en deux rives correspond chacune à un côté du point bas de la zone.
+
 <center>
     <img width="40%" src="images/windows/interpol2.png" alt = "interpol2.png"> 
 </center>
 
-Après la discrétisation pour chacune des rives, les largeurs sont alors l’interpolé linéairement entre la rive du profil amont et celle du profil aval afin d’obtenir la rive du profile interpolé.
+Après la discrétisation pour chacune des rives, les largeurs sont interpolées linéairement entre la rive du profil amont et celle du profil aval afin d’obtenir la rive du profile interpolé.
 Par la suite les points des rives sont fusionnés pour obtenir la zone du profil interpolé.
 
-La même méthodologie est utilisée pour chacune des zones qui sont ensuite fusionné pour obtenir le profil final interpolé (voir figure ci-dessous).
+La même méthodologie est utilisée pour chacune des zones qui sont ensuite fusionnées pour obtenir le profil final interpolé (voir figure ci-dessous).
 
 ![interpol3.png](images/windows/interpol3.png)
 
-Dans le cas, où l’une des zones existe dans le profil amont ou aval et n’est pas existant dans le second profil, alors l’interpolation des rives se font avec le point limite de la zone précédente. 
+Dans le cas, où l’une des zones existe dans le profil amont ou aval et pas dans le second profil, alors l’interpolation des rives se fait avec le point limite de la zone précédente. 
 Par exemple dans le cas où il n’y aurait pas de lit majeur gauche sur le profile aval, chaque rive du lit majeur gauche du profil amont sera interpolé avec le point de limite gauche du lit mineur du profil aval.
 
-**Création d'un profil interpoler**
+**Création d'un profil interpolé**
 
 Dans le GUI, il suffit de cliquer sur le bouton "Interpolate profile" encadré en rouge sur la figure ci-dessous
 
@@ -418,20 +420,20 @@ _L'interpolation est possible si et seulement si un profil amont et aval existen
 :bulb: **Conseils :**
 <ul>
 
-_Il possible de comparer le point bas et les sections des profils amont, aval et interpolées. Pour cela il faut cliquer sur le bouton "**Check profile**" (encadrer vert), puis regarder dans l'onglet "**Checking interpolation profile**"_
+_Il possible de comparer le point bas et les sections des profils amont, aval et interpolé. Pour cela il faut cliquer sur le bouton "**Check profile**" (encadré vert), puis regarder dans l'onglet "**Checking interpolation profile**"_
 </ul>
 
 ---
 
-Lors du lancement d'interpolation une fenêtre affichant les informations du profil amont et aval apparait. Il est alors possible de choisir la discrétisation pour l'interpolation:
+Lors du lancement de l'interpolation une fenêtre affichant les informations du profil amont et aval apparait. Il est alors possible de choisir la discrétisation pour l'interpolation:
 - Choisir la discrétisation automatique revient à utiliser la valeur de la planimétrie pour discrétiser verticalement chaque segment interpolé
-- Si non, il est possible de choisir soi-même la discrétisation verticale. Par défaut, la valeur est la discrétisation vertical (nplan) obtenue avec la planimétrie sur l'ensemble du profil (nplan = (zmax-zmin)/ plani).
+- Si non, il est possible de choisir soi-même la discrétisation verticale. Par défaut, la valeur est la discrétisation verticale (nplan) obtenue avec la planimétrie sur l'ensemble du profil (nplan = (zmax-zmin)/ plani).
 
 <center>
     <img width="50%" src="images/windows/interpol4.png" alt = "interpol4.png"> 
 </center>
 
-Il faut noter que le profil interpoler est stocker dans la couche de Topo sous le nom "interpolation".
-Il peut être donc supprimer avec le bouton "**Topo. Delete**" mais également subir une translation horizontale ou verticale.
+Il faut noter que le profil interpolé est stocké dans la couche de Topo sous le nom "interpolation".
+Il peut donc être supprimé avec le bouton "**Topo. Delete**" mais également subir une translation horizontale ou verticale.
 
 
