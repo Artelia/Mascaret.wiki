@@ -1,7 +1,7 @@
 ## 4.7. Lois et observations
-Dans le cadre du plugin, il est possible de travailler soit en relatif (c’est l'option "**creation of law files**" dans le menu paramètre) soit en événementiel (avec l'option "**Event**").
+Dans le cadre du plugin, il est possible de travailler soit en temps relatif (c’est l'option "**creation of law files**" dans le menu paramètre) soit en événementiel (avec l'option "**Event**").
 
-Pour suivre cette logique, il y a également deux possibilités pour définir les lois, le menu loi ou l'utilisation d’observation. Ces deux possibilités peuvent être combiner au besoin.
+Il y a également deux possibilités pour définir les lois : le menu loi ou bien l'utilisation d’observations. Ces deux possibilités peuvent être combinées au besoin.
 
 ---
 
@@ -9,26 +9,26 @@ Pour suivre cette logique, il y a également deux possibilités pour définir le
 <ul>
 
 _Le menu loi permet de les définir comme c’était le cas sous Fudaa-mascaret._
-_Mais l'utilisation de l'option "**Event**" est plus pratique dans le cas d'utilisation d'observation_
+_L'utilisation de l'option "**Event**" est plus pratique dans le cas d'utilisation d'observations._
 </ul>
 
 ---
 
 ### 4.7.1. Menu Loi 
 
-Pour accéder au menu loi permettant les gérer c’est le menu "**Hydro law**", ![lawHydro.png](images/icones/lawHydro.png).
+L’accès au menu loi permettant leur gestion se fait par "**Hydro laws**", ![lawHydro.png](images/icones/lawHydro.png).
 Il existe différents types de lois :
 * Hydrogramme : "**Hydrograph Q(t)**"
 * Limnigramme : "**Limnigraph Z(t)**"
 * Limni-hydrogramme : "**Limnihydrograph (Z,Q)=f(t)**"
 * Loi de tarage Z=f(Q) : "**Rating Curve Z=f(Q)**"
 * Loi de tarage Q=f(Z) : "**Rating Curve Q=f(Z)**"
-* Loi de seuil Zam=f(Q,Z): "**Weir Zam=f(Q,Z)**"
+* Loi de seuil Zam=f(Q,Z): "**Weir Zam=f(Q,Zav)**"
 * Loi de type vanne : "**Floodgate (Zinf,Zup)=f(t)**"
 
-Elles peuvent être séparée en deux grandes familles :
+Elles peuvent être séparées en deux grandes familles :
 - celle de chroniques temporelles (Z(t), Q(t), (Z,Q)=f(t), (Zinf,Zup)=f(t))
-- celle de relation (Z=f(Q), Q=f(Z), Zam=f(Q,Z))
+- celle de relations (Z=f(Q), Q=f(Z), Zam=f(Q,Zav))
 
 
 #### 4.7.1.1 GUI du menu loi
@@ -50,26 +50,27 @@ Le menu se décompose en 3 parties:
 Lors de la création d'une loi, une fenêtre s'ouvre pour choisir le type de loi à créer.
 
 ![creation_loi.png](images/windows/law3.png)
-Après nous accédons au menu d'édition de la loi
+Puis le menu d'édition de la loi s'ouvre.
 
 #### 4.7.1.3 Menu d'édition
 ![edition_law.png](images/windows/law2_bis.png)
-Le menu d'édition se décompose en 4 parties:
+Le menu d'édition comprend notamment:
 
-- les paramètres de la loi:
+- le menu d'édition des paramètres de la loi:
     - le type de loi
     - le nom de la loi 
-    - l'objet géométrique associé à la loi comme l'extrémité associé ou la digue associé, ...
-    - S’il y a une date de référence (utile dans le cas de l'utilisation d'événement)
-        - si coché indiqué les dates de début et fin 
-        - si non coché, il n'y a pas de date de référence
+    - l'objet géométrique associé à la loi, par exemple l'extrémité associée ou bien le seuil associé, ...
+    - S’il y a une date de référence (utilisé uniquement en événementiel)
+        - si coché : indiquer les dates de début et fin 
+        - si non coché : il n'y a pas de date de référence
     
 
 ---
 
 :bulb: **Astuce :**
 <ul>
-_ Par exemple, lors **courbe de tarage** utilisé en événementiel, il faut lui définir des dates de validité. Plusieurs courbes de tarage peuvent alors être renseignées avec des dates différentes._
+_Lorsqu'une courbe de tarage (par exemple) est utilisée en événementiel, il faut lui définir des dates de validité._
+_Plusieurs courbes de tarage peuvent alors être renseignées avec des dates différentes._
 </ul>
 
 ---
