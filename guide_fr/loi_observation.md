@@ -50,10 +50,13 @@ Le menu se décompose en 3 parties:
 Lors de la création d'une loi, une fenêtre s'ouvre pour choisir le type de loi à créer.
 
 ![creation_loi.png](images/windows/law3.png)
+
 Puis le menu d'édition de la loi s'ouvre.
 
 #### 4.7.1.3 Menu d'édition
+
 ![edition_law.png](images/windows/law2_bis.png)
+
 Le menu d'édition comprend notamment:
 
 - le menu d'édition des paramètres de la loi:
