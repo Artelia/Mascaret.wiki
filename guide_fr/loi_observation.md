@@ -32,7 +32,7 @@ Elles peuvent être séparées en deux grandes familles :
 
 ---
 
-:bulb: *Conseil :**
+:bulb: **Conseil :**
 <ul>
 
 _Lors de l'utilisation de l'option "**initialization with a steady run**" pour un calcul en non permanent, il est possible d'indiquer des lois de type de tarage Z=f(Q) et Q=f(Z) qui seront prises en compte lors de l'initialisation._
