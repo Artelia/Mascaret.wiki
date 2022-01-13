@@ -36,7 +36,7 @@ Elles peuvent être séparées en deux grandes familles :
 <ul>
 
 _Lors de l'utilisation de l'option "**initialization with a steady run**" pour un calcul en non permanent, il est possible d'indiquer des lois de type de tarage Z=f(Q) et Q=f(Z) qui seront prises en compte lors de l'initialisation._
-_Cependant il est conseillé d'utiliser la loi de tarage Z=f(Q) dans ce cas, car elle sera utilisé directement dans le calcul permanent initial, contrairement à la loi Q=f(Z), où la loi sera un Limnigramme avec une cote d'eau constante calculée à partir de la loi de tarage et des observations utilisées pour le calcul._
+_Cependant il est conseillé d'utiliser la loi de tarage Z=f(Q) dans ce cas, car elle sera utilisé directement dans le calcul permanent initial, contrairement à la loi Q=f(Z), où la loi sera un Limnigramme avec une cote d'eau constante calculée à partir de la loi de tarage et des Hydrogrammes d'entrée utilisées pour le calcul._
 </ul>
 
 ---
