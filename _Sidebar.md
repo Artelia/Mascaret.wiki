@@ -92,6 +92,9 @@
             - [4.7.3.1. Ajout d'observation](loi_observation#4731-ajout-dobservation)
             - [4.7.3.2. Editer des Observations](loi_observation#4732-editer-des-observations)
             - [4.7.3.3. Suppression](loi_observation#4733-suppression)
+        - [4.7.4. Visualisation des lois et des observations sur un objet du modèle](loi_observation#474-Visualisation-des-lois-et-des-observations-sur-un-objet-du-modèle)
+
+
     - [4.8. Laisses de crues](Laisse_de_crues#48-laisses-de-crues)
     - [4.9. Paramètres de calcul](parametres_de_calcul#49-paramètres-de-calcul)
         - [4.9.1. Option de débordement progressif](parametres_de_calcul#491-option-de-déborde)

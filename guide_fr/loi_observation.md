@@ -346,7 +346,7 @@ Pour éditer des observations, il faut choisir la variable à éditer si la stat
 Il est possible de supprimer soit la station soit l'une des variables de la station. Ce sont réspectivement les boutons '**Delete Sation**' et '**Delete H Values**'  ou '**Delete Q values**'.
 
 
-### 4.7.4 Visualisation des loi et observations sur le objet du modèle
+### 4.7.4 Visualisation des lois et des observations sur un objet du modèle
 
 Il est possible de visualiser les conditions aux frontières. 
 
