@@ -346,3 +346,58 @@ Pour éditer des observations, il faut choisir la variable à éditer si la stat
 Il est possible de supprimer soit la station soit l'une des variables de la station. Ce sont réspectivement les boutons '**Delete Sation**' et '**Delete H Values**'  ou '**Delete Q values**'.
 
 
+### 4.7.4 Visualisation des loi et observations sur le objet du modèle
+
+Il est possible de visualiser les conditions aux frontières. 
+
+Pour cela, il faut activer le bouton ![hydrogramme.png](images/icones/hydrogramme.png) .
+
+Puis de cliquer sur les frontières à visualiser.
+Il est possible de visualiser les objets suivant:
+- les extrémités
+- les seuil ayant une loi hydraulique
+- les apports qui sont basés sur une méthode ou une loi
+
+La visualisation des lois est décomposée en 2 parties :
+- une partie "observation" basée sur la méthode indiquée pour l'objet à visualiser
+    - s’il n'y a pas de méthode, l'onglet reste grisé
+- la partie sur "Laws" basée sur les lois hydrauliques (indiquées dans le menu loi [§ 4.7.1](loi_observation#471-Menu_Loi ))
+    - s'il n'y a pas de loi, l'onglet sera alors grisé
+
+![bcgraph2.png](images/windows/bcgraph2.png)
+
+Dans le cas de la visualisation dans l'onglet "laws", il est possible de choisir la loi à visualiser (si elle active) et également de choisir si vous voulez la visualiser pour un événement particulier actif ou non. Dans le cas où il n'y a pas d'événement ou que vous voudriez voir la loi sans le filtre d'un évènement, il faut choisir "only law" dans le menu.
+
+---
+
+:bulb: **Remarque :**
+<ul>
+
+_Le choix de visualiser une loi dans le cas "only law" permet pour une loi temporelle d'avoir l'abscisse en numérique et non en date contrairement à la visualisation lors d’un évènement._ 
+
+</ul>
+
+---
+
+Dans le cas de la visualisation dans l'onglet "Observations", la formule indiqué dans le champs "method" de l'objet est affiché dans le graphique.
+S’il n'y a pas d'évènement actif, l'ensemble de la plage temporelle est alors affiché. Cependant s’il y a un ou plusieurs évènements actifs, il faudra par conséquence choisir l'événement que vous voulez visualiser.
+
+Ayant la possibilité d'avoir à la fois une méthode indiquée et des lois liés à l’objet que nous voulons visualiser, les deux onglets peuvent être actifs.
+
+![bcgraph1.png](images/windows/bcgraph1.png)
+
+Enfin dans le cas particulier de la loi de seuil Zam=f(Q,Z)("**Weir Zam=f(Q,Zav)**"), il sera possible de choisir l'abscisse de visualisation.
+
+![bcgraph3.png](images/windows/bcgraph3.png)
+
+
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_Lorsqu'il y a des dates en abscisse, l'utilisation du zoom permet quand la plage temporelle est inférieure à 2 jours de visualisé les heurs et les minutes._
+
+</ul>
+
+---
