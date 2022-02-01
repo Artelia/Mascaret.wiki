@@ -396,7 +396,7 @@ Enfin dans le cas particulier de la loi de seuil Zam=f(Q,Z)("**Weir Zam=f(Q,Zav)
 :bulb: **Astuce :**
 <ul>
 
-_Lorsqu'il y a des dates en abscisse, l'utilisation du zoom permet quand la plage temporelle est inférieure à 2 jours de visualisé les heures et les minutes._
+_Lorsqu'il y a des dates en abscisse, l'utilisation du zoom permet, quand la plage temporelle est inférieure à 2 jours, de visualiser les heures et les minutes._
 
 </ul>
 
