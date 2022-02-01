@@ -352,21 +352,21 @@ Il est possible de visualiser les conditions aux frontières.
 
 Pour cela, il faut activer le bouton ![hydrogramme.png](images/icones/hydrogramme.png) .
 
-Puis de cliquer sur les frontières à visualiser.
-Les objets visualisables sont les suivant:
+Puis cliquer sur les frontières à visualiser.
+Les objets visualisables sont les suivants:
 - les extrémités
 - les seuils ayant une loi hydraulique
 - les apports qui sont basés sur une méthode ou une loi
 
 La visualisation des lois est décomposée en 2 parties :
-- une partie "observation" basée sur la méthode indiquée au niveau de l'objet à visualiser
+- une partie "Observations" basée sur la méthode indiquée au niveau de l'objet à visualiser
     - s’il n'y a pas de méthode, l'onglet reste grisé
 - la partie sur "Laws" basée sur les lois hydrauliques (indiquées dans le menu loi [§ 4.7.1](loi_observation#471-Menu_Loi ))
-    - s'il n'y a pas de loi associé à l'objet, l'onglet sera alors grisé
+    - s'il n'y a pas de loi associée à l'objet, l'onglet sera alors grisé
 
 ![bcgraph2.png](images/windows/bcgraph2.png)
 
-Dans le cas de la visualisation dans l'onglet "laws"(voir image ci-dessus), il est possible de choisir la loi active à visualiser et également de choisir si vous voulez la visualiser pour un événement particulier actif ou non. Dans le cas où il n'y a pas d'événement ou que vous voudriez voir la loi sans le filtre d'un évènement, il faut choisir "only law" dans le menu.
+Dans le cas de la visualisation dans l'onglet "Laws"(voir image ci-dessus), il est possible de choisir la loi active à visualiser et également de choisir si vous voulez la visualiser pour un événement particulier actif ou non. Dans le cas où il n'y a pas d'événement ou que vous voudriez voir la loi sans le filtre d'un évènement, il faut choisir "only law" dans le menu.
 
 ---
 
@@ -379,7 +379,7 @@ _Le choix de visualiser une loi dans le cas "only law" permet pour une loi tempo
 
 ---
 
-Pour le cas de la visualisation dans l'onglet "Observations" (voir image ci-dessous), la formule indiquée dans le champs "method" de l'objet est affiché dans le graphique.
+Pour le cas de la visualisation dans l'onglet "Observations" (voir image ci-dessous), la formule indiquée dans le champ "method" de l'objet est affiché dans le graphique.
 S’il n'y a pas d'évènement actif, l'ensemble de la plage temporelle est alors affiché. Cependant s’il y a un ou plusieurs évènements actifs, il faudra par conséquence choisir l'événement que vous voulez visualiser.
 
 Ayant la possibilité d'avoir à la fois une méthode et des lois liés à l’objet, les deux onglets peuvent être actifs.
