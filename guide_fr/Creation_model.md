@@ -261,6 +261,16 @@ _Attention de ne pas avoir de couche affichée par-dessus la couche '**profiles*
 
 ---
 
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_Il est possible d'ajouter et de supprimer des lignes dans le tableau avec les boutons "add line" et "delete line"_
+</ul>
+
+---
+
 La fenêtre se décompose en plusieurs parties :
 - une zone graphique (encadré noir) pour visualiser les courbes : topo, MNT, profil, ...
 - la navigation entre les profils (encadré rouge)
