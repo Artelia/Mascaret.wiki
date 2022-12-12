@@ -312,7 +312,7 @@ Les fichiers doivent être au format Scores. Exemple:
 
 _Attention à ne pas avoir de lignes vides à la fin du fichier._
 
-_Les données absentes sont indiquées par le code -99.9._
+_Les données absentes sont indiquées par le code -99.99._
 
 _Pour une condition limite aval de type limnigraph, il faut mettre les données des hauteurs en cote NGF._
 
