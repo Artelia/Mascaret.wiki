@@ -211,6 +211,7 @@ Depuis la fenêtre principale du plugin : ![profil.png](images/icones/profil.png
 - Sélectionner un profil sur la carte
     - Une fenêtre d'édition du profil s'ouvre.
 ![gui_profile_fr.png](images/windows/gui_profilev2_fr.png)
+
 ---
 
 :warning: **Attention :**
@@ -486,6 +487,10 @@ _L'échelle de couleur du Ks évolue en fonction des valeurs max et min des coef
 
 Les échelons, quant à eux, représentent la distance du maillage.
 La valeur de planimétrie est, contrairement au deux autres, visualisable dans le menu d'édition de la topographie du profil [§ 4.2.4](#424-Edition-de-la-topographie-des-profils).
+
+<center>
+    <img width="80%" src="images/windows/update_zone3.png" alt = "update_zone3.png"> 
+</center>
 
 ---
 
