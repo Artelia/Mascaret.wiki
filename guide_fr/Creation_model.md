@@ -58,73 +58,25 @@ a1*Code_SiteHydro1[t-decalage1]+a2*Code_SiteHydro2[t-decalage2]
 Désactiver le mode édition pour enregistrer les modifications.
 
 ### 4.1.2. Branches
-Une branche (=bief sous Fudaa) est un tronçon de rivière. Chaque tronçon de rivière peut contenir plusieurs zones. Une zone a des paramètres hydrauliques et numériques homogènes (coefficient de
-Strickler, maillage et planimétrage).
+Une branche (=bief sous Fudaa) est un tronçon de rivière. 
 
-Chaque branche et chaque zone doivent être numérotées de manière croissante d'amont en aval.
+Chaque branche doit être numérotées de manière croissante d'amont en aval.
 
 Pour les confluences, numéroter le bief principal jusqu'à l'exutoire puis continuer par les affluents.
 
 Exemple de numérotation :
 - des branches   
 ![branch1.png](images/windows/branch1.png)
-- des zones   
-![branch2.png](images/windows/branch2.png)
-    - Découper les axes (généralement lit mineur) des cours d'eau de l'étude.
-        - Passer la couche des cours d'eau en mode édition, menu **Editer > Séparer** les entités et cliquer (gauche puis droit) pour tracer un limite entre deux zones à conserver/exclure.
-        - Désactiver le mode édition pour enregistrer les modifications.
-    - Sélectionner l'objet source grâce aux fonctions de sélection de Qgis : axe du cours d'eau
-    - Copier : **Ctrl+C** ou **Editer Copier les entités**
-    - Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png) : "**branchs**". 
-    - Désactiver le mode édition pour enregistrer les modifications.
 
-### 4.1.3. Zones de frottements, planimétrage, maillage
-Dans une même branche, il est possible de définir différentes zones de frottement. Pour cela :
-- Passer la couche "**branchs**" en mode édition
-- Menu **Editer > Séparer les entités** et cliquer (gauche puis droit) pour tracer un limite entre deux zones de Ks différents.
-- Ouvrir la table d'attributs
-    - vérifier/corriger les champs **zoneabsstart** et **zoneabsend** (on doit avoir zoneabsend=zoneabsstart pour chaque transition entre deux "**zonenum**")
-    - renseigner les champs **minbedcoef**, **majbedcoef** avec les coefficients de Strickler (Ks) du lit mineur et du lit majeur.
-Warning
-
----
-
-:warning: **Attention :**
-<ul>
-
-_Les zones doivent être numérotées dans l'ordre croissant des Pk avec un numéro unique par zone._
-
-</ul>
-
----   
-
-C'est également dans cette couche que l'on règle pour chaque zone :
-- le **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils
-- le **maillage** : "**mesh**" découpage horizontal, distance (en m) entre deux profils lors du calcul.
-
-Ces paramètres déterminent la façon dont Mascaret va prendre en compte les informations géométriques et la finesse de spatialisation des calculs.
-
-**Extrait  du guide notice LIDO (CETMEF Février 2000):**
-
-<blockquote align="left" width="100%">
-<center>
-    <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
-</center>
-
-Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
-
-Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
-
-L'équation de la ligne d'eau entre deux sections de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cote pour chacune des sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
-
-L'utilisateur à le choix entre:
-   - **utiliser les profils en travers seuls comme sections de calcul** (pour des biefs homogènes ayant des profils proches et sans singularité quelconque).
-   - **donner un nombre de sections de calcul entre chaque couple de deux profils appartenant au même bief**, les sections de calcul seront alors celles définies entre les profils (équidistantes les unes des autres) ainsi que les profils qui auront servi à définir les couples (le plus conseillé dès que l'étude contient des singularités, des changements de pente et donc des possibilités de passage local en régime torrentiel).
-
-<center>
- <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim3.png" alt = "planim3.png"> 
-</center>
-</blockquote>
+La création s'effectue en plusieurs étapes :
+- Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png) : "**branchs**". 
+- Créer géométriquement la branche en ajoutant une ligne
+- Puis compléter les champs :
+    - le numéro de la branche (*branch*)
+    - le nom de l'extrémité du début de la branche (*startb*)
+    - le nom de l'extrémité de fin (*endb*)
+    - l'activation ou nom de la branche (*active*)
+- Désactiver le mode édition pour enregistrer les modifications.
 
 ## 4.2. Profils en travers
 ### 4.2.1. Levés topographiques et bathymétriques
@@ -160,24 +112,32 @@ La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
 > ![profil1.png](images/notice_LIDO_CETMEF_2020/profil1.png)
 
-- Tracer les profils en travers
-    - Sur la couche '**profiles**', basculer en mode édition, cliquer sur « **ajouter une entité** », puis cliquer sur la carte pour ajouter des lignes brisées
-        - cliquer (gauche plusieurs fois, puis droit pour finir un profil)
-        - de rive gauche (affichée près validation avec un triangle rouge), vers rive droite (affichée près validation avec un triangle bleu)
-        - Désactiver le mode édition pour enregistrer les modifications.
+Tracer les profils en travers :
+- Sur la couche '**profiles**', basculer en mode édition, cliquer sur « **ajouter une entité** », puis cliquer sur la carte pour ajouter des lignes brisées
+- cliquer (gauche plusieurs fois, puis droit pour finir un profil)
+- de rive gauche (affichée près validation avec un triangle rouge), vers rive droite (affichée près validation avec un triangle bleu)
+- une fenêtre (voir ci-dessous) s'ouvre pour que vous puissiez indiquer :
+    - le nom (*name*)
+    - les coefficients de frottement pour le lit mineur et le lit majeur (*minbedcoef* et *majbefcoef*)
+    - le maillage (*mesh*)
+    - la planimétrie (*planim*)
+    - ainsi que de l'activation ou non du profil (*active*)
+- Désactiver le mode édition pour enregistrer les modifications.
+  
+ ![profil1.png](images/windows/profil_tab_fr.png)       
 
 ---
 
 :bulb: **Conseils :**
 <ul>
 
-_Si l'on dispose de levé géomètre (couche '**topo**'), positionner les profils à proximité immédiate_
+_Si l'on dispose de lever géomètre (couche '**topo**'), positionner les profils à proximité immédiate_
 
 _Être perpendiculaire aux écoulements en lit mineur et en lit majeur. Pour cela utiliser des lignes brisées._ 
 
 _**Extrait  du guide notice LIDO (CETMEF Février 2000):**_
 <blockquote>
-* <B>pour représenter une rivière comportant une ou plusieurs singularités</B> (seuils dont les conditions hydrauliques ne sont pas connues, points, rétrécissements/élargissements, changement de pente, ...), les profils seront pris de manière à décrire au mieux les variations de la géométrie: un profil à l'amont, un à l'aval et deux encadrant la singularité géométrique.
+* <B>pour représenter une rivière comportant une ou plusieurs singularités</B> (seuils dont les conditions hydrauliques ne sont pas connues, points, rétrécissements/élargissements, changement de pente, ...), les profils seront pris de manière à décrire au mieux les variations de la géométrie : un profil à l'amont, un à l'aval et deux encadrant la singularité géométrique.
 <center>
  <img width="100%" src="images/notice_LIDO_CETMEF_2020/profil2_b.png" alt = "profil2_b.png"> 
 </center>
@@ -196,12 +156,13 @@ _Ne pas faire se couper les différents profils en travers._
 </ul>
 
 ---
-
-- De la même façon que précédemment, sélectionner l'objet source grâce aux fonctions de sélection de Qgis :
-    1. profils en travers
-    2. levés topos et bathy (complémentaires au MNT Lidar) si possible au format x, z (où x est l'abscisse depuis la rive gauche du profil), sinon au format x, y, z
-    3. • Copier : **Ctrl+C** ou **Editer Copier les entités**
-- Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png)) :
+Pour ajouter la bathymétrie au profil :
+- Sélectionner l'objet source grâce aux fonctions de sélection de Qgis :
+1. profils en travers
+2. levés topos et bathy (complémentaires au MNT Lidar) si possible au format x, z (où x est l'abscisse depuis la rive gauche du profil), sinon au format x, y, z
+3. Copier : **Ctrl+C** ou **Editer Copier les entités**
+- Sélectionner la couche du projet mascaret et passer en mode édition (icône crayon jaune !
+[crayon jaune.png](images/icones/edit.png)) :
     1. '**profiles**'
     2. '**topo**'
 - Coller : **Ctrl+V** ou **Editer > Coller les entités.**
@@ -249,7 +210,7 @@ Sélectionner la couche '**profiles**' grâce aux fonctionnalités Qgis
 Depuis la fenêtre principale du plugin : ![profil.png](images/icones/profil.png) '**Cross section**'
 - Sélectionner un profil sur la carte
     - Une fenêtre d'édition du profil s'ouvre.
-![gui_profile_fr.png](images/windows/gui_profile_fr.png)
+![gui_profile_fr.png](images/windows/gui_profilev2_fr.png)
 ---
 
 :warning: **Attention :**
@@ -293,6 +254,7 @@ La fenêtre se décompose en plusieurs parties :
      - l'ajout d'un filtre sur le nombre de point d'un profil
 - la zone de gestion des points du profil (encadré bleu foncé):
 - bouton de l'ajout d'une structure hydraulique (encadré vert) - cf. [§ 4.2.5](#425-Ponts)
+- Cas à cocher pour visualiser la dicritisation vertical si elle est indiquée pour le profil(encadré jaune).
 
 
 Etapes de création d'un profil:
@@ -447,3 +409,92 @@ Il faut noter que le profil interpolé est stocké dans la couche de Topo sous l
 Il peut donc être supprimé avec le bouton "**Topo. Delete**" mais également subir une translation horizontale ou verticale.
 
 
+###  4.2.6. Zones de frottements, planimétrage, maillage
+Dans cette partie, nous allons revenir sur la définition :
+- du **frottement** : "**minbedcoef**" et "**majbefcoef**" qui sont respectivement les coeficients de Stricler (Ks) pour le lit mineur et le lit majeur
+- de la **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils
+- du **maillage** : "**mesh**" découpage horizontal, distance (en m) entre deux profils lors du calcul.
+
+Ces paramètres sont indiqués dans la couche "**Profiles**" et déterminent la façon dont Mascaret va prendre en compte les frottements ainsi que les informations géométriques et la finesse de spatialisation des calculs.
+
+Il faut noter que chaque tronçon, qui est défini entre 2 profils, a pour valeurs, celles du profil amont du tronçon.
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_La valeur du dernier profil d'une branche est donc ignorée si elle est différent de la valeur amont du dernier tronçon (soit l'avant dernier profil)._
+
+</ul>
+
+---
+
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
+
+<blockquote align="left" width="100%">
+<center>
+    <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
+</center>
+
+Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
+
+Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
+
+L'équation de la ligne d'eau entre deux sections de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cote pour chacune des sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
+
+L'utilisateur à le choix entre:
+   - **utiliser les profils en travers seuls comme sections de calcul** (pour des biefs homogènes ayant des profils proches et sans singularité quelconque).
+   - **donner un nombre de sections de calcul entre chaque couple de deux profils appartenant au même bief**, les sections de calcul seront alors celles définies entre les profils (équidistantes les unes des autres) ainsi que les profils qui auront servi à définir les couples (le plus conseillé dès que l'étude contient des singularités, des changements de pente et donc des possibilités de passage local en régime torrentiel).
+
+<center>
+ <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim3.png" alt = "planim3.png"> 
+</center>
+</blockquote>
+
+Dans le cadre où nous voudrions modifier les différentes zones de frottement, de planimétrie ou de maillage, il y a deux méthodes à disposition :
+- la première consiste à modifier les valeurs dans la couche "**profiles**" soit lors de la construction comme vu précédemment soit en éditant la couche.
+- la seconde méthode est d'utiliser la fonction dédiée pour ça. Elle se trouve dans le menu du plugin sous "**Tools > Updates Zones**"
+<center>
+    <img width="80%" src="images/windows/update_zone1.png" alt = "update_zone1.png"> 
+</center>
+
+Pour la seconde méthode, une fenêtre d'éditions intégrée à la fenêtre de Qgis (image ci-dessous) apparait. Il faut alors : 
+- Sélectionner les profils qu'on veut modifier 
+- Cocher les valeurs qu'on veut éditer (il est possible de tous les éditées en cochant "**Check All**).
+- Indiquer les nouvelles valeurs
+- Puis cliquer sur le bouton "**Update**" où une confirmation est demandée avant l'édition de la couche "**profiles**". 
+- Enfin fermer la fenêtre d'édition, qui peut être réalisé soit en cliquant sur le bouton close soit en cliquant sur la croix en haut à gauche.
+
+<center>
+    <img width="80%" src="images/windows/update_zone2.png" alt = "update_zone2.png"> 
+</center>
+
+La visualisation de ces différentes zones s’effectue à travers la couche "**visu_branchs**" qui est mise à jour à chaque modification.
+Les valeurs de Ks sont indiquées par des lignes avec des épaisseurs de trait différentes.  La ligne la plus fine est colorée en fonction de la valeur du Ks du lit mineur et la ligne la plus épaisse représente la valeur du Ks du lit majeur. Ces 2 valeurs sont alors indiquées par une étiquette sur la branche.
+
+---
+
+:warning: **Attention :**
+<ul>
+
+_L'échelle de couleur du Ks évolue en fonction des valeurs max et min des coefficients indiqués dans le modèle_
+
+</ul>
+
+---
+
+Les échelons, quant à eux, représentent la distance du maillage.
+La valeur de planimétrie est, contrairement au deux autres, visualisable dans le menu d'édition de la topographie du profil [§ 4.2.4](#424-Edition-de-la-topographie-des-profils).
+
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_Les étiquettes et les échelon sont visible seulement à partir d'une certaine valeur d'échelle' :_
+- _1:25000 pour les étiquettes_ 
+- _1:50000 pour les échelon._
+</ul>
+
+---
