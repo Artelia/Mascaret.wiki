@@ -410,7 +410,7 @@ Il faut noter que le profil interpolé est stocké dans la couche de Topo sous l
 Il peut donc être supprimé avec le bouton "**Topo. Delete**" mais également subir une translation horizontale ou verticale.
 
 
-###  4.2.6. Zones de frottements, planimétrage, maillage
+###  4.2.7 Zones de frottements, planimétrage, maillage
 Dans cette partie, nous allons revenir sur la définition :
 - du **frottement** : "**minbedcoef**" et "**majbefcoef**" qui sont respectivement les coeficients de Stricler (Ks) pour le lit mineur et le lit majeur
 - de la **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils
