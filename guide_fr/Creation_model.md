@@ -440,45 +440,47 @@ Il peut donc être supprimé avec le bouton "**Topo. Delete**" mais également s
 
 ###  4.2.7 Zones de frottements, planimétrage, maillage
 Dans cette partie, nous allons revenir sur la définition :
-- du **frottement** : "**minbedcoef**" et "**majbefcoef**" qui sont respectivement les coeficients de Stricler (Ks) pour le lit mineur et le lit majeur
-- de la **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils
+- du **frottement** : "**minbedcoef**" et "**majbefcoef**" qui sont respectivement les coeficients de Stricler (Ks) pour le lit mineur et le lit majeur,
+- de la **planimétrage** : "**planim**" découpage vertical, pas (en m) de discrétisation des profils,
 - du **maillage** : "**mesh**" découpage horizontal, distance (en m) entre deux profils lors du calcul.
 
-Ces paramètres sont indiqués dans la couche "**Profiles**" et déterminent la façon dont Mascaret va prendre en compte les frottements ainsi que les informations géométriques et la finesse de spatialisation des calculs.
+Ces paramètres déterminent la façon dont Mascaret va prendre en compte les frottements ainsi que les informations géométriques et la finesse de spatialisation des calculs.
 
-Il faut noter que chaque tronçon, qui est défini entre 2 profils, a pour valeurs, celles du profil amont du tronçon.
+Jusqu'à la version 5.0.5 du plugin, ces paramètres étaient définis au niveau de la couche "**branchs**". Dans les version ultérieures, ils sont définis dans la couche "**profiles**" de la manière décrite ci-dessous.
+
+Il faut noter que chaque tronçon, qui est défini entre 2 profils, a pour valeurs de ces paramètres celles du profil amont du tronçon.
 
 ---
 
 :warning: **Attention :**
 <ul>
 
-_La valeur du dernier profil d'une branche est donc ignorée si elle est différent de la valeur amont du dernier tronçon (soit l'avant dernier profil)._
+_La valeur du dernier profil d'une branche est donc ignorée._
 
 </ul>
 
 ---
 
-Dans le cadre où nous voudrions modifier les différentes zones de frottement, de planimétrie ou de maillage, il y a deux méthodes à disposition :
-- la première consiste à modifier les valeurs dans la couche "**profiles**" soit lors de la construction comme vu précédemment soit en éditant la couche.
+Il y a deux méthodes à disposition pour modifier les différentes zones de frottement, de planimétrie ou de maillage :
+- la première consiste à modifier les valeurs dans la couche "**profiles**" soit lors de la construction soit en éditant la couche.
 - la seconde méthode est d'utiliser la fonction dédiée pour ça. Elle se trouve dans le menu du plugin sous "**Tools > Updates Zones**"
 <center>
     <img width="80%" src="images/windows/update_zone1.png" alt = "update_zone1.png"> 
 </center>
 
-Pour la seconde méthode, une fenêtre d'éditions intégrée à la fenêtre de Qgis (image ci-dessous) apparait. Il faut alors : 
+Pour la seconde méthode, une fenêtre d'édition intégrée à la fenêtre de Qgis (image ci-dessous) apparait. Il faut alors : 
 - Sélectionner les profils qu'on veut modifier 
-- Cocher les valeurs qu'on veut éditer (il est possible de tous les éditées en cochant "**Check All**).
+- Cocher les valeurs qu'on veut éditer (il est possible de toutes les éditer en cochant "**Check All**).
 - Indiquer les nouvelles valeurs
-- Puis cliquer sur le bouton "**Update**" où une confirmation est demandée avant l'édition de la couche "**profiles**". 
-- Enfin fermer la fenêtre d'édition, qui peut être réalisé soit en cliquant sur le bouton close soit en cliquant sur la croix en haut à gauche.
+- Puis cliquer sur le bouton "**Update**", une confirmation est alors demandée avant l'édition de la couche "**profiles**". 
+- Enfin fermer la fenêtre d'édition, ce qui peut être réalisé soit en cliquant sur le bouton close soit en cliquant sur la croix en haut à droite.
 
 <center>
     <img width="80%" src="images/windows/update_zone2.png" alt = "update_zone2.png"> 
 </center>
 
 La visualisation de ces différentes zones s’effectue à travers la couche "**visu_branchs**" qui est mise à jour à chaque modification.
-Les valeurs de Ks sont indiquées par des lignes avec des épaisseurs de trait différentes.  La ligne la plus fine est colorée en fonction de la valeur du Ks du lit mineur et la ligne la plus épaisse représente la valeur du Ks du lit majeur. Ces 2 valeurs sont alors indiquées par une étiquette sur la branche.
+Les valeurs de Ks sont indiquées par des lignes suivant les branches avec des épaisseurs de trait différentes.  La ligne la plus fine (centrale) est colorée en fonction de la valeur du Ks du lit mineur et la ligne la plus épaisse représente la valeur du Ks du lit majeur. Ces 2 valeurs sont  indiquées par une étiquette sur la branche.
 
 ---
 
