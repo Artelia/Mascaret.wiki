@@ -110,7 +110,33 @@ _Afficher les étiquettes de la topo avec le nom du profil._
 La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils en travers du modèle avec la description du profil, le lit mineur et majeur, les zones de stockage, etc.
 
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
-> ![profil1.png](images/notice_LIDO_CETMEF_2020/profil1.png)
+
+<blockquote align="left" width="100%">
+<center>
+    <img width="70%" src="images/notice_LIDO_CETMEF_2020/profil1.png" alt = "profil_lido.png"> 
+</center>
+[...]
+<center>
+    <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
+</center>
+
+Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
+
+Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
+
+L'équation de la ligne d'eau entre deux sections de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cote pour chacune des sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
+
+L'utilisateur à le choix entre:
+   - **utiliser les profils en travers seuls comme sections de calcul** (pour des biefs homogènes ayant des profils proches et sans singularité quelconque).
+   - **donner un nombre de sections de calcul entre chaque couple de deux profils appartenant au même bief**, les sections de calcul seront alors celles définies entre les profils (équidistantes les unes des autres) ainsi que les profils qui auront servi à définir les couples (le plus conseillé dès que l'étude contient des singularités, des changements de pente et donc des possibilités de passage local en régime torrentiel).
+
+<center>
+ <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim3.png" alt = "planim3.png"> 
+</center>
+</blockquote>
+
+
+
 
 Tracer les profils en travers :
 - Sur la couche '**profiles**', basculer en mode édition, cliquer sur « **ajouter une entité** », puis cliquer sur la carte pour ajouter des lignes brisées
@@ -430,28 +456,6 @@ _La valeur du dernier profil d'une branche est donc ignorée si elle est différ
 </ul>
 
 ---
-
-**Extrait  du guide notice LIDO (CETMEF Février 2000):**
-
-<blockquote align="left" width="100%">
-<center>
-    <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
-</center>
-
-Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
-
-Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
-
-L'équation de la ligne d'eau entre deux sections de calcul est discrétisée à partir des équations de Saint Venant. Ainsi, LIDO affecte le débit de l'amont vers l'aval à toutes les sections de calcul, puis il remonte l'information en cote de l'aval vers l'amont en renseignant la cote pour chacune des sections de calcul. Pour des changements de géométrie (singularités), plus le nombre de sections de calcul est important à ces endroits, meilleur sera la ligne d'eau résultat car LIDO effectue le calcul pour chacune des sections (Voir la notice théorique au paragraphe «<u>Ecoulement permanent dans un bief</u>» page 18).
-
-L'utilisateur à le choix entre:
-   - **utiliser les profils en travers seuls comme sections de calcul** (pour des biefs homogènes ayant des profils proches et sans singularité quelconque).
-   - **donner un nombre de sections de calcul entre chaque couple de deux profils appartenant au même bief**, les sections de calcul seront alors celles définies entre les profils (équidistantes les unes des autres) ainsi que les profils qui auront servi à définir les couples (le plus conseillé dès que l'étude contient des singularités, des changements de pente et donc des possibilités de passage local en régime torrentiel).
-
-<center>
- <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim3.png" alt = "planim3.png"> 
-</center>
-</blockquote>
 
 Dans le cadre où nous voudrions modifier les différentes zones de frottement, de planimétrie ou de maillage, il y a deux méthodes à disposition :
 - la première consiste à modifier les valeurs dans la couche "**profiles**" soit lors de la construction comme vu précédemment soit en éditant la couche.
