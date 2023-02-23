@@ -116,11 +116,13 @@ La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils
     <img width="70%" src="images/notice_LIDO_CETMEF_2020/profil1.png" alt = "profil_lido.png"> 
 </center>
 
-Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
+[...]
 
 <center>
     <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
 </center>
+
+Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
 
 Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
 
