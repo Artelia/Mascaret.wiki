@@ -44,11 +44,12 @@ Cela permet de prendre en compte le fait que les observations utilisées en cond
 :bulb: **Astuce :**
 <ul>
 
-_Il est possible de complexifier la formule, par exemple en ajoutant les débits de 2 affluents :_
+_Il est possible de complexifier la formule, par exemple en ajoutant les débits de 2 affluents et en ajoutant un seuil minimum :_
 
 ```
-a1*Code_SiteHydro1[t-decalage1]+a2*Code_SiteHydro2[t-decalage2]
+max ( a1*Code_SiteHydro1[t-decalage1]+a2*Code_SiteHydro2[t-decalage2] , seuil )
 ```
+_où seuil est une valeur en débit (resp. en hauteur) en m3/s (resp. en m) qui permet d'éviter les plantages du modèle par manque d'eau (sections à sec)._
 
 </ul>
 
