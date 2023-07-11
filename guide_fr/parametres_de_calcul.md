@@ -47,10 +47,8 @@ _En permanent, la logique voudrait que l'on utilise des conditions limites const
 _Le noyau Transcritique de Mascaret requiert des pas de temps relativement petit pour respecter la contrainte du nombre de courant inférieur à 1.0.
 Le nombre de courant est la vitesse de propagation physique des informations (caractéristiques amont et aval), soit Max|V + ou - C|, sur la vitesse de propagation numérique Dx/Dt. Plus la discrétisation en espace sera petite plus le pas de temps devra être petit.
 Dans les paramètres du noyau transcritique, il conseillé d'indiquer "Pas de temps variable" en fonction du nombre de courant et dans les paramètres temporels fixer le nombre de courant à 0.8.
-Les temps de calcul deviennent donc importants en transcritique, ce qui le rend moins adapter à une utilisation de prévision en temps réel mais par exemple peut être utilisé lors de modèle d'inondation à forte pente par exemple.
+Les temps de calcul deviennent donc importants en transcritique, ce qui le rend moins adapté à une utilisation de prévision en temps réel mais par exemple peut être utilisé lors de modèle d'inondation à forte pente par exemple._
 
-
-_
 </ul>
 
 ---
