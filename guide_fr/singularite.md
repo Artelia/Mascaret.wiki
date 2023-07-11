@@ -322,6 +322,17 @@ _Pour les secteurs fortement influencés par les seuils, les coefficients de seu
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
 <blockquote > 
 
+---
+
+:warning: **Attention :**
+<ul>
+
+_Avec le noyau transcritique de Mascaret il faut désactiver tous les seuils et laisser le code calculer les écoulements (par exemple si l’écoulement est dénoyé : fluvial en amont du seuil, critique sur la crête du seuil torrentiel sur le perré et ressaut hydraulique en aval)._
+
+</ul>
+
+---
+
 ### 8.2.1. Seuil dénoyé
 
 La singularité est définie par la loi <!-- $Z_{amont} = f(Q)$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Z_%7Bamont%7D%20%3D%20f(Q)"> , ce qui caractérise un seuil dénoyé, car le niveau aval n'influence pas le niveau amont. Elle est utilisable autant en régime permanent que non permanent. Pour ce type type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditions hydrauliques connues au niveau du seuil.

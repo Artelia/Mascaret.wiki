@@ -58,6 +58,18 @@ _où seuil est une valeur en débit (resp. en hauteur) en m3/s (resp. en m) qui 
 ![extremties2.png](images/windows/extremties2.png)
 Désactiver le mode édition pour enregistrer les modifications.
 
+Avec le noyau transcritique les confluents doivent être traités de manière différentes qu’avec les noyaux permanent et non-permanent, car le modèle doit pouvoir créer un maillage 2D local du confluent. Les confluents doivent avoir minimum 3 branches et maximum 5 branches. 
+Si on prend l’exemple d’un confluent à 3 branches comme ci-dessous, les coordonnées des trois points A, B et C doivent être décrites dans le plugin dans un repère local orthonormé, ainsi que l’angle de la normale extérieure dans le sens trigonométrique (de 0.0 à 360.0 °).
+Cela donne dans la fenêtre des extrémités du plugin :
+|  | X | Y | Angle |
+|---|---|---|---|
+| A | 0 | 0 | 180 |
+| B | 300 | 0 | 0 |
+| C | 150 | -80 | 270 | 
+
+![extremties3.png](images/windows/extremties3.png)
+
+
 ### 4.1.2. Branches
 Une branche (=bief sous Fudaa) est un tronçon de rivière. 
 
