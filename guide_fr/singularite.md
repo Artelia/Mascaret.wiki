@@ -319,11 +319,6 @@ _Pour les secteurs fortement influencés par les seuils, les coefficients de seu
 
 ---
 
-**Extrait  du guide notice LIDO (CETMEF Février 2000):**
-<blockquote > 
-
----
-
 :warning: **Attention :**
 <ul>
 
@@ -332,6 +327,11 @@ _Avec le noyau transcritique de Mascaret il faut désactiver tous les seuils et 
 </ul>
 
 ---
+
+---
+
+**Extrait  du guide notice LIDO (CETMEF Février 2000):**
+<blockquote > 
 
 ### 8.2.1. Seuil dénoyé
 
