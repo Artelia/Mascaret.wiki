@@ -1,4 +1,4 @@
-## Exportation de résultats
+## 5.9 Exportation des résultats pour les Profils, Outputs,ou Stations
 L'option d'exportation de résultats vise à simplifier le processus d'exportation global des données pour tous les événements ou scénarios-runs à une position spécifique, principalement une station (c'est-à-dire une section définie dans la table des sorties avec une observation associée). Cependant, il est également possible d'extraire des données pour d'autres points de sortie ou pour même un profil.
 
 ---

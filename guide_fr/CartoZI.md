@@ -1,4 +1,4 @@
-# Export CartoZI
+## 5.10 Export CartoZI
 L'option CartoZI est une fonctionnalité du plugin qui vous permet d'exporter vos résultats de simulation vers des formats SIG (Système d'Information Géographique), adapter pour le plugin cartoZI. 
 
 Deux types de couches géométriques peuvent être créées :
@@ -12,7 +12,6 @@ Pour accéder à l'option CartoZI, elle se trouve dans le menu "Post-Treatment" 
 ![uicartoZI.png](images/windows/cartoZI_0.png)
 
 ## Interface graphique:
-
 
 L'interface graphique de CartoZI est divisée en plusieurs sections :
 
