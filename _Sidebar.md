@@ -133,8 +133,8 @@
         - [5.8.2 Utilisation du GUI pour le calcul des scores](scores#582-Utilisation-du-GUI-pour-le-calcul-des-scores)
             - [5.8.2.1 Scores global GUI](scores#5821-Scores-global-GUI)
             - [5.8.2.2 Scores local GUI](scores#5822-Scores-local-GUI) 
-          - [5.9 Exportation des résultats pour les Profils, Outputs,ou Stations](ExportResult#59-Exportation-des-résultats-pour-les-Profils-Outputs-ou-Stations)
-          - [5.10 Export CartoZI](CartoZI#510-Export-CartoZI)
+    - [5.9 Exportation des résultats pour les Profils, Outputs,ou Stations](ExportResult#59-Exportation-des-résultats-pour-les-Profils-Outputs-ou-Stations)
+    - [5.10 Export CartoZI](CartoZI#510-Export-CartoZI)
 
 - [6. Fichiers Mascaret](mascaret_fichier#6-Fichiers-Mascaret)
 
