@@ -20,10 +20,10 @@ Puis nous décrirons les autres erreurs :
 * la persistance
 
 Plusieurs notations seront, d'ailleurs, reprises tous le long des descriptions. Elles sont données indifféremment pour l'une ou l'autre des variables hauteur ou débit :
-* <!-- $H_{obs}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=H_%7Bobs%7D"> (ou <!-- $Q_{obs}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bobs%7D">) : est la valeur observée
-* <!-- $H_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=H_%7Bmod%7D"> (ou <!-- $Q_{mod}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Q_%7Bmod%7D">): est la valeur prévue par un modèle donné
+* $H_{obs}$ (ou $Q_{obs}$) : est la valeur observée
+* $H_{mod}$ (ou $Q_{mod}$): est la valeur prévue par un modèle donné
 * n : le nombre de valeurs considérées
-* <!-- $\overline{H_{obs}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Coverline%7BH_%7Bobs%7D%7D"> ou <!-- $\overline{Q_{obs}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Coverline%7BQ_%7Bobs%7D%7D">: moyenne arithmétique des hauteurs ou débits observés
+* $\overline{H_{obs}}$  ou $\overline{Q_{obs}}$ : moyenne arithmétique des hauteurs ou débits observés
 #### 5.8.1.1 **Scores d'erreurs simples**
 Les scores d'erreurs que nous appellerons erreurs simples sont les erreurs suivantes :
 * L'erreur moyenne et l'erreur absolue moyenne
@@ -39,9 +39,9 @@ Les scores d'erreurs que nous appellerons erreurs simples sont les erreurs suiva
 
 Calcul de la moyenne des écarts entre la prévision et l'observation à chaque pas de temps :
 
-<!-- $ \text{Erreur moyenne} = \frac{1}{n}\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ] $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BErreur%20moyenne%7D%20%3D%20%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5Cright%20%5D">
+$$\text{Erreur moyenne} = \frac{1}{n}\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ] $$
 
-<!-- $ \text{Erreur moyenne absolue} =\frac{1}{n}\sum_{i=1}^n \left | H_{mod}(t)-H_{obs}(t) \right | $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BErreur%20moyenne%20absolue%7D%20%3D%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%7C%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5Cright%20%7C">
+ $$ \text{Erreur moyenne absolue} =\frac{1}{n}\sum_{i=1}^n \left | H_{mod}(t)-H_{obs}(t) \right | $$ 
 
 ---
 
@@ -59,9 +59,9 @@ _La valeur calculée est directement dans l'unité de la grandeur analysée (m o
 
 Le calcul est similaire au précédent, mais en valeur relative, c'est à dire que la différence est divisée par la valeur observée.
 
-<!-- $ \text{Erreur moyenne relative} = \frac{1}{n}\sum_{i=1}^n \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BErreur%20moyenne%20relative%7D%20%3D%20%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cfrac%7B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%7D%7BH_%7Bobs%7D%7D">
+$$ \text{Erreur moyenne relative} = \frac{1}{n}\sum_{i=1}^n \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} $$ 
 
-<!-- $ \text{Erreur moyenne absolue relative} =\frac{1}{n}\sum_{i=1}^n \left | \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} \right | $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BErreur%20moyenne%20absolue%20relative%7D%20%3D%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%7C%20%5Cfrac%7B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%7D%7BH_%7Bobs%7D%7D%20%5Cright%20%7C">
+ $$ \text{Erreur moyenne absolue relative} =\frac{1}{n}\sum_{i=1}^n \left | \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} \right | $$
 
 ---
 
@@ -76,10 +76,9 @@ _La valeur de score est sans unité. L'utilisation est globalement la même que 
 
 Formule classique de l'écart type discrétisé, à savoir la moyenne quadratique des écarts à la moyenne appliquée aux erreurs :
 
+$$ \text{Moyenne des erreurs} = \overline{E} = \frac{1}{n}\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ] $$ 
 
-<!-- $ \text{Moyenne des erreurs} = \overline{E} = \frac{1}{n}\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ] $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BMoyenne%20des%20erreurs%7D%20%3D%20%5Coverline%7BE%7D%20%3D%20%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5Cright%20%5D">
-
-<!-- $\text{Ecart-type} =  \frac{1}{n}\sqrt{\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) - \overline{E} \right ]^2}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BEcart-type%7D%20%3D%20%20%5Cfrac%7B1%7D%7Bn%7D%5Csqrt%7B%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20-%20%5Coverline%7BE%7D%20%5Cright%20%5D%5E2%7D">
+ $$\text{Ecart-type} =  \frac{1}{n}\sqrt{\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) - \overline{E} \right ]^2}$$ 
 
 ---
 
@@ -95,7 +94,7 @@ _Classiquement, l'écart-type permet de qualifier la dispersion des erreurs par 
 
 Formulation de l'erreur quadratique moyenne :
 
-<!-- $\text{eqm} =  \sqrt{\frac{1}{n}\sum_{i=1}^n \left [ H_{obs}(t)-H_{mod}(t) \right ]^2}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7Beqm%7D%20%3D%20%20%5Csqrt%7B%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20H_%7Bobs%7D(t)-H_%7Bmod%7D(t)%20%5Cright%20%5D%5E2%7D">
+$$\text{eqm} =  \sqrt{\frac{1}{n}\sum_{i=1}^n \left [ H_{obs}(t)-H_{mod}(t) \right ]^2}$$
 
 ---
 
@@ -111,7 +110,7 @@ _Par rapport au score d'erreur absolue moyenne, l'erreur quadratique, du fait de
 
 Il s'agit de l'erreur relative moyenne, exprimée en %.
 
-<!-- $ \text{Biais} = \frac{100}{n}\sum_{i=1}^n \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BBiais%7D%20%3D%20%5Cfrac%7B100%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cfrac%7B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%7D%7BH_%7Bobs%7D%7D">
+$$ \text{Biais} = \frac{100}{n}\sum_{i=1}^n \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} $$
 
 ---
 
@@ -127,7 +126,7 @@ _Sans unité, le biais est principalement utilisé pour mettre en avant un biais
 
 Il s'agit de l'erreur relative absolue moyenne, exprimée en %.
 
-<!-- $ \text{Précision} =\frac{100}{n}\sum_{i=1}^n \left | \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} \right | $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BPr%C3%A9cision%7D%20%3D%5Cfrac%7B100%7D%7Bn%7D%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%7C%20%5Cfrac%7B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%7D%7BH_%7Bobs%7D%7D%20%5Cright%20%7C">
+ $$ \text{Précision} =\frac{100}{n}\sum_{i=1}^n \left | \frac{ H_{mod}(t)-H_{obs}(t)}{H_{obs}} \right | $$ 
 
 ---
 
@@ -165,19 +164,19 @@ _La distribution permet d'avoir une idée de la répartition des erreurs (avec n
 #### 5.8.1.2 **Critère de Nash-Sutcliffe**
 Il s'agit d'un critère d'efficience adapté à l'hydrologie.
 
-<!-- $ Nash = 1 -\frac{\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ]^2 }{\sum_{i=1}^n \left [ H_{obs}(t)-\overline{H_{obs}(t)} \right ]^2 }$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Nash%20%3D%201%20-%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5Cright%20%5D%5E2%20%7D%7B%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20H_%7Bobs%7D(t)-%5Coverline%7BH_%7Bobs%7D(t)%7D%20%5Cright%20%5D%5E2%20%7D">
+$$ Nash = 1 -\frac{\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ]^2 }{\sum_{i=1}^n \left [ H_{obs}(t)-\overline{H_{obs}(t)} \right ]^2 }$$ 
 
 ---
 
 :bulb: **Usages :**
 <ul>
 
-_Il s'agit d'un critère d'efficience imaginé spécifiquement pour les modèles de prévision hydrologiques. A la base plutôt destinée à être utilisé pour les débits, il reste applicable en hauteur. Il est sensible aux valeurs extrêmes (et donc aux erreurs commises en crue) et peut varier de <!-- $-\infty$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-%5Cinfty">  à +1. On peut interpréter les résultats de cette manière :_
+_Il s'agit d'un critère d'efficience imaginé spécifiquement pour les modèles de prévision hydrologiques. A la base plutôt destinée à être utilisé pour les débits, il reste applicable en hauteur. Il est sensible aux valeurs extrêmes (et donc aux erreurs commises en crue) et peut varier de  $-\infty$   à +1. On peut interpréter les résultats de cette manière :_
 
-* _<!-- $Nash = 1$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Nash%20%3D%201"> : correspondance parfaite entre observations et prévisions_
-* _<!-- $0 < Nash < 1$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=0%20%3C%20Nash%20%3C%201"> : plus le critère est proche de 1, plus la précision du modèle est bonne_
-* _<!-- $Nash = 0$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Nash%20%3D%200"> : le modèle est aussi bon que la « climatologie » (prendre à chaque pas de temps la moyenne des observations comme prévision aurait en moyenne la même pertinence que le modèle)_
-* _<!-- $Nash < 0$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Nash%20%3C%200"> : le modèle est moins bon que la « climatologie »_
+* _$Nash = 1$  : correspondance parfaite entre observations et prévisions_
+* _$0 < Nash < 1$  : plus le critère est proche de 1, plus la précision du modèle est bonne_
+* _$Nash = 0$  : le modèle est aussi bon que la « climatologie » (prendre à chaque pas de temps la moyenne des observations comme prévision aurait en moyenne la même pertinence que le modèle)_
+* _$Nash < 0$ : le modèle est moins bon que la « climatologie »_
 
 _Il est à noter que le critère de Nash-Sutcliffe est généralement jugé peu pertinent pour le domaine maritime ou estuarien étant donné les variations fortes et répétitives que l'on y rencontre du fait de l'influence des marées.
 Ce critère se prête bien aux calculs par classes, avec rephasage ou en phase de montée._
@@ -189,10 +188,9 @@ Ce critère se prête bien aux calculs par classes, avec rephasage ou en phase d
 #### 5.8.1.3 **Erreurs sur les volumes**
 Il s'agit, en débit uniquement, de comparer les volumes des crues observées et simulées, qui se calculent par l'intégrale des courbes d'observations et de prévisions (c'est à dire l'aire comprise sous ces courbes), soit :
 
-<!-- $\int Q_{mod}(t)- \int Q_{obs}(t)$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cint%20Q_%7Bmod%7D(t)-%20%5Cint%20Q_%7Bobs%7D(t)"> 
-
+$$\int Q_{mod}(t)- \int Q_{obs}(t)$$
 Cela donne après discrétisation :
-<!-- $[\sum_{i=1}^n Q_{mod}(t) . \Delta t] - [\sum_{i=1}^n Q_{obs}(t) . \Delta t] $ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%5Csum_%7Bi%3D1%7D%5En%20Q_%7Bmod%7D(t)%20.%20%5CDelta%20t%5D%20-%20%5B%5Csum_%7Bi%3D1%7D%5En%20Q_%7Bobs%7D(t)%20.%20%5CDelta%20t%5D">
+$$[\sum_{i=1}^n Q_{mod}(t) . \Delta t] - [\sum_{i=1}^n Q_{obs}(t) . \Delta t] $$
 
 ---
 
@@ -216,7 +214,7 @@ Les erreurs sur les pointes comprennent deux erreurs :
 
 Sur chaque événement, on détermine le maximum des observations et on le compare avec le maximum des prévisions, à l'intérieur d'une fenêtre temporelle définie (pour être sûr de comparer la même crue).
 
-<!-- $\Delta H_{max} = H_{mod, max} - H_{obs, max}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5CDelta%20H_%7Bmax%7D%20%3D%20H_%7Bmod%2C%20max%7D%20-%20H_%7Bobs%2C%20max%7D">
+$$\Delta H_{max} = H_{mod, max} - H_{obs, max}$$ 
 
 Outre l'écart calculé pour chaque événement, la moyenne et la moyenne absolue de toutes les erreurs sont également disponibles dans la balise « chronique entière ».
 
@@ -237,11 +235,11 @@ _Le calcul d'une erreur sur le maximum de la crue mettra en évidence les perfor
 Même principe que le score précédent, mais en s'intéressant au décalage temporel.
 Le paramètre α (compris entre 0 et 1) est paramétrable dans le fichier de configuration. Lorsque celui-ci vaut 1 (par défaut), on calcule simplement le décalage temporel entre le max observé et le max simulé sur l'événement, recherché à l'intérieur de la fenêtre temporelle.
 
-<!-- $\Delta t_{H_{max}} = t_{H_{mod, max}} -t_{ H_{obs, max}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5CDelta%20t_%7BH_%7Bmax%7D%7D%20%3D%20t_%7BH_%7Bmod%2C%20max%7D%7D%20-t_%7B%20H_%7Bobs%2C%20max%7D%7D">
+$$\Delta t_{H_{max}} = t_{H_{mod, max}} -t_{ H_{obs, max}}$$
 
-Lorsque <!-- $\alpha$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Calpha"> est différent de 1, il faut rechercher les instants où l'on franchit α . max sur les observations et les prévisions, juste avant d'atteindre les maximums.
+Lorsque $\alpha$ est différent de 1, il faut rechercher les instants où l'on franchit α . max sur les observations et les prévisions, juste avant d'atteindre les maximums.
 
-<!-- $\Delta t_{H_{max}} = t_{H_{mod}=\alpha H_{mod, max}} -t_{ H_{obs}=\alpha H_{obs, max}}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5CDelta%20t_%7BH_%7Bmax%7D%7D%20%3D%20t_%7BH_%7Bmod%7D%3D%5Calpha%20H_%7Bmod%2C%20max%7D%7D%20-t_%7B%20H_%7Bobs%7D%3D%5Calpha%20H_%7Bobs%2C%20max%7D%7D">
+$$\Delta t_{H_{max}} = t_{H_{mod}=\alpha H_{mod, max}} -t_{ H_{obs}=\alpha H_{obs, max}}$$ 
 
 Outre le décalage calculé pour chaque événement, la moyenne et la moyenne absolue de tous les décalages sont également disponibles dans la balise « chronique entière ».
 
@@ -257,21 +255,21 @@ _Le calcul d'une erreur sur le maximum de la crue mettra en évidence les perfor
 ---
 
 #### 5.8.1.5 **Score de persistance**
-Pour un délai de prévision <!-- $\Delta t$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5CDelta%20t"> fixé (multiple du pas de temps), la persistance se calcule comme suit, sur l'ensemble des pas de temps :
+Pour un délai de prévision $\Delta t$ fixé (multiple du pas de temps), la persistance se calcule comme suit, sur l'ensemble des pas de temps :
 
-<!-- $ \text{Persistance} = 1 -\frac{\sum_{i=1}^n \left [ Q_{mod}(t+\Delta t)-Q_{obs}(t+\Delta t) \right ]^2 }{\sum_{i=1}^n \left [ Q_{obs}(t)-Q_{obs}(t+\Delta t) \right ]^2 }$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Ctext%7BPersistance%7D%20%3D%201%20-%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20Q_%7Bmod%7D(t%2B%5CDelta%20t)-Q_%7Bobs%7D(t%2B%5CDelta%20t)%20%5Cright%20%5D%5E2%20%7D%7B%5Csum_%7Bi%3D1%7D%5En%20%5Cleft%20%5B%20Q_%7Bobs%7D(t)-Q_%7Bobs%7D(t%2B%5CDelta%20t)%20%5Cright%20%5D%5E2%20%7D">
+$$ \text{Persistance} = 1 -\frac{\sum_{i=1}^n \left [ Q_{mod}(t+\Delta t)-Q_{obs}(t+\Delta t) \right ]^2 }{\sum_{i=1}^n \left [ Q_{obs}(t)-Q_{obs}(t+\Delta t) \right ]^2 }$$ 
 
 ---
 
 :bulb: **Usages :**
 <ul>
 
-_Le score de persistance se calcule pour un délai de prévision donné. Il revient à comparer le modèle étudié au « modèle naïf », qui proposerait systématiquement comme prévision à <!-- $t+\Delta t$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=t%2B%5CDelta%20t"> la valeur observée à t. Son resultat varie de <!-- $-\infty$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-%5Cinfty"> à +1 et on peut l'interpréter de cette manière :_
+_Le score de persistance se calcule pour un délai de prévision donné. Il revient à comparer le modèle étudié au « modèle naïf », qui proposerait systématiquement comme prévision à $t+\Delta t$ la valeur observée à t. Son resultat varie de $-\infty$ à +1 et on peut l'interpréter de cette manière :_
 
-* _<!-- $Persistance = 1$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Persistance%20%3D%201"> : correspondance parfaite entre observations et prévisions à t+Δt
-* _<!-- $0 < Persistance < 1$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=0%20%3C%20Persistance%20%3C%201"> : plus le critère est proche de 1, plus la performance du modèle est bonne pour le délai de prévision choisi_
-* _<!-- $Persistance = 0$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Persistance%20%3D%200"> : en moyenne, le modèle étudié est aussi performant que le modèle naïf, donc vraisemblablement non viable_
-* _<!-- $Persistance < 0$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Persistance%20%3C%200"> : en moyenne, le modèle étudié est moins performant que le modèle naïf, donc vraisemblablement non viable_
+* _$Persistance = 1$ : correspondance parfaite entre observations et prévisions à t+Δt
+* _$0 < Persistance < 1$ : plus le critère est proche de 1, plus la performance du modèle est bonne pour le délai de prévision choisi_
+* _$Persistance = 0$ : en moyenne, le modèle étudié est aussi performant que le modèle naïf, donc vraisemblablement non viable_
+* _$Persistance < 0$ : en moyenne, le modèle étudié est moins performant que le modèle naïf, donc vraisemblablement non viable_
 
 _Appliquer le critère de persistance pour des délais de prévision très (trop) courts n'est pas pertinent, le modèle naïf devenant alors très difficile à battre (et le score de persistance étant généralement médiocre)._
 
@@ -305,7 +303,7 @@ L'accès au calcul global des scores peut être fait dans la section **Post-trea
 <ul>
 
 _Le calcul des scores global est fait sur un scénario où l'ensemble des observations sont pris en comptes.
-Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts <!-- $[ H_{mod}(t)-H_{obs}(t) ]$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5B%20H_%7Bmod%7D(t)-H_%7Bobs%7D(t)%20%5D"> est  calculé sans distinction entre les différentes observations. Puis la moyenne est calculée à partir de ces écarts calculés._
+Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts $[ H_{mod}(t)-H_{obs}(t) ]$ est  calculé sans distinction entre les différentes observations. Puis la moyenne est calculée à partir de ces écarts calculés._
 
 </ul>
 
@@ -336,7 +334,7 @@ Dans le cas de la distribution par exemple il faut indiquer la discrétisation d
 :bulb: **Astuce :**
 <ul>
 
-_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D">  toutes les valeurs supérieures à <!-- $-10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=-10%5E%7B-6%7D"> ou inférieur à <!-- $10^{-6}$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=10%5E%7B-6%7D"> sont ignorées._
+_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur $10^{-6}$ toutes les valeurs supérieures à $-10^{-6}$ ou inférieur à  $10^{-6}$ sont ignorées._
 
 </ul>
 

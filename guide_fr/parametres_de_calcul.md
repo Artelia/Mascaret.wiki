@@ -77,15 +77,15 @@ Le graphique suivant va permettre d'illustrer le phénomène et d'expliquer quel
 - Soit Sb la section mouillée de lit majeur située sous la cote de débordement
 ---
 
-On va considérer que  <!-- $\alpha = (Sl-Sb)/Sl$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Calpha%20%3D%20(Sl-Sb)%2FSl"> représente la proportion de la zone de lit majeur située au-dessus de la cote de débordement.
+On va considérer que  $\alpha = (Sl-Sb)/Sl$ représente la proportion de la zone de lit majeur située au-dessus de la cote de débordement.
 La section de lit majeur prise en compte dans les calculs est donc:
- <!-- $Ss = (Sl-Sb)+\alpha\times Sb$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Ss%20%3D%20(Sl-Sb)%2B%5Calpha%5Ctimes%20Sb">
+$Ss = (Sl-Sb)+\alpha\times Sb$ 
 
 La section de lit majeur passera donc progressivement de la valeur nulle au début du débordement à la valeur Sl lorsque la valeur de Sb deviendra négligeable devant Sl.
 
-La largeur au miroir réellement prise en compte en lit majeur Bs est alors donné par la formule :  <!-- $Bs = Bl- (1-\alpha)^2\times Bl$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Bs%20%3D%20Bl-%20(1-%5Calpha)%5E2%5Ctimes%20Bl">.
+La largeur au miroir réellement prise en compte en lit majeur Bs est alors donné par la formule :  $Bs = Bl- (1-\alpha)^2\times Bl$ .
 
-Ici Bl est la largeur au  miroir à la cote 2 de la surface libre en lit majeur (valeur géométrique) et, en ce cas Bs=BL pour <!-- $\alpha = 1$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Calpha%20%3D%201"> et <!-- $Bs=0$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=Bs%3D0"> pour <!-- $\alpha =0$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Calpha%20%3D0"> .
+Ici Bl est la largeur au  miroir à la cote 2 de la surface libre en lit majeur (valeur géométrique) et, en ce cas Bs=BL pour $\alpha = 1$ et $Bs=0$ pour $\alpha =0$.
 
 L'avantage de cette fonctionnalité est de ne pas surestimer les volumes de stockés, par contre l'utilisateur doit rester vigilant quant à l'utilisation de cette option, puisqu'en cas de crue debordante où on ne se pose pas la question du débordement progressif, la prise en compte ou non de cette option ne donnera pas les mêmes résultats.
 
