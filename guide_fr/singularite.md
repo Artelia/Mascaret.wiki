@@ -29,6 +29,7 @@ Dans le cas d'un ouvrage tel que ceux que l'on considère, on fait l'hypothèse 
 
 
 Le seuil reste dénoyé tant que $H_{av} < \frac{2}{3} H_{am}$ , avec $H_{am}$ la charge en amont et $H_{av}$  la charge en aval de l'ouvrage. Le débit pour le cas d'un seuil dénoyé ($q_{dn}$) est donc égal à 
+
 $$
 q_{dn} = C_f * L * \sqrt{2g} * H^{1,5}_{am}
 $$
@@ -72,6 +73,7 @@ seuil.
 Formulation de la loi d'orifice (CARLIER, 1972)
 
 Le débit traversant l'orifice ( $q_o$ ) est régit par les équations suivantes :
+
 $$
 \begin{array}{r l l}
     a & = & max(H_{av}, 0.5 H_{Hole}) \\
@@ -100,28 +102,33 @@ Où $L_c$ est la largeur caractéristique.
 **Formulation de la formulation de Borda (CARLIER, 1972)**
 
 La perte de charge au passage de l'ouvrage s'exprime sous la forme :
+
 $$
 dH=H_{am}-H_{av}=K \frac{V_{av}^2}{2g}
 $$
 
 On fait l'hypothèse que les transitions entre l'amont et l'ouvrage et entre l'ouvrage et l'aval sont « rapides » et que la perte de charge est principalement liées à l'élargissement de l'écoulement à l'aval de l'ouvrage. Dans ce cas, on peut écrire :
+
 $$
 K= (\frac{S_{av}}{S_w} -1)^2
 $$
 
 
 En interprétant les expériences de Borda, Barré de Saint-Venant propose de tenir compte de des différences entre la théorie et la réalité en ajoutant un terme correctif à la perte de charge précédent :
+
 $$
 \frac{1}{9}  \frac{V_{av}^2}{2g}
 $$
 
 Le coefficient K final devient donc :
+
 $$
 K=( \frac{S_{av}}{S_w} -1)^2+ \frac{1}{9}
 $$ 
 
 
 Le débit venant de la formulation de borda ($q_{borda}$) peut donc s'écrire de la forme suivant:
+
 $$
 q_{borda} = c_{fbord} S_{av} \sqrt{dH*\frac{2g}{K}}
 $$  
@@ -151,6 +158,7 @@ Il y a deux formulations possibles Bradley 72 et Bradley 78 qui ont été implé
 On détaille ci-dessous le calcul des différents coefficients permettant d'obtenir la perte de charge due à l'ouvrage.
 
 Le paramètre d'obstruction est 𝑀 est calculé de la façon suivante : calculé de la façon suivante :
+
 $$
 M=\frac{q_{tot}}{q_1+q_2+q_3 }
 $$
@@ -167,6 +175,7 @@ Il dépend du paramètre d'obstruction M et du type de culée :
 ![type_cule.png](images/others/type_cule.png)
 
 L'effet d'obstruction des piles doit être pris en compte à travers le coefficient DKp. Pour cela, on a besoin du coefficient dK correspondant à M=1. Ce coefficient est donné par l'[abaque](Abaques_bradley#Coefficient-DK) en fonction du type de de piles (décrite ci-dessous) et de J, paramètre d'obstruction des piles donné par l'équation suivante :
+
 $$
 J = \frac{N_p}{W_p \cdot b}
 $$ 
@@ -178,6 +187,7 @@ La correction 𝑠 est donnée par l'[abaque](Abaques_bradley#Coefficient-de-cor
 ![table_type_pile.png](images/others/table_type_pile.png)
 
 Le produit de dK et s donne le coefficient dû à l'effet d'obstruction des piles (DKp) qui peut s'écrire de la façon suivante :
+
 $$
 Dkp =s \cdot dK
 $$  
@@ -185,7 +195,8 @@ $$
 Le terme correcteur dû à l'excentricité (DKe) est défini sur l'[abaque](Abaques_bradley#Coefficient-correcteur-dû-à-l-excentricité-DKe) en fonction de M et de l'excentricité (e).
 
 L'excentricité peut être calculée de la façon suivant :
- $$
+
+$$
 e = \left \{
 \begin{array}{r l l}
  1 - \frac{q_2}{q_1} & si & q_2 < q_1\\
@@ -201,6 +212,7 @@ Le terme correcteur rendant compte du biais que forme le pont avec la perpendicu
 ![cule3.png](images/others/cule3.png)
 
 Enfin la perte de charge obtenue avec la méthode de Bradley peut s'écrire comme suit :
+
 $$
 dH=\left( \alpha_2\cdot DK*+ \alpha_1\cdot \left((\frac{S_w}{S_{av}})^2-(\frac{S_w}{S_{am}})^2\right) \right) \cdot \frac{V_{\alpha}^2}{2g}
 $$
@@ -323,16 +335,16 @@ Deux cas de figure se présentent:
 <ul>
  <li> <u>On est en régime d'écoulement dénoyé et on passe en écoulement noyé, on applique alors la formule:</u><br>
 
-$Q= Q_d$  vu précédement, puis lorsque le régime pass en noyé, dès que $R= ( \frac{Z_{aval}-Z_0}{Z_{amont}-Z_0}  ) R_0$, on obtient $Q=Q_n=CQ_d$ avec la fonction parabolique:
+$Q= Q_d$  vu précédemment, puis lorsque le régime passe en noyé, dès que $R= ( \frac{Z_{aval}-Z_0}{Z_{amont}-Z_0}  ) R_0$, on obtient $Q=Q_n=CQ_d$ avec la fonction parabolique:
 
- $$
+$$
 k(R) = -25 R^2 + 40 R -15
 $$
+
 
 $$
 k(1)=0 \quad  k(R_0)=1
 $$
-
  
 où $R_0 = 0.8$ dans la version de LIDO
 </li>
@@ -567,11 +579,11 @@ Il faut noter également que si le déplacement au pas de régulation suivant n'
 
 Enfin, les conditions de fermeture ou d'ouverture de la vanne sont définies à partir de la variable de régulation ($H_{reg}$ cote de régulation ou $Q_{reg}$ débit de régulation), sa valeur, et sa position. Les conditions sont les suivantes :
 - Pour la variable cote de valeur H ($H_{aval}$ et $H_{amont}$ sont les valeurs respectivement pour un point en position aval et amont) :
-  - Si $H_{amont}<H_{reg}$ ou  $H_{aval}>H_{reg}$ alors la vanne se ferme
-  - Si $H_{aval}<H_{reg}$ ou  $H_{amont}>H_{reg}$  alors la vanne s'ouvre
+  - Si $H_{amont}&lt;H_{reg}$ ou  $H_{aval}&gt;H_{reg}$ alors la vanne se ferme
+  - Si $H_{aval}&lt;H_{reg}$ ou  $H_{amont}&gt;H_{reg}$  alors la vanne s'ouvre
 - Pour la variable débit de valeur Q ( $Q_{aval}$ sont les valeurs pour un point en position aval et amont de l'ouvrage) :
-  - Si  $Q_{aval}>Q_{reg}$ alors la vanne se ferme
-  - Si $Q_{aval}<Q_{reg}$ alors la vanne s'ouvre
+  - Si  $Q_{aval}&gt;Q_{reg}$ alors la vanne se ferme
+  - Si $Q_{aval}&lt;Q_{reg}$ alors la vanne s'ouvre
   
 #### 4.3.4.3. Paramètre d'ouvrage mobile
 Avant toute chose, il faut cocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation.
