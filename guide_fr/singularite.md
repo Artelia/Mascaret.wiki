@@ -57,6 +57,7 @@ $$
 
 
 (Le débit passant à travers le seuil ($q_s$) est finalement :
+
 $$
 q_s = q_{dn} * K
 $$  
@@ -332,8 +333,7 @@ Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du
 La loi de singularité se détermine en ayant pour un débit de référence (connu) et deux cotes aval de référence (connues), les deux cotes amont correspondantes caractérisant ainsi la loi de singularité.
 
 Deux cas de figure se présentent:
-<ul>
- <li> <u>On est en régime d'écoulement dénoyé et on passe en écoulement noyé, on applique alors la formule:</u><br>
+* ** On est en régime d'écoulement dénoyé et on passe en écoulement noyé, on applique alors la formule:**
 
 $Q= Q_d$  vu précédemment, puis lorsque le régime passe en noyé, dès que $R= ( \frac{Z_{aval}-Z_0}{Z_{amont}-Z_0}  ) R_0$, on obtient $Q=Q_n=CQ_d$ avec la fonction parabolique:
 
@@ -347,18 +347,18 @@ k(1)=0 \quad  k(R_0)=1
 $$
  
 où $R_0 = 0.8$ dans la version de LIDO
-</li>
-<li> <u>On est en régime d'écoulement noyé et on applique la formule :</u><br>
+* **On est en régime d'écoulement noyé et on applique la formule :**
 
 $$ Q=Q_n=CQ_d $$ 
 
  avec $C$ : coefficient noyé/dénoyé tel que 
+
  $$
  C=(\frac{Z_{aval}-Z_0}{Z_{amont}-Z_0})
  $$
 
  et k à définir grâce à la formule au-dessus.
-</li>
+
 
 </blockquote>
 
@@ -579,11 +579,11 @@ Il faut noter également que si le déplacement au pas de régulation suivant n'
 
 Enfin, les conditions de fermeture ou d'ouverture de la vanne sont définies à partir de la variable de régulation ($H_{reg}$ cote de régulation ou $Q_{reg}$ débit de régulation), sa valeur, et sa position. Les conditions sont les suivantes :
 - Pour la variable cote de valeur H ($H_{aval}$ et $H_{amont}$ sont les valeurs respectivement pour un point en position aval et amont) :
-  - Si $H_{amont}&lt;H_{reg}$ ou  $H_{aval}&gt;H_{reg}$ alors la vanne se ferme
-  - Si $H_{aval}&lt;H_{reg}$ ou  $H_{amont}&gt;H_{reg}$  alors la vanne s'ouvre
+  - Si $H_{amont} &lt; H_{reg}$ ou  $H_{aval} &gt; H_{reg}$ alors la vanne se ferme
+  - Si $H_{aval} &lt; H_{reg}$ ou  $H_{amont} &gt; H_{reg}$  alors la vanne s'ouvre
 - Pour la variable débit de valeur Q ( $Q_{aval}$ sont les valeurs pour un point en position aval et amont de l'ouvrage) :
-  - Si  $Q_{aval}&gt;Q_{reg}$ alors la vanne se ferme
-  - Si $Q_{aval}&lt;Q_{reg}$ alors la vanne s'ouvre
+  - Si  $Q_{aval} &gt; Q_{reg}$ alors la vanne se ferme
+  - Si $Q_{aval} &lt; Q_{reg}$ alors la vanne s'ouvre
   
 #### 4.3.4.3. Paramètre d'ouvrage mobile
 Avant toute chose, il faut cocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation.
