@@ -171,12 +171,12 @@ $$ Nash = 1 -\frac{\sum_{i=1}^n \left [ H_{mod}(t)-H_{obs}(t) \right ]^2 }{\sum_
 :bulb: **Usages :**
 <ul>
 
-_Il s'agit d'un critère d'efficience imaginé spécifiquement pour les modèles de prévision hydrologiques. A la base plutôt destinée à être utilisé pour les débits, il reste applicable en hauteur. Il est sensible aux valeurs extrêmes (et donc aux erreurs commises en crue) et peut varier de  $-\infty$   à +1. On peut interpréter les résultats de cette manière :_
+_Il s'agit d'un critère d'efficience imaginé spécifiquement pour les modèles de prévision hydrologiques. A la base plutôt destinée à être utilisé pour les débits, il reste applicable en hauteur. Il est sensible aux valeurs extrêmes (et donc aux erreurs commises en crue) et peut varier de_  $-\infty$  _à +1. On peut interpréter les résultats de cette manière :_
 
-* _$Nash = 1$  : correspondance parfaite entre observations et prévisions_
-* _$0 < Nash < 1$  : plus le critère est proche de 1, plus la précision du modèle est bonne_
-* _$Nash = 0$  : le modèle est aussi bon que la « climatologie » (prendre à chaque pas de temps la moyenne des observations comme prévision aurait en moyenne la même pertinence que le modèle)_
-* _$Nash < 0$ : le modèle est moins bon que la « climatologie »_
+* $Nash = 1$  _: correspondance parfaite entre observations et prévisions_
+* $0 < Nash < 1$  _: plus le critère est proche de 1, plus la précision du modèle est bonne_
+* $Nash = 0$  _: le modèle est aussi bon que la « climatologie » (prendre à chaque pas de temps la moyenne des observations comme prévision aurait en moyenne la même pertinence que le modèle)_
+* $Nash < 0$ _: le modèle est moins bon que la « climatologie »_
 
 _Il est à noter que le critère de Nash-Sutcliffe est généralement jugé peu pertinent pour le domaine maritime ou estuarien étant donné les variations fortes et répétitives que l'on y rencontre du fait de l'influence des marées.
 Ce critère se prête bien aux calculs par classes, avec rephasage ou en phase de montée._
@@ -189,6 +189,7 @@ Ce critère se prête bien aux calculs par classes, avec rephasage ou en phase d
 Il s'agit, en débit uniquement, de comparer les volumes des crues observées et simulées, qui se calculent par l'intégrale des courbes d'observations et de prévisions (c'est à dire l'aire comprise sous ces courbes), soit :
 
 $$\int Q_{mod}(t)- \int Q_{obs}(t)$$
+
 Cela donne après discrétisation :
 $$[\sum_{i=1}^n Q_{mod}(t) . \Delta t] - [\sum_{i=1}^n Q_{obs}(t) . \Delta t] $$
 
@@ -264,12 +265,12 @@ $$ \text{Persistance} = 1 -\frac{\sum_{i=1}^n \left [ Q_{mod}(t+\Delta t)-Q_{obs
 :bulb: **Usages :**
 <ul>
 
-_Le score de persistance se calcule pour un délai de prévision donné. Il revient à comparer le modèle étudié au « modèle naïf », qui proposerait systématiquement comme prévision à $t+\Delta t$ la valeur observée à t. Son resultat varie de $-\infty$ à +1 et on peut l'interpréter de cette manière :_
+_Le score de persistance se calcule pour un délai de prévision donné. Il revient à comparer le modèle étudié au « modèle naïf », qui proposerait systématiquement comme prévision à_ $t+\Delta t$ _la valeur observée à t. Son résultat varie de_ $-\infty$ _à +1 et on peut l'interpréter de cette manière :_
 
-* _$Persistance = 1$ : correspondance parfaite entre observations et prévisions à t+Δt
-* _$0 < Persistance < 1$ : plus le critère est proche de 1, plus la performance du modèle est bonne pour le délai de prévision choisi_
-* _$Persistance = 0$ : en moyenne, le modèle étudié est aussi performant que le modèle naïf, donc vraisemblablement non viable_
-* _$Persistance < 0$ : en moyenne, le modèle étudié est moins performant que le modèle naïf, donc vraisemblablement non viable_
+* $Persistance = 1$ _: correspondance parfaite entre observations et prévisions à t+Δt
+* $0 < Persistance < 1$ _: plus le critère est proche de 1, plus la performance du modèle est bonne pour le délai de prévision choisi_
+* $Persistance = 0$ _: en moyenne, le modèle étudié est aussi performant que le modèle naïf, donc vraisemblablement non viable_
+* $Persistance < 0$ _: en moyenne, le modèle étudié est moins performant que le modèle naïf, donc vraisemblablement non viable_
 
 _Appliquer le critère de persistance pour des délais de prévision très (trop) courts n'est pas pertinent, le modèle naïf devenant alors très difficile à battre (et le score de persistance étant généralement médiocre)._
 
@@ -303,7 +304,7 @@ L'accès au calcul global des scores peut être fait dans la section **Post-trea
 <ul>
 
 _Le calcul des scores global est fait sur un scénario où l'ensemble des observations sont pris en comptes.
-Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts $[ H_{mod}(t)-H_{obs}(t) ]$ est  calculé sans distinction entre les différentes observations. Puis la moyenne est calculée à partir de ces écarts calculés._
+Par exemple dans le cadre du calcul de l'erreur moyenne, l'ensemble des écarts_ $[ H_{mod}(t)-H_{obs}(t) ]$ _est  calculé sans distinction entre les différentes observations. Puis la moyenne est calculée à partir de ces écarts calculés._
 
 </ul>
 
@@ -334,7 +335,7 @@ Dans le cas de la distribution par exemple il faut indiquer la discrétisation d
 :bulb: **Astuce :**
 <ul>
 
-_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur $10^{-6}$ toutes les valeurs supérieures à $-10^{-6}$ ou inférieur à  $10^{-6}$ sont ignorées._
+_Pour le calcul des scores d'erreurs simples, il est possible de rencontrer des valeurs d'observation nulles lors du calcul des erreurs relatives. L'option "threshold value" peut être activée pour éviter ce problème. Il faut alors indiquer la valeur seuil en dessous de laquelle les données d'observation seront ignorées. Par exemple si on indique une valeur_ $10^{-6}$ _toutes les valeurs supérieures à_ $-10^{-6}$ _ou inférieur à_  $10^{-6}$ _sont ignorées._
 
 </ul>
 
