@@ -2,11 +2,13 @@
 Pour rappel, dans Mascaret, on appelle singularité toute section de la rivière où les équations de Saint-Venant ne sont pas appliquées. Pour permettre la réalisation des calculs de ligne d'eau, il est alors nécessaire d'utiliser, à la place des équations de Saint-Venant, de nouvelles équations (relations de transfert) définissant la « loi » de la singularité traitée.
 - L'équation de continuité est toujours réduite à $Q_{am} = Q_{av}$ traduisant ainsi l'égalité du débit de chaque côté de la singularité et l'absence de stockage dans la singularité elle-même.
 - L'équation dynamique est spécifique à chaque singularité. Elle s'exprime de manière générale sous la forme:
+
 $$F(Q, Z_{am}, Z_{av}) = 0. $$
+
 F constitue alors la « loi de débitance » de la singularité qui est utilisée dans Mascaret sous forme discrétisée.
 
 ### 4.3.1. Description des lois
-Ce chapitre présente les différents types de lois implémentées dans le plugin. Comme expliqué idessus, la « loi de débitance » de la singularité, qui est utilisée dans Mascaret sous forme  discrétisée, est de manière générale sous la forme:
+Ce chapitre présente les différents types de lois implémentées dans le plugin. Comme expliqué ci-dessus, la « loi de débitance » de la singularité, qui est utilisée dans Mascaret sous forme  discrétisée, est de manière générale sous la forme:
 
 $$ F(Q, Z_{am}, Z_{av}) = 0. $$
 
@@ -91,6 +93,7 @@ La loi d'ouvrage de type Borda utilise également deux lois de débitance diffé
 La loi d'ouvrage de type Borda peut-être décomposée en 3 parties :
 - La première partie est utilisée lorsque la surface mouillée, au niveau de l'ouvrage, est très petite voire nulle. Lors de cette phase, le débit ou la cote amont ne peut être calculé avec la méthode de Borda car on trouve un rapport de la section mouillée à l'aval ($S_{av}$ ) sur la section mouillée au niveau de l'ouvrage $S_{w}$  trop faible. Cela donne des valeurs aberrantes de débit trop faible. Cela donne des valeurs aberrantes de débit ou de hauteur d'eau. La méthode de Borda est correcte à partir d'un écoulement est dénoyé. 
 C'est pour cette raison qu'il a été décidé de limiter avec le nombre de Froude (**Fr**) pris localement au niveau de l'ouvrage. Lorsque **Fr**>1 ou $S_w$   non-existant, la cote amont est calculé avec la loi de seuil par dichotomie permettant de palier au problème de seuil multiple et de cote de radier différente. Et lorsque **Fr**<1, on passe à la seconde phase. Le nombre de Froude local au niveau de l'ouvrage peut s'écrire avec la formule suivante :
+
 $$
 Fr = \frac{q}{S_w \sqrt{g L_c}}
 $$ 
@@ -661,7 +664,7 @@ Il est possible dans le GUI (Figure 21):
 
 -	de nettoyer les données du tableau avec le bouton **Clear data**
 -	d'importer un fichier CSV de données avec le bouton **Import** :  
-    -	Dans le fichier importé, si le premier caractère de la ligne est « # », alors la ligne est considéré comme un commentaire et sera ignorée.
+    -	Dans le fichier importé, si le premier caractère de la ligne est « # », alors la ligne est considérée comme un commentaire et sera ignorée.
     -	Le CSV doit utiliser le séparateur « ; » pour ces colonnes de la manière suivant :
 ```
       Time0 ; cote0
@@ -676,7 +679,7 @@ Puis cliquer sur **OK** pour valider les modifications.
 
 ##### **Méthode 2**
 
-Cette fois-ci le seuil mobile sera géré pour maintenir une cote d'exploitation en amont.
+Cette fois-ci le seuil mobile sera gérée pour maintenir une cote d'exploitation en amont.
 
 Les données à renseigner sont :
 -	la cote d'exploitation (Zregulation)
