@@ -297,8 +297,8 @@ Le menu se décompose en 4 partie :
 
 ![obs1_fr.png](images/windows/obs1_fr.png)
 
-#### 4.7.3.1. Ajout d'observation
-Pour ajouter des observations, il y a pour cela 2 méthodes possibles. 
+#### 4.7.3.1. Ajout d'observations
+Il y a deux méthodes possibles pour ajouter des observations. 
 
 La première méthode est d'utiliser le bouton '**Import**' permettant l'importation à partir d'un fichier.
 Deux formats d'importation sont possibles:
@@ -357,7 +357,7 @@ Exemple de format OCTAVE:
 :bulb: **Astuce :**
 <ul>
 
-_Notez qu'il est possible de selectionner plusieurs fichiers lors de l'imporatation au format OCTAVE_
+_Notez qu'il est possible de sélectionner plusieurs fichiers lors de l'importation au format OCTAVE_
 
 </ul>
 
@@ -366,7 +366,7 @@ _Notez qu'il est possible de selectionner plusieurs fichiers lors de l'imporatat
 :bulb: **Astuce :**
 <ul>
 
-_Si des données sont en double un choix est demandé à l'utilisteur:_
+_Si des données sont en double un choix est demandé à l'utilisateur:_
 - _Garder l'existant_
 - _Ecraser les données ayant des dates communes_
 - _Ecraser la plage de donnée de l'importation_
@@ -394,13 +394,13 @@ _A priori il faut faire débuter les événements un pas de temps après le déb
 ---
 
 #### 4.7.3.2. Editer des Observations
-Pour éditer des observations, il faut choisir la variable à éditer si la station à 2 variables à disposition. Puis utiliser le bouton '**Edit H Values**' ou '**Edit Q values**' en fonction du choix de la variable.
+Pour éditer des observations, il faut choisir la variable à éditer si la station a deux variables à disposition. Puis utiliser le bouton '**Edit H Values**' ou '**Edit Q values**' en fonction du choix de la variable.
 
 ![obs5.png](images/windows/obs5_fr.png)
 
 #### 4.7.3.3. Suppression
 
-Il est possible de supprimer soit la station soit l'une des variables de la station. Ce sont réspectivement les boutons '**Delete Sation**' et '**Delete H Values**'  ou '**Delete Q values**'.
+Il est possible de supprimer soit la station soit l'une des variables de la station. Ce sont respectivement les boutons '**Delete Sation**' et '**Delete H Values**'  ou '**Delete Q values**'.
 
 
 ### 4.7.4 Visualisation des lois et des observations sur un objet du modèle
