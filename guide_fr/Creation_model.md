@@ -527,21 +527,20 @@ _Les étiquettes et les échelon sont visible seulement à partir d'une certaine
 </ul>
 
 ---
-###  4.2.8 Fonctionnalité d'importation du lit mineur/majeur à partir de layer Qgis
+###  4.2.8 Fonctionnalité d'importation des limites du lit mineur/majeur à partir de couche Qgis
 
-Importation du lit mineur/majeur à partir d'un layer QGIS
-L'importation du lit mineur/majeur à partir d'un layer QGIS permet de définir le lit mineur et majeur de manière géométrique et géoréférencée. Cette fonctionnalité est décomposer en plusieurs étapes :
+Cette fonctionnalité permet de définir les limites du lit mineur et des zones de stockages de manière géométrique à partir de polylognes géoréférencée. Cette fonctionnalité est décomposée en plusieurs étapes :
 - l'importation des lignes "**Import Beds limit polyline**"
   - cela revient à calculer les intersections avec les profils et à ajouter l’information dans la table profil "_rightminbed_g_", "_leftminbed_g_", "_rightstock_g_", "_leftstock_g_"
-  - Lors de la validations, les limites lit mineur et majeur importées sont visibles dans l’édition du profil. 
+  - Lors de la validation, les limites lit mineur et zones de stockage importées sont visibles dans l’édition du profil. 
 - L'application sur les profils "**Apply Bed limits imported**"
-  -  Cela permet d'appliquer de manière automatique sur l’ensemble des profils ou sur un ensemble de profils sélectionnés, les limites lit mineur ou majeur
+  -  Cela permet d'appliquer les limites lit mineur ou zones de stockage de manière automatique sur l’ensemble des profils ou sur un ensemble de profils sélectionnés
 - "**Update River minor bed geometries**"
-  - cette dernière mes seuelement à jours la visualisation
+  - cette dernière mets seulement à jour la visualisation
 
-Ces trois nouvelles  fonctionnalités  se trouvent sous le menu :
+Ces trois nouvelles fonctionnalités se trouvent sous le menu :
 
-**Tools**> **Profils Tools**
+**Tools**> **Profile Tools**
 
 ![impor_prof_geo.png](images/windows/impor_prof_geo.png)
 
@@ -551,7 +550,7 @@ Ces trois nouvelles  fonctionnalités  se trouvent sous le menu :
 
 **1. Selection de la branche**
 - Selection de la branche 
-- Dans le cas de profils selectionné, il est possible de faire l'importation seulement sur ces profils selectionnées.
+- Dans le cas où des profils sont selectionnés, il est possible de faire l'importation seulement sur ces profils.
 **2. Selection du layer à importer**
 - Selection du layer à importer
 - Si des objets géométriques sont selectionnés dans le layer, il est alors possible d'importer seulement la selection
