@@ -1,12 +1,12 @@
 ## 5.9 Exportation des résultats pour les Profils, Outputs,ou Stations
-L'option d'exportation de résultats vise à simplifier le processus d'exportation global des données pour tous les événements ou scénarios-runs à une position spécifique, principalement une station (c'est-à-dire une section définie dans la table des sorties avec une observation associée). Cependant, il est également possible d'extraire des données pour d'autres points de sortie ou pour même un profil.
+L'option d'exportation de résultats vise à simplifier le processus d'exportation global des données pour tous les événements ou scénarios-runs à une position spécifique, principalement une station (c'est-à-dire une section définie dans la table des sorties avec une observation associée). Cependant, il est également possible d'extraire des données pour d'autres points de sortie.
 
 ---
 
 :bulb: **Astuce :**
 <ul>
 
-_Le format OTAMIN est accéssible seulement pour les stations._
+_Le format OTAMIN est accessible seulement pour les stations._
 
 </ul>
 
@@ -30,13 +30,13 @@ Cette option se trouve dans le menu "Post-Treatment" -> "Export Results"
 ![export_res.PNG](images/windows/export_res.PNG)
 
 **4. Choix des variables à exporter.**
-- Sélectionnez le format de sortie, si il y a plusieur choix
+- Sélectionnez le format de sortie, s'il y a plusieur choix
 - Les format disponible:
   - Le format CSV : 
     - il faudra alors sélectionner les variables que vous souhaitez exporter.
     - Un fichier par position
   - Le format OTAMIN (format possible seulement lors de l'exportation de station) :
-    -  les variables seront adpatées aux observations disponibles.
+    -  les variables seront adaptées aux observations disponibles.
     -  Un fichier par station par variable et scénario
   
 ![export_res2.PNG](images/windows/export_res2.PNG)
