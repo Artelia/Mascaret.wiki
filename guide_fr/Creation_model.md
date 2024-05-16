@@ -577,7 +577,7 @@ Ces trois nouvelles fonctionnalités se trouvent sous le menu :
 **6. Visualisation dans l'édition de profil**
 - Les polylignes importées sont visibles dans l'édition de profil par des ligne en pointillé de couleur :
   - rouge pour le lit mineur
-  - vert pour le lit majeur
+  - vert pour les zones de stockage
 
 ![impor_prof_geo2.png](images/windows/impor_prof_geo2.png)
 
@@ -586,12 +586,12 @@ Ces trois nouvelles fonctionnalités se trouvent sous le menu :
 #### 4.2.8.2 Apply Bed limits imported
 Ce second menu permet d'appliquer de manière automatique sur l'ensemble d'une branche les limites du lit mineur ou majeur en fonction des polylignes importées préalablement.
 
-**1. Selection de la branche**
-- Selection de la branche 
-- Dans le cas de profils selectionné, il est possible de faire l'importation seulement sur ces profils selectionnées.
+**1. Sélection de la branche**
+- Sélection de la branche 
+- Dans le cas où des profils sont sélectionnés, il est possible de faire l'importation seulement sur ces profils.
   
-**2. Selection de la limite associée**
-- Selection du type de limite:
+**2. Sélection de la limite associée**
+- Sélection du type de limite:
   - lit mineur
   - lit majeur droit
   - lit majeur gauche
@@ -602,18 +602,18 @@ Ce second menu permet d'appliquer de manière automatique sur l'ensemble d'une b
 
 **4. Lancement de l'analyse**
 - Lancer "_Start Analysis_"
-  - Une analyse est faites pour vérifier pour chaque profil si l'application est valide
+  - Une analyse est faite pour vérifier pour chaque profil si l'application est valide
 - Il est alors possible de visualiser :
   - les polylignes valides,  
   - celles utilisable mais avec une remarque(Warning),
-  - celles en erreur
+  - celles en erreur.
   
 ![aply_prof_geo2.png](images/windows/aply_prof_geo2.png)
 
 **5. Enregister**
-- Avant d'enregistrer les limites au profils associé, vous pouvez choisir de decocher les profils que vous voulez ignorer à cause de warning par exemple.
+- Avant d'enregistrer les limites au profils associé, vous pouvez choisir de décochera les profils que vous voulez ignorer à cause de warning par exemple.
 
 #### 4.2.8.3 Update River minor bed geometries
-- Ce dernier menu permet de mettre à jours la visualisation des lits mineur et majeur sur la fenêtre géographique. 
+- Ce dernier menu permet de mettre à jour la visualisation des limites du lit mineur sur la fenêtre géographique. 
   
 ![updat_prof_geo2.png](images/windows/updat_prof_geo2.png)
