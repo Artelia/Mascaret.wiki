@@ -527,7 +527,7 @@ _Les étiquettes et les échelon sont visible seulement à partir d'une certaine
 </ul>
 
 ---
-###  4.2.8 Fonctionnalité d'importation des limites du lit mineur/majeur à partir de couche Qgis
+###  4.2.8 Fonctionnalité d'importation des limites du lit à partir de couche Qgis
 
 Cette fonctionnalité permet de définir les limites du lit mineur et des zones de stockages de manière géométrique à partir de polylognes géoréférencée. Cette fonctionnalité est décomposée en plusieurs étapes :
 - l'importation des lignes "**Import Beds limit polyline**"
@@ -548,38 +548,40 @@ Ces trois nouvelles fonctionnalités se trouvent sous le menu :
 #### 4.2.8.1 Import Beds limit polyline
 ![impor_prof_geo3.png](images/windows/impor_prof_geo3.png)
 
-**1. Selection de la branche**
-- Selection de la branche 
-- Dans le cas où des profils sont selectionnés, il est possible de faire l'importation seulement sur ces profils.
-**2. Selection du layer à importer**
-- Selection du layer à importer
-- Si des objets géométriques sont selectionnés dans le layer, il est alors possible d'importer seulement la selection
-**3. Selection de la limite associée**
-- Selection du type de limite:
+**1. Sélection de la branche**
+- Sélection de la branche 
+- Dans le cas où des profils sont sélectionnés, il est possible de faire l'importation seulement sur ces profils.
+
+**2. Sélection de la couche à importer**
+- Sélection de la couche à importer
+- Si des objets géométriques sont sélectionnés dans la couche, il est possible d'importer seulement la sélection.
+
+**3. Sélection de la limite associée**
+- Sélection du type de limite:
   - lit mineur
   - lit majeur
+
 **4. Lancement de l'analyse**
 - Lancer "_Start Analysis_"
-  - Une analyse est faites pour vérifier pour chaque profil si l'importation est valide
+  - Une analyse est faite pour vérifier pour chaque profil si l'importation est valide
 - Il est alors possible de visualiser :
   - les polylignes valides,  
-  - celles utilisable mais avec une remarque(Warning),
-  - celles erreur
+  - celles utilisable mais avec une remarque (Warning),
+  - celles en erreur
   
 ![impor_prof_geo4.png](images/windows/impor_prof_geo4.png)
 
-**5. Enregister**
-- Avant d'enregistrer les limites au profils associé, vous pouvez choisir de decocher les profils que vous voulez ignorer à cause de warning par exemple.
+**5. Enregistrer**
+- Avant d'enregistrer les limites aux profils associés, vous pouvez choisir de décocher les profils que vous voulez ignorer à cause de warning par exemple.
   
-
-**6. Visualisation dans l'edition de profil**
-- Les polylignes importés sont visibles dans l'edition de profil par des ligne pointillé de couleur :
+**6. Visualisation dans l'édition de profil**
+- Les polylignes importées sont visibles dans l'édition de profil par des ligne en pointillé de couleur :
   - rouge pour le lit mineur
   - vert pour le lit majeur
 
 ![impor_prof_geo2.png](images/windows/impor_prof_geo2.png)
 
-- Il y a des différent bouton permettant de supprimer où de définir les zone en ce basant sur les lignes pointillées.
+- Il y a des boutons permettant de supprimer où de définir les zones en se basant sur les lignes pointillées.
 
 #### 4.2.8.2 Apply Bed limits imported
 Ce second menu permet d'appliquer de manière automatique sur l'ensemble d'une branche les limites du lit mineur ou majeur en fonction des polylignes importées préalablement.
