@@ -26,8 +26,7 @@ L'interface graphique de CartoZI est divisée en plusieurs sections :
 **2. Options de création des profils:**
 
 - Choisir d'exporter la couche profil 
-  - Ajout de profils supplémentaires: 
-    - Cochez la case pour ajouter des profils supplémentaires.
+  - Ajout de profils supplémentaires: cochez la case pour ajouter des profils supplémentaires.
   - Sélectionnez une couche de profil à ajouter
   - Choisissez le champ de la couche qui sera utilisé pour nommer les nouveaux profils.
 
