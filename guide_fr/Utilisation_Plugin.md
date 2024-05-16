@@ -214,21 +214,21 @@ Lors d'un chargement de modèle construit à partir d'une autre version du plugi
 Il est possible de refuser la mise à jour pour faire un export de sauvegarde de votre modèle avant de recharger le modèle pour accepter la mise à jour automatique.
 
 ## 3.8. Reconstruction des tables de la base de donnée
-Dans le menu "_Database_", il y a la possibilité de reconstruire les tables ("_Rebuild table (vacuum full)_). Cela permet de faire un "Vacuum Full" sur la base de donnée ce qui revient à reconstruire les table en libérérant la place mémoire non utilisée. Il faut cependant noter que cela peut prendre plusieurs minutes si la base de donnée est importante. 
+Dans le menu "_Database_", il y a la possibilité de reconstruire les tables ("_Rebuild table (vacuum full)_). Cela permet de faire un "Vacuum Full" sur la base de donnée ce qui revient à reconstruire les tables en libérant la place mémoire non utilisée. Il faut cependant noter que cela peut prendre plusieurs minutes si la base de donnée est importante. 
 
 ---
 
 :warning: **Attention :**
 <ul>
 
-_Il ne faut interompe le vacuum full._
+_Il ne faut interrompre le vacuum full._
 
 </ul>
 
 ---
 
 ## 3.9. Clonage d'un modèle
-L'option "_To clone model_" sous le menu "_Database_" permet de clone un modèle sans les résultats associé dans la base de donnée.
+L'option "_To clone model_" sous le menu "_Database_" permet de cloner un modèle sans les résultats associés dans la base de données.
 
 
 ---
@@ -236,7 +236,7 @@ L'option "_To clone model_" sous le menu "_Database_" permet de clone un modèle
 :bulb: **Astuce :**
 <ul>
 
-_Cette option permet de faire une sauvegarde d'un état d'avancement de la construction d'un modèle de manière simplifié dans la base de donnée ou simplement de faire une copie d'un modèle pour effectuer des tests_
+_Cette option permet de faire une sauvegarde d'un état d'avancement de la construction d'un modèle de manière simplifiée dans la base de donnée ou simplement de faire une copie d'un modèle pour effectuer des tests_
 
 </ul>
 
