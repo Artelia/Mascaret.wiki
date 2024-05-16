@@ -1,13 +1,13 @@
 ## 5.10 Export CartoZI
-L'option CartoZI est une fonctionnalité du plugin qui vous permet d'exporter vos résultats de simulation vers des formats SIG (Système d'Information Géographique), adapter pour le plugin cartoZI. 
+L'option CartoZI est une fonctionnalité du plugin qui permet d'exporter les résultats de simulation vers des formats SIG adaptés pour le plugin cartoZI. 
 
 Deux types de couches géométriques peuvent être créées :
 
--	Profils : cette couche contenant contient des profils, avec pour attributs la cote d’eau (ou la charge) et son abscisse.
+-	Profils : cette couche contient des profils, avec pour attributs la cote d’eau (ou la charge) et son abscisse.
 Vous pouvez choisir d'exporter la valeur maximale, minimale ou à un pas de temps spécifique.
--	Casiers ("Basins"): Cette couche contient des polygones des « basins » avec la valeur de la cote d'eau (ou charge) associer. Vous pouvez choisir d'exporter la valeur maximale, minimale ou à un pas de temps spécifique.
+-	Casiers ("Basins"): Cette couche contient des polygones des « basins » avec la valeur de la cote d'eau (ou charge) associée. Vous pouvez choisir d'exporter la valeur maximale, minimale ou à un pas de temps spécifique.
 
-Pour accéder à l'option CartoZI, elle se trouve dans le menu "Post-Treatment" -> "CartoZi"
+L'option CartoZI se trouve dans le menu "Post-Treatment" -> "CartoZi"
 
 ![uicartoZI.png](images/windows/cartoZI_0.png)
 
@@ -27,12 +27,11 @@ L'interface graphique de CartoZI est divisée en plusieurs sections :
 
 - Choisir d'exporter la couche profil 
   - Ajout de profils supplémentaires: 
-    - Cochez la case pour 
-    - Ajouter des profils supplémentaires.
+    - Cochez la case pour ajouter des profils supplémentaires.
   - Sélectionnez une couche de profil à ajouter
   - Choisissez le champ de la couche qui sera utilisé pour nommer les nouveaux profils.
 
-- Choisir d'exporter la couche Casier("basins"), si il y a des casiers existant.
+- Choisir d'exporter la couche Casier ("basins"), s'il y a des casiers existants.
 
 **3. Répertoire d'exportation:**
 - Choisissez le répertoire où vous souhaitez exporter les fichiers shapefile.  
