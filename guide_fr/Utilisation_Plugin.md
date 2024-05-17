@@ -214,14 +214,14 @@ Lors d'un chargement de modèle construit à partir d'une autre version du plugi
 Il est possible de refuser la mise à jour pour faire un export de sauvegarde de votre modèle avant de recharger le modèle pour accepter la mise à jour automatique.
 
 ## 3.8. Reconstruction des tables de la base de donnée
-Dans le menu "_Database_", il y a la possibilité de reconstruire les tables ("_Rebuild table (vacuum full)_). Cela permet de faire un "Vacuum Full" sur la base de donnée ce qui revient à reconstruire les tables en libérant la place mémoire non utilisée. Il faut cependant noter que cela peut prendre plusieurs minutes si la base de donnée est importante. 
+Dans le menu "_Database_", il y a la possibilité de reconstruire les tables ("_Rebuild table (vacuum full)_) ce qui permet de libérer la place mémoire non utilisée. Il faut cependant noter que cela peut prendre plusieurs minutes si la base de donnée est importante. 
 
 ---
 
 :warning: **Attention :**
 <ul>
 
-_Il ne faut interrompre le vacuum full._
+_Il ne faut pas interrompre le vacuum full._
 
 </ul>
 
