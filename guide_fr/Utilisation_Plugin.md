@@ -221,7 +221,7 @@ Dans le menu "_Database_", il y a la possibilité de reconstruire les tables ("_
 :warning: **Attention :**
 <ul>
 
-_Il ne faut pas interrompre le vacuum full._
+_Il ne faut pas interrompre le "vacuum full"._
 
 </ul>
 
