@@ -1,5 +1,5 @@
 ## 5.10 Export CartoZI
-L'option CartoZI est une fonctionnalité du plugin qui permet d'exporter les résultats de simulation vers des formats SIG adaptés pour le plugin cartoZI. 
+L'option Export CartoZI est une fonctionnalité du plugin qui permet d'exporter les résultats de simulation vers des formats SIG adaptés pour le plugin cartoZI cf. <a href="http://wikhydro.developpement-durable.gouv.fr/index.php/CartoZI">http://wikhydro.developpement-durable.gouv.fr/index.php/CartoZI</a>.
 
 Deux types de couches géométriques peuvent être créées :
 
@@ -13,7 +13,7 @@ L'option CartoZI se trouve dans le menu "Post-Treatment" -> "CartoZi"
 
 ## Interface graphique:
 
-L'interface graphique de CartoZI est divisée en plusieurs sections :
+L'interface graphique de Export CartoZI est divisée en plusieurs sections :
 
 **1. Choix du run, du scénario et des paramètres:**
 
