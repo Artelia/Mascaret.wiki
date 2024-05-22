@@ -536,7 +536,7 @@ Cette fonctionnalité permet de définir les limites du lit mineur et des zones 
 - L'application sur les profils "**Apply Bed limits imported**"
   -  Cela permet d'appliquer les limites lit mineur ou zones de stockage de manière automatique sur l’ensemble des profils ou sur un ensemble de profils sélectionnés
 - "**Update River minor bed geometries**"
-  - cette dernière mets seulement à jour la visualisation
+  - cette dernière met seulement à jour la visualisation
 
 Ces trois nouvelles fonctionnalités se trouvent sous le menu :
 
@@ -575,7 +575,7 @@ Ces trois nouvelles fonctionnalités se trouvent sous le menu :
 - Avant d'enregistrer les limites aux profils associés, vous pouvez choisir de décocher les profils que vous voulez ignorer à cause de warning par exemple.
   
 **6. Visualisation dans l'édition de profil**
-- Les polylignes importées sont visibles dans l'édition de profil par des ligne en pointillé de couleur :
+- Les polylignes importées sont visibles dans l'édition de profil par des lignes en pointillé de couleur :
   - rouge pour le lit mineur
   - vert pour les zones de stockage
 
@@ -605,13 +605,13 @@ Ce second menu permet d'appliquer de manière automatique sur l'ensemble d'une b
   - Une analyse est faite pour vérifier pour chaque profil si l'application est valide
 - Il est alors possible de visualiser :
   - les polylignes valides,  
-  - celles utilisable mais avec une remarque(Warning),
+  - celles utilisables mais avec une remarque(Warning),
   - celles en erreur.
   
 ![aply_prof_geo2.png](images/windows/aply_prof_geo2.png)
 
 **5. Enregister**
-- Avant d'enregistrer les limites au profils associé, vous pouvez choisir de décochera les profils que vous voulez ignorer à cause de warning par exemple.
+- Avant d'enregistrer les limites au profils associé, vous pouvez choisir de décocher les profils que vous voulez ignorer à cause de warning par exemple.
 
 #### 4.2.8.3 Update River minor bed geometries
 - Ce dernier menu permet de mettre à jour la visualisation des limites du lit mineur sur la fenêtre géographique. 
