@@ -7,7 +7,7 @@ Deux types de couches géométriques peuvent être créées :
 Vous pouvez choisir d'exporter la valeur maximale, minimale ou à un pas de temps spécifique.
 -	Casiers ("Basins"): Cette couche contient des polygones des « basins » avec la valeur de la cote d'eau (ou charge) associée. Vous pouvez choisir d'exporter la valeur maximale, minimale ou à un pas de temps spécifique.
 
-L'option CartoZI se trouve dans le menu "Post-Treatment" -> "CartoZi"
+L'option CartoZI se trouve dans le menu "Post-Treatment" -> "Export CartoZi"
 
 ![uicartoZI.png](images/windows/cartoZI_0.png)
 
