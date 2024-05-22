@@ -18,7 +18,7 @@ Cette option se trouve dans le menu "Post-Treatment" -> "Export Results"
 
 ###  Étapes d'exportation:
 
-**1. Choix des run et des scénario à exporter.**
+**1. Choix des runs et des scénarios à exporter.**
 - Sélectionnez les runs et les scénarios dont vous souhaitez exporter les données.
 - Vous pouvez choisir d'exporter tous les runs et scénarios ou sélectionner des éléments spécifiques.
 
@@ -30,8 +30,8 @@ Cette option se trouve dans le menu "Post-Treatment" -> "Export Results"
 ![export_res.PNG](images/windows/export_res.PNG)
 
 **4. Choix des variables à exporter.**
-- Sélectionnez le format de sortie, s'il y a plusieur choix
-- Les format disponible:
+- Sélectionnez le format de sortie, s'il y a plusieurs choix
+- Les formats disponibles:
   - Le format CSV : 
     - il faudra alors sélectionner les variables que vous souhaitez exporter.
     - Un fichier par position
