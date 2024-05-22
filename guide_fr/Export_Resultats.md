@@ -27,7 +27,7 @@ Cette option se trouve dans le menu "Post-Treatment" -> "Export Results"
 - Vous pouvez choisir d'exporter des profils, des sorties (outputs) ou des stations.
 - Les stations sont des sorties avec des observations associées.
 
-![export_res.PNG](images/windows/export_res.PNG)
+![export_res.PNG](images/windows/export_res.png)
 
 **4. Choix des variables à exporter.**
 - Sélectionnez le format de sortie, s'il y a plusieurs choix
