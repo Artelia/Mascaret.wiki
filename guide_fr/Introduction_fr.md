@@ -8,7 +8,7 @@ Il reprend certaines informations de guide précédents :
 # 2. Versions du plugin :fr:
 Ce guide est numéroté comme la version du plugin Qgis Mascaret à laquelle il fait référence, avec l'ajout d'une lettre permettant de suivre des modifications de la documentation uniquement.
 
-La version expérimentale du plugin est la version 3.0.6.
+La version expérimentale du plugin est la version 5.1.12.
 
 
 # 3. Architecture logicielle :fr:
