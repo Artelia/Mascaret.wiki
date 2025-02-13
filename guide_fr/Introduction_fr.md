@@ -9,6 +9,7 @@ Il reprend certaines informations de guide précédents :
 Ce guide est numéroté comme la version du plugin Qgis Mascaret à laquelle il fait référence, avec l'ajout d'une lettre permettant de suivre des modifications de la documentation uniquement.
 
 La version officielle du plugin est la version 6.0.0. (janvier 2025)
+
 La version expérimentale du plugin est la version 6.1.0.
 
 
