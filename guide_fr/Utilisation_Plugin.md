@@ -49,16 +49,17 @@ L'enregistrement du projet QGis n'est pas obligatoire, sauf pour garder les couc
 Que l'on crée ou ouvre un modèle déjà existant (voir plus bas), différentes couches s'affichent dans l'interface graphique de QGIS. 
 Il s'agit de la couche :
 - « **Mas_nomduprojet** » qui précise le mode de fonctionnement du modèle ( mode scénario ou avec des lois),
-- les différentes singularités (seuil, barrage) présentent sur le site d'étude,
 - les extrémités libres du modèle auxquelles doivent être fournies les conditions limites du modèle,
+- les branches (ou réseau filaire) qui permettent le référencement linéaire des objets le long de celui-ci. Historiquement (jusqu'à la version 5.0.9), les branches se différencient en zones par les coefficients de Strickler, maillage et planimétrage.
+- les profils en travers hydrauliques pour renseigner la géométrie du site ainsi que les limites lits mineur et majeurs du cours d'eau et zones de stockage. Depuis la version 5.1.1, le profil en travers porte les informations attributaires coefficients de Strickler, maillage et planimétrage.
+- la topographie qui stocke les points de relevés topo et bathymétriques de géomètre (couche de bancarisation de la donnée topo-bathymétrique sans utilisation hydraulique directe) 
+- les différentes singularités (seuils, barrages) présentes sur le site d'étude,
 - les laisses des crues qui peuvent être associés à un événement,
-- les points de sorties qui sont des points de calculs où il est possible de comparer observations et prévisions
-- les profils en travers réalisés sur le terrain pour renseigner la géométrie du site ainsi que les lits mineur et majeur du cours d'eau et zones de stockage
-- la topographie qui renseigne les points de relevés topo et bathymétrique de géomètre
-- les branches qui se différencient par les coefficients de Strickler
-- les apports, actifs ou non
-- les pertes de charges
-- les casiers et leurs laisons
+- les points de sorties qui sont des points de calculs où il est possible de comparer observations et prévisions,
+- les apports, ponctuels ou diffus (linéaires),
+- les pertes de charges singulières,
+- les casiers et leurs liaisons,
+- tous les objets peuvent être activés/désactivés.
 
 Ce sont donc les couches à remplir (ou modifier) lors de la création d'un nouveau projet ou de l'utilisation d'un projet existant.
 # 3. Gestion des projets (modèles)
