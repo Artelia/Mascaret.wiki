@@ -3,10 +3,10 @@
 Les couches à remplir en priorité sont les couches "**extremities**" puis "**branchs**". Les autres couches peuvent alors être remplies dans n'importe quel ordre.
 ### 4.1.1. Extrémités
 
-Elle contient les conditions aux limites amont et aval et les nœuds du modèle en cas de confluence.
+Elle contient les conditions aux limites amont et aval et les nœuds du modèle en cas de confluence-diffluence.
 Elle doit être renseignée en priorité afin de définir les bornes des différents tronçons de rivière.
 
-La couche est de type point. L'emplacement de ces points n'a pas besoin d'être exact, seules les infos contenues dans la table sont utiles.
+La couche est de type point. L'emplacement de ces points n'a pas besoin d'être exact, seules les infos contenues dans la table sont utiles. Les informations attributaires notamment l'attribut "name" sera déterminant pour l'association des informations à d'autres couches. Les caractères spéciaux sont à éviter.
 
 * Sur la couche "**extremities**", basculer en mode édition, cliquer sur « **ajouter une entité**», puis cliquer sur la carte pour ajouter un point à chaque extrémité et confluence.
 
@@ -14,16 +14,15 @@ La couche est de type point. L'emplacement de ces points n'a pas besoin d'être 
 
 * Puis compléter les différents champs. 
 
-Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Rating curve=f(Z) pour les courbes de tarage en condition limite aval.
+Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Rating curve Z=f(Q) pour les courbes de tarage en condition limite aval.
 
-Warning
 
 ---
 
 :warning: **Attention :**
 <ul>
 
-_Les extremités sont visibles sur la carte uniquement si l'on zoome suffisamment._
+_Les extrémités sont visibles sur la carte uniquement si l'on zoome suffisamment._
 
 </ul>
 
@@ -73,7 +72,7 @@ Cela donne dans la fenêtre des extrémités du plugin :
 ### 4.1.2. Branches
 Une branche (=bief sous Fudaa) est un tronçon de rivière. 
 
-Chaque branche doit être numérotées de manière croissante d'amont en aval.
+Chaque branche doit être numérotée de manière croissante d'amont en aval.
 
 Pour les confluences, numéroter le bief principal jusqu'à l'exutoire puis continuer par les affluents.
 
@@ -91,12 +90,35 @@ La création s'effectue en plusieurs étapes :
     - l'activation ou nom de la branche (*active*)
 - Désactiver le mode édition pour enregistrer les modifications.
 
+---
+
+:warning: **Attention :**
+<ul>
+
+_L'orientation de la branche est évidemment déterminante. Elle doit être tracée de l'amont vers l'aval. En cas de copier-coller depuis une couche SIG existante, il faut bien comprendre que la sinuosité de la couche a un impact hydraulique directe car le référencement linéaire (calcul des abscisses) de chaque objet découle de la branche._
+
+</ul>
+
+---
+
+:bulb: **Info :**
+<ul>
+
+_Historiquement (jusqu'à la version 5.0.9), les branches pouvaient être découpées en zones qui se différenciaient par les coefficients de Strickler, le pas de maillage (discrétisation longitudinale entre profils) et le pas de planimétrage (discrétisation verticale des profils hydrauliques). Ce découpage en branches et zones impliquait une gestion stricte et rigoureuse de l'ordre de numérotation des branches et zones.
+Depuis la version 5.1.1, les branches ne constituent plus que le squelette du modèle (référencement linéaire des objets le long du filaire) et ne portent plus d'attributs._
+
+</ul>
+
+---
+
+
 ## 4.2. Profils en travers
 ### 4.2.1. Levés topographiques et bathymétriques
 
-La couche '**topo**' contient les points de topographie et bathymétrie relevés par des géomètres (complémentaires au MNT Lidar). En fonction des données disponibles, deux cas de figure sont possibles pour l'import de données :
+La couche '**topo**' contient les points de topographie et bathymétrie relevés par des géomètres (complémentaires au MNT Lidar). La couche topo est donc une couche de stockage des données sans utilisation hydraulique directe.
+En fonction des données disponibles, deux cas de figure sont possibles pour l'import de données :
 - cas 1 : points géoréférencés (x,y,z)
-    -  Ouvrir la couche. **Menu Couche > Ajouter une couche > Ajouter une couche de texte délimité**
+    - Ouvrir la couche. **Menu Couche (menu QGIG pas du plugin) > Ajouter une couche > Ajouter une couche de texte délimité**
     - Sélectionner la couche grâce aux fonctions de sélection de Qgis
     - Copier : **Ctrl+C** ou **Editer > Copier les entités**
     - Sélectionner la couche '**topo**' et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png))
@@ -120,7 +142,7 @@ _Afficher les étiquettes de la topo avec le nom du profil._
 ---
 
 ### 4.2.2. Création des profils
-La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils en travers du modèle avec la description du profil, le lit mineur et majeur, les zones de stockage, etc.
+La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils en travers du modèle avec la description du profil, le lit mineur et majeur, les zones de stockage, etc. Depuis la version 5.1.1 du plugin, la couche '**profiles**' porte aussi l'information attributaire concernant le maillage, le planimétrage et les coefficients de strickler du lit mineur et du(des) lit(s) majeur(s).
 
 **Extrait  du guide notice LIDO (CETMEF Février 2000):**
 
