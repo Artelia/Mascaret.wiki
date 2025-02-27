@@ -3,7 +3,7 @@
 Pour ouvrir le plugin en vue d'une utilisation, il faut :
 
 - Cliquer sur le bouton ![icon_base.png](images/icones/icon_base.png) dans la barre d'outils
-- Dans la fenêtre qui s'ouvre, choisir la base de donnée dans laquelle on veut travailler dans la liste déroulante situé en bas à gauche de la fenêtre.
+- Dans la fenêtre qui s'ouvre, choisir la base de donnée dans laquelle on veut travailler dans la liste déroulante située en bas à gauche de la fenêtre.
 - un message « connexion etablished » apparaît alors.
 
 Ne pas fermer cette fenêtre tant qu'on travaille dans cette base de données.
@@ -48,7 +48,7 @@ L'enregistrement du projet QGis n'est pas obligatoire, sauf pour garder les couc
 # 2. Les éléments d'un modèle
 Que l'on crée ou ouvre un modèle déjà existant (voir plus bas), différentes couches s'affichent dans l'interface graphique de QGIS. 
 Il s'agit de la couche :
-- « **Mas_nomduprojet** » qui précise le mode de fonctionnement du modèle ( mode scénario ou avec des lois),
+- le groupe « **Mas_nomduprojet** » regroupe tous les éléments du modèle,
 - les extrémités libres du modèle auxquelles doivent être fournies les conditions limites du modèle,
 - les branches (ou réseau filaire) qui permettent le référencement linéaire des objets le long de celui-ci. Historiquement (jusqu'à la version 5.0.9), les branches se différencient en zones par les coefficients de Strickler, maillage et planimétrage.
 - les profils en travers hydrauliques pour renseigner la géométrie du site ainsi que les limites lits mineur et majeurs du cours d'eau et zones de stockage. Depuis la version 5.1.1, le profil en travers porte les informations attributaires coefficients de Strickler, maillage et planimétrage.
