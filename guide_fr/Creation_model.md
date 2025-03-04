@@ -14,6 +14,8 @@ La couche est de type point. L'emplacement de ces points n'a pas besoin d'être 
 
 * Puis compléter les différents champs. 
 
+L'attribut firstvalue (renommé depuis "steadyValue" de façon plus explicite) correspond à la valeur considérée pour un calcul en permanent. Si l'extrémité est de type "hydrogramme" (resp. "limnigramme"), la valeur sera renseignée en m3/s (resp. mNGF).
+
 Exemples : Hydrograph pour injecter des débits amont, Limnigraph pour des hauteurs aval, Rating curve Z=f(Q) pour les courbes de tarage en condition limite aval.
 
 
@@ -105,7 +107,7 @@ _L'orientation de la branche est évidemment déterminante. Elle doit être trac
 <ul>
 
 _Historiquement (jusqu'à la version 5.0.9), les branches pouvaient être découpées en zones qui se différenciaient par les coefficients de Strickler, le pas de maillage (discrétisation longitudinale entre profils) et le pas de planimétrage (discrétisation verticale des profils hydrauliques). Ce découpage en branches et zones impliquait une gestion stricte et rigoureuse de l'ordre de numérotation des branches et zones.
-Depuis la version 5.1.1, les branches ne constituent plus que le squelette du modèle (référencement linéaire des objets le long du filaire) et ne portent plus d'attributs._
+Depuis la version 5.1.1, les branches ne constituent plus que le squelette du modèle (référencement linéaire des objets le long du filaire) et ne portent plus les attributs (minbedcoef, majbedcoef, planim et mesh) dorénavant "portés" par la couche "**profiles**"._
 
 </ul>
 
@@ -116,9 +118,9 @@ Depuis la version 5.1.1, les branches ne constituent plus que le squelette du mo
 ### 4.2.1. Levés topographiques et bathymétriques
 
 La couche '**topo**' contient les points de topographie et bathymétrie relevés par des géomètres (complémentaires au MNT Lidar). La couche topo est donc une couche de stockage des données sans utilisation hydraulique directe.
-En fonction des données disponibles, deux cas de figure sont possibles pour l'import de données :
+En fonction des données disponibles, deux cas de figure sont possibles pour l'import de données dans la couche topo :
 - cas 1 : points géoréférencés (x,y,z)
-    - Ouvrir la couche. **Menu Couche (menu QGIG pas du plugin) > Ajouter une couche > Ajouter une couche de texte délimité**
+    - Ouvrir la couche. **Menu Couche** (menu QGIG pas du plugin)** > Ajouter une couche > Ajouter une couche de texte délimité**
     - Sélectionner la couche grâce aux fonctions de sélection de Qgis
     - Copier : **Ctrl+C** ou **Editer > Copier les entités**
     - Sélectionner la couche '**topo**' et passer en mode édition (icône crayon jaune ![crayon jaune.png](images/icones/edit.png))
@@ -127,9 +129,28 @@ En fonction des données disponibles, deux cas de figure sont possibles pour l'i
 - cas 2 : on dispose de la localisation du profil et de la localisation des points le long du profil (x, z) où x est l'abscisse (distance) depuis la rive gauche du profil
     - L'import se fera alors grâce au bouton '**topo import**' depuis la fenêtre de création des profils. [§ 4.2.4](#424-Construction-manuelle-des-points-altimétriques-de-chaque-profil) 
 
-Pour la couche 'topo' :
-- la colonne '**name**' ne doit pas être 'NULL'.
-- La colonne '**distance**' correspond à l'abscisse depuis la rive gauche du profil et non pas aux coordonnées géoréférencées. Mettre 'NULL' si besoin (cas 1 ci-dessus).
+Les attributs de la couche '**topo**' :
+- le champ '**name**' ne doit pas être 'NULL'.
+- le champ '**profile**' permet d'associer la topo importée à un profil (l'attribut 'profile' de la couche "topo" sera la clé d'association avec l'attribut 'name' de la couche "profile").
+- le champ '**order_**' permet d'ordonner les points. En cas d'absence, les points sont "reliés" par ordre d'insertion de ligne dans la base.
+- le champ '**x**' avec parfois l'allias '**distance**' correspond à l'abscisse depuis le premier point en rive gauche du profil et non pas aux coordonnées géoréférencées. Si dans le cas d'un import topo par la méthode 1 (x, y et z), le champ '**x**' prend la valeur de la coordonnée géographique x, il faut alors mettre 'NULL' à la valeur x pour que celle ci s'actualise correctement.
+
+---
+
+:bulb: **Astuce :**
+<ul>
+
+_Les couches importées en x, y et z sont parfois totalement "désordonnées et difficilement exploitables pour la construction du profil hydraulique. Dans ce cas, il est souhaitable de trouver une formule ordonnant les points du premier au dernier. On pourra alors utiliser la calculatrice de champs de la couche topo (en veillant à n'appliquer l'opération qu'aux points désirés).
+
+array_find(
+    array_agg($id,group_by:="profile",
+        order_by:=concat("z",$x))
+    ,$id)
++1_
+
+</ul>
+
+---
 ---
 
 :bulb: **Astuce :**
@@ -157,7 +178,7 @@ La couche '**profiles**' contient sous forme de polyligne l'ensemble des profils
     <img width="70%" src="images/notice_LIDO_CETMEF_2020/planim.png" alt = "planim.png"> 
 </center>
 
-Les sections de calcul sont des sections en travers où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels sur lesquels se font les calculs de cote d'eau en interpolant le planimétrage des profils en travers définis par l'utilisateur.
+Les sections de calcul constituent la discrétisation spatiale longitudinale (le long du filaire) où le code numérique va calculer la cote d'eau. Elles servent uniquement à raffiner le maillage entre les profils. Ces sections de calcul sont des profils virtuels au droit desquels les variables hydrauliques (largeur au miroir, section d'écoulement, périmètre mouillé, rayon hydraulique...) sont interpolées à partir du planimétrage des profils en travers.
 
 Pour la rugosité des lits, les coefficients de Strickler des sections de calcul sont déduits par interpolation en escalier: le code LIDO affecte aux sections de calcul comprises entre deux profils les coefficients de rugosité du lit mineur et du lit majeur du profil amont.
 
