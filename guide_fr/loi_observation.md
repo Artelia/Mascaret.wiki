@@ -3,6 +3,10 @@ Dans le cadre du plugin, il est possible de travailler soit en temps relatif (c�
 
 Il y a également deux possibilités pour définir les lois : le menu loi ou bien l'utilisation d’observations. Ces deux possibilités peuvent être combinées au besoin.
 
+En mode temps relatif "**creation of law files**", les fichiers .loi sont créés à partir du menu d'édition de lois hydrauliques associés aux extrémités et apports latéraux. Il conviendra de veiller à ce que les types de lois créées soient en concordance avec le type d'extrémité (resp. d'apport latéral).
+
+En mode événementiel, un fichier .loi sera créé en appliquant une formule (attribut "method" de la table "**extremities**" (resp. "**lateral_inflows**")) entre les bornes définies dans la table des événements "**events**"
+
 ---
 
 :bulb: **Remarque :**
@@ -46,10 +50,10 @@ _Cependant il est conseillé d'utiliser la loi de tarage Z=f(Q) dans ce cas, car
 ![law1_bis.png](images/windows/law1_bis.png)
 
 Le menu se décompose en 3 parties:
--  la zone de visualisation de la loi (Zone graphique)
+- la zone de visualisation de la loi (Zone graphique)
 - la liste des lois par type où est indiqué:
     - le nom de la loi
-    - le nom de l'objet associé
+    - le nom de l'objet associé (une loi peut être associée à une extrémité ou un apport latéral mais aussi à une singularité)
     - si elle est active ou non
     - le commentaire associé
 - les boutons d'action à disposition:
