@@ -276,22 +276,26 @@ Compléter. Exemple de la copie d'écran ci-dessous : **Weir law** (loi de seuil
 Désactiver le mode édition pour enregistrer les modifications.
 - Seuil sans profil associé (type '**Weir law**')
 
-Dans ce cas, la largeur associée au seuil est implicite. C'est la largeur dans le profil amont située dans le lit mineur et dont la cote est inférieure à la cote du seuil.
+Dans ce cas, la largeur associée au seuil est implicite (cette valeur n'est pas paramétrée par le modélisateur mais est calculée grâce à une interpolation des profils encadrant le seuil). C'est la largeur au miroir en lit mineur pour une cote égale à la cote du seuil sur la section de calcul (le plus souvent interpolée) au droit de la singularité. 
 
 Toute l'eau transite par le seuil, y compris le débit lit majeur. En cas de forte crue cela crée donc artificiellement un rétrécissement.
 
 - Seuil avec profil de crête associé (type '**Geometric weir (Crest profile)**')
 
+Dans ce cas, il est nécessaire de créer un profil désactivé juste en amont (en réalité la position de ce seuil géométrique est sans importance car il s'agit juste du profil de crête qui sera "écrit" dans le fichier .xcas) avec le même nom que le seuil. La géométrie explicite de ce profil sera alors prise en compte (en particulier en lit majeur).
+Numériquement, Mascaret interprétera un seuil géométrique composé de N points par N-1 seuils rectangulaires "en parallèle". 
+
+Dans la mesure du possible, il faut essayer de décrire le seuil en un nombre de point le plus limité possible (de la dizaine à centaine de points en évitant les profils non simplifiés avec des milliers de points). Ainsi deux points successifs du profil géométriques sont vus par Mascaret comme une portion rectangulaire de seuil d'une longueur égale à la distance entre les 2 points et dont la cote est égale à la moyenne des deux cotes. Ainsi, pour la simplification des seuils géométriques, il est inutile de multiplier les points sur les portions "plates" assimilables à une portion de seuil rectangulaire. Par contre en cas d'échancrures ou de pentes que le modélisateur voudrait garder pour des raisons hydrauliques, il convient de ne pas trop réduire le nombre de points voire d'en ajouter pour éviter que la transformation du seuil décrit par N points en N-1 seuils rectangulaires ne viennent "déformer le seuil.
 ---
 
 :bulb: **Conseils :**
 <ul>
 
-_Il est donc conseillé de créer un profil désactivé (juste en amont) avec le même nom que le seuil. La géométrie explicite de ce profil sera alors prise en compte (en particulier en lit majeur)._
+_Il est également conseillé de bien encadrer les singularités (quelles qu'elles soient) en ajoutant un profil en amont et en aval de la singularité. Pour ce faire, il ne faut pas hésiter à "extrapoler" la donnée bathymétrique de manière cohérente._
 
-_Il est également conseillé d'avoir profil en amont du pont et en aval du pont à une distance d'environ la largeur du lit mineur._
+_Mauvais exemple à éviter car source d'instabilités : Le seuil à l'abscisse 2000m est représenté dans le modèle mais on ne dispose que de peu de données bathymétriques pour l'encadrer. Un profil hydraulique (PT_amont) est représenté 1000m en amont en s'appuyant sur la bathymétrie représentative de l'amont, un autre profil (PT_aval) est représenté 1000m à l'aval du seuil. Mascaret va interpoler les grandeurs hydrauliques issus des profils planimétrés entre le profil amont et le profil aval. Ainsi s'il y a "une marche" bathymétrique (et hydraulique) importante entre PT_amont et PT_aval, le modèle va le représenter comme un long "toboggan" s'étendant sur 2000 mètres au milieu duquel l'écoulement rencontrera un seuil alors qu'en réalité la "chute bathymétrique (et hydraulique) est ponctuelle. Toute la zone imagée par un toboggan ferait alors potentiellement l'objet d'un écoulement torrentiel problématique pour la stabilité du calcul._
 
-_Pour les secteurs fortement influencés par les seuils, les coefficients de seuil (champs '**flowratecoeff**') peuvent permettre de caler les hauteurs simulées de manière prépondérante par rapport aux coefficients de Strickler._
+_Pour certains modèles, dans les secteurs fortement influencés par les seuils, les coefficients de seuil (champs '**flowratecoeff**') peuvent permettre de caler les hauteurs simulées de manière prépondérante par rapport aux coefficients de Strickler._
 
 </ul>
 
@@ -329,7 +333,7 @@ On doit définir pour un débit de référence, une cote amont de référence.
 ### 8.2.2. Seuil noyé
 La singularité est définie par la loi $Z_{amont} =f(Z_{aval},Q)$, ce qui caractérise un seuil noyé, car le niveau aval influence le niveau amont. Elle est utilisable autant en régime permanent que non permanent.
 
-Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditinos hydrauliques connues, au niveau du seuil.
+Pour ce type de singularité, on doit renseigner la cote moyenne de la crête du seuil et les conditions hydrauliques connues, au niveau du seuil.
 
 ![seuil4.png](images/notice_LIDO_CETMEF_2020/seuil4.png)
 
