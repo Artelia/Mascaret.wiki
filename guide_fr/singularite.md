@@ -224,7 +224,7 @@ $$
 
 Où $V_{\alpha}$ la vitesse au niveau de l'ouvrage, les coefficients $\alpha_2$  et $\alpha_1$ sont égaux à 1 car nous considérons la vitesse moyenne répartie uniformément dans notre modélisation.
 
-#### 4.3.1.5.  **Traitement du passage en charge**
+#### 4.3.1.5. **Traitement du passage en charge**
 
 Lors des tests d'Artelia en 2019, il a pu être noté une divergence du débit lorsqu'il y avait un changement de loi au moment du passage en charge de l'ouvrage. Pour pallier à ce problème, la loi a été artificiellement raidie lorsqu'on trace la cote amont en fonction de la cote aval à un débit fixé.
 Cela permet d'avoir une transition plus franche lors du changement de type d'écoulement et stabilise l'évolution du débit lors du passage.
@@ -269,11 +269,13 @@ Il faut cependant noter que cette méthode ne fait qu'accentuer la raideur de la
 ### 4.3.2. Seuils
 La couche '**weirs**' contient sous forme de points les seuils.
 Sur la couche '**weirs**', basculer en mode édition, cliquer sur « ajouter une entité », puis cliquer sur la carte pour ajouter un point à chaque seuil.
-Compléter. Exemple de la copie d'écran ci-dessous : **Weir law** (loi de seuil) avec une cote de crête un coefficient de débit, une épaisseur (fin ou épais) et une cote de rupture.
+Compléter. Exemple de la copie d'écran ci-dessous : **Info** avec le nom du seuil, son type de loi, si il est actif ou non, le cote d'effacement ou de ruputre et  si l'effacement n'est pas conservé (à coché si oui).
 
-![weirs1.png](images/windows/weirs1.png)
+![weirs1.png](images/windows/weirs2.png)
 
 Désactiver le mode édition pour enregistrer les modifications.
+
+
 - Seuil sans profil associé (type '**Weir law**')
 
 Dans ce cas, la largeur associée au seuil est implicite (cette valeur n'est pas paramétrée par le modélisateur mais est calculée grâce à une interpolation des profils encadrant le seuil). C'est la largeur au miroir en lit mineur pour une cote égale à la cote du seuil sur la section de calcul (le plus souvent interpolée) au droit de la singularité. 
@@ -310,6 +312,21 @@ _Avec le noyau transcritique de Mascaret il faut désactiver tous les seuils et 
 </ul>
 
 ---
+
+---
+
+**Remarque :**
+<ul>
+
+_Lors de la configuration des paramètres de seuils (weirs), deux données permettent de gérer l'effacement d’un seuil. L’effacement signifie que la loi de seuil n’est plus appliquée, et que le débit en amont et en aval du seuil devient équivalent.
+Les variables concernées sont :_
+- _**z_break** : la cote d’eau à partir de laquelle le seuil est considéré comme effacé_.
+- _**Not to keep the break** : une option (décochée par défaut) qui, si elle est cochée, permet de rétablir la loi de seuil lorsque la cote d’eau en amont repasse en dessous de z_break et dans le cas contraire l'effacement est définitif._
+
+</ul>
+
+---
+
 
 ---
 
@@ -412,8 +429,10 @@ Il est alors demandé de choisir un profil dans la liste déroulante et de chois
 Lors de la validation, l'interface d'édition permettant de remplir les informations pour la création de la loi d'ouvrage s'ouvre.
 
 ####  4.3.3.2. Paramètres de l'ouvrage et construction de la loi
+
+
 La fenêtre d'édition est décomposée en 4 parties.
-- La première partie rassemble le choix du nom, l'ajout de commentaire, le choix de la méthode (encadré en jaune ci-dessous) qui dépend du type d'ouvrage et le bouton permettant la mise à jour du profil avec celui actuel (cadre orange ci-dessous), car il garde en mémoire celui de la construction. Cette partie comporte également la case d'activation de l'ouvrage ( encadré en rouge ci-dessous). Notez que la loi est calculée seulement si la case d'activation est cochée. De plus, comme il ne peut y avoir qu'un ouvrage activé par profil, seul le dernier ouvrage activé sera pris en compte. Cette première partie est commune à l'ensemble des types de structure et indépendante du choix de la méthode.
+- La première partie de l’interface permet de définir le nom de l’ouvrage, d’ajouter un commentaire, de sélectionner la méthode (encadrée en jaune ci-dessous) en fonction du type d’ouvrage, et de mettre à jour le profil avec celui actuellement affiché (bouton encadré en orange), car le profil initial correspond à celui utilisé lors de la construction. Elle comprend également une case d’activation de l’ouvrage (encadrée en rouge), indispensable au calcul de la loi : celle-ci n’est effectuée que si la case est cochée. Il est important de noter qu’un seul ouvrage peut être activé par profil ; ainsi, seul le dernier activé sera pris en compte. Enfin,il y a deux variables permettant de gérer l’effacement de l'ouvrage (encadrée en rose ci-dessous). La première, z_break, correspond à la cote d’eau à partir de laquelle l'ouvrage est considéré comme effacé. La seconde, « Not to keep the break », est une option si elle est active, elle permet de rétablir la loi de d'ouvrage lorsque la cote d’eau en amont repasse en dessous de la valeur de z_break. Dans le cas contraire, l’effacement reste définitif. Cette première partie est commune à tous les types de structures et indépendante du choix de la méthode
 - La seconde partie ( encadré en bleu ci-dessous) dépend la méthode de calcul de la loi. Il faut entrer les paramètres de l'ouvrage nécessaires au calcul de la méthode.
 - La troisième partie ( encadré en violet, ci-dessous) dépend du type d'ouvrage. Cette partie décrit la géométrie des travées, dalots, buses, ou arches ainsi que leurs nombres. À partir ces informations nous construisons des polygones qui sont utilisés pour le calcul des surfaces des différentes méthodes.
 - La quatrième partie ( encadré en vert ci-dessous) contient les paramètres numériques pour le calcul de la loi comme la discrétisation de celle-ci et ces limitations en termes de hauteur d'eau et/ou de débit (dépend de la méthode de calcul). Cette partie contient également les coefficients paramétriques des lois de seuil (DSeuil), d'orifice (DOrifice) ou de Borda (Dborda).
@@ -621,81 +640,151 @@ _Il conviendra également de s'assurer que le pas de temps de régulation est au
 
 ---
 
-### 4.3.5.	Seuil Mobile
-L'objet du développement réalisé est de pouvoir manœuvrer des seuils mobiles ou barrages, décrits sous forme « Crête de seuil – Coefficient de débit », avec Mascaret.
+### 4.3.5.	Seuil Mobile (Movable Weirs)
+Cette fonctionnalité permet d’effectuer des manœuvres sur des seuils mobiles, des vannes ou des barrages.
 
-#### 4.3.5.1.	Description des méthodes 
-Le code source de Mascaret a donc été modifié pour prendre en compte la manœuvre des barrages selon deux méthodes :
--	Méthode 1 : on décrit la manœuvre de la crête du seuil en fonction de temps. Cela permet de reproduire les manœuvres d'un barrage enregistrées par un automate ou dans un cahier de consignes lors d'une crue passée.
--	Méthode 2 : le barrage est manœuvré pour tenir une côte d'exploitation amont qui sera en général la retenue normale du barrage.
+#### 4.3.5.1. Description des méthodes de régulation
 
-Ces méthodes ne permettent pas de gérer les vannes séparément.
+Les manoeuvre appliquées sur le seuil sont pilotées via l’API Mascaret, qui permet de modifier la cote du seuil au cours de la simulation. Deux lois de régulation sont disponibles :
+
+- **Regulation by a time law** : cette méthode permet de décrire la manœuvre de la crête du seuil en fonction du temps. Elle est particulièrement utile pour reproduire les actions d’un barrage enregistrées par un automate ou consignées dans un cahier d’exploitation lors d’une crue passée.
+
+- **Regulation based on a value** : cette méthode permet de manœuvrer le barrage afin de maintenir une cote d’exploitation en amont, correspondant généralement à la retenue normale.
+
+
+Vous pouvez activer les API en cochant dans les **`Help > Setting > Options`** l'utilisation de l'API pour la simulation.
+
+![run2.png](images/windows/run2.png)
+
+Notez également que l'ancienne fonctionnalité du seuil mobile n'utilisant pas les API devrait disparaitre dans le future, vous pouvez cependant trouver la documentation [Lien](old_seuil_mobile#435-Seuil-Mobile).
+
+#### 4.3.5.2. Menu principal du seuil mobile
+
+- Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» , voir [§ 4.3.2 ](#432-Seuils).
+
+- Par la suite, vous pouvez trouver le menu sous **`Tools> Movable Weirs`** pour que le seuil soit consideré comme mobile.
+
+ ![struct_mob3.png](images/windows/mobil_w_menu.png)
+
+- Sélectionner un seuil pour pouvoir choisir entre les deux méthodes calcul à disposition. La sélection devrait se surligner en bleu comme dans la Figure ci-desssous.
+ 
+![struct_mob4.png](images/windows/mobil_w_main.png)
+
+- Après avoir choisi la méthode, il faut cliquer sur **`Edit`** pour pouvoir éditer les paramètres. 
+
+Notez enfin qu'il faut cocher la case pour activer le seuil mobile dans les calculs.
+
+
+#### 4.3.5.3 Regulation by a time law
+
+Cette méthode permet de piloter le déplacement de la cote de crête du seuil en fonction du temps.
+
+Dans l’interface graphique (GUI), il est possible :
+
+- De choisir `Write results all N time setps` une fréquence d’enregistrement (par défaut, l'enregistrement s'effectue tous les pas de temps).
+- D’activer l’option **`Tidal valve`**, qui simule le comportement d’un clapet pour empêcher la remontée d’eau, notamment dans des cas de marée.
+- D’ajouter ou de supprimer des lignes à l’aide des boutons **`Add Line`** et **`Delete Line`**.
+- De nettoyer les données du tableau avec le bouton **`Clear data`**.
+- D’importer un fichier CSV de données via le bouton **`Import`** :
+  - Si une ligne du fichier commence par le caractère `#`, elle est considérée comme un commentaire et ignorée.
+  - Le fichier CSV doit utiliser le séparateur `;` et suivre le format suivant :
+
+    ```
+    Time0 ; cote0
+    Time1 ; cote1
+    …
+    ```
+
+Une fois les modifications effectuées, cliquer sur **OK** pour valider.
+
+![struct_mob5.png](images/windows/mobil_w_temp.png)
+
+#### 4.3.5.4 Regulation based on a value
+
+Cette méthode permet une régulation de la vanne en fonction d'une valeur cible, qui peut être soit une cote, soit un débit.
+
+L'algorithme de régulation peut être décrit comme suit :
+<blockquote > 
+
+Début du calcul :
+
+    Si l'option "Hold initial level until first opening" est cochée :
+        → Maintien de la vanne à la position "Initial level of the gate" jusqu’à la première ouverture.
+Sinon :
+
+    Si (Valeur_fermeture ≤ valeur_régulation ≤ Valeur_ouverture) :
+        → Maintien de la vanne dans son état actuel.
+
+    Sinon si (valeur_régulation > Valeur_ouverture) :
+        → Ouvrir la vanne jusqu’à la cote de indiquer dans le layer weirs.
+
+    Sinon si (valeur_régulation < Valeur_fermeture) :
+        → Fermer la vanne jusqu’à la cote d’arrêt ("Movement stop elevation").
+</blockquote > 
+
+![struct_mob6.png](images/windows/mobil_w_regV.png)
+
+**Paramètres de la vanne** :
+
+- `Opening Velocity`, `Closing Velocity` : vitesses d’ouverture et de fermeture de la vanne.
+- `Tidal valve` : option permettant de simuler le comportement d’un clapet anti-retour pour empêcher la remontée d’eau (voir [#4355-Les-options-Tidal-valve-ou-d-effacement-de-seuil]).
+- `Movement Stop` : cote à laquelle la vanne s’arrête.
+- `Initial level of the gate` : cote initiale de la vanne.
+- `Hold initial level until first opening` : option permettant de maintenir la cote initiale de la vanne jusqu’à sa première ouverture.
+
+**Paramètres numériques** :
+
+- `Step time criterion` : critère temporel d’application de la régulation.
+  - `N Time step` : nombre de pas de temps entre deux mouvements de la vanne.
+  - `Time step` : durée d’un pas de temps entre deux mouvements.
+- `Regulation time step` / `N Regulation time step` : durée ou nombre de pas de temps entre deux régulations.
+- `Write results all N steps` : fréquence d’écriture des résultats.
+- `The max increment of each movement` : déplacement maximal autorisé entre deux itérations.
+
+**Paramètres de régulation** :
+
+- `Variable of regulation` : variable utilisée pour la régulation, soit le débit (`Flow rate`), soit la cote d’eau (`Water level`).
+- `Control point` : abscisse du point de contrôle dans le bief où s’effectue la régulation (par défaut, l’abscisse du seuil est utilisée).
+- `Closing level value` : valeur de régulation pour la fermeture de la vanne.
+- `Opening level value` : valeur de régulation pour l’ouverture de la vanne.
+
+Un bouton permet également de réinitialiser les paramètres à leurs valeurs par défaut.
+
+Une fois les modifications effectuées, cliquer sur **OK** pour valider.
+
+####4.3.5.5. Les options "Tidal valve" ou d'effacement de seuil
+
+##### **Tidal Valve**
+
+Cette option permet de simuler le comportement d’un clapet en ajustant instantanément la cote du seuil à sa valeur maximale dès que la cote d’eau en aval dépasse celle en amont. Dans le cas contraire, une loi de régulation est appliquée.
+Cela permet entre autre la remonté d'eau dans le cas d'un estuaire avec la marée simulant ainsi certain comportement de vanne.
 
 ---
 
 :warning: **Attention :**
 <ul>
 
-_Il faut noter qu'il y a une limite de de 500 seuil mobile ou barrages et que la méthode 1 permet d'avoir que 500 point pour décrire la crête du seuil en fonction de temps._
-
+- Il est impératif de s’assurer que la cote maximale de fermeture soit bien supérieure à la cote d'eau remontée en aval. Dans le cas contraire, cela peut entraîner des erreurs de solveur.
 </ul>
 
 ---
 
-#### 4.3.5.2.	Paramètre du seuil mobile
 
-Avant toute chose, il faut décocher dans les **Help > Setting > Options** l'utilisation de l'API pour la simulation, car l'utilisation de seuil mobile n'est pas compatible avec le lancement avec API.
-  
-![run3.png](images/windows/run3.png)
+##### **Effacement de seuil**
 
-- Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» , voir [§ 4.3.2 ](#432-Seuils).
+L’effacement de seuil est défini par la cote **`Z_break`**, qui correspond au niveau d’eau à partir duquel l’effacement est pris en compte.
 
-- Par la suite, vous pouvez trouver le menu sous **Tools> Movable Dam** pour que le seuil soit consideré comme mobile.
+Concrètement, cela signifie que la loi associée à la singularité concernée n’est plus appliquée lorsque la cote d’eau dépasse **`Z_break`**.
 
- ![struct_mob3.png](images/windows/struct_mob3.png)
+Il existe également une option **`Not to keep the break`**, qui permet de rendre l’effacement réversible : si la cote d’eau repasse en dessous de **`Z_break`**, la loi de la singularité est de nouveau appliquée.
 
-- Sélectionner un seuil pour pouvoir choisir entre les deux méthodes calcul à disposition. La sélection devrait se surligner en bleu comme dans la Figure ci-desssous.
- 
-![struct_mob4.png](images/windows/struct_mob4.png)
+---
 
-- Après avoir choisi la méthode, il faut cliquer sur '**Edit**' pour pouvoir éditer les paramètres. 
+:warning: **Attention :**
+<ul>
 
-Notez enfin qu'il faut cocher la case pour activer le seuil mobile dans les calculs.
+- _Si vous souhaitez ajouter un effacement de seuil, les options sont disponibles dans le layer **Weirs**, lors de la description du seuil._
+</ul>
 
-##### **Méthode 1**
-Cette méthode impose le déplacement de la cote de crête du seuil. 
-Il est possible dans le GUI (Figure 21):
--	d'ajouter ou de supprimer les lignes avec les boutons **Add Line** et **Delete Line**
-
--	de nettoyer les données du tableau avec le bouton **Clear data**
--	d'importer un fichier CSV de données avec le bouton **Import** :  
-    -	Dans le fichier importé, si le premier caractère de la ligne est « # », alors la ligne est considérée comme un commentaire et sera ignorée.
-    -	Le CSV doit utiliser le séparateur « ; » pour ces colonnes de la manière suivant :
-```
-      Time0 ; cote0
-      Time1 ;  cote1
-      … 
-
-```      
-
-Puis cliquer sur **OK** pour valider les modifications.
-
-![struct_mob5.png](images/windows/struct_mob5.png)
-
-##### **Méthode 2**
-
-Cette fois-ci le seuil mobile sera gérée pour maintenir une cote d'exploitation en amont.
-
-Les données à renseigner sont :
--	la cote d'exploitation (Zregulation)
--	les cotes basse (Zbottom) et haute(Ztop)  du seuil mobile
--	les vitesses d'abaissement (Vlowering) et de remontée(Vraising)  
-
-Il n'y a pas besoin de renseigner l'emplacement de la cote à respecter, Mascaret prend automatiquement la cote dans la section de calcul immédiatement en amont du seuil.
-
-La régulation est faite à ± 5 cm.
-
-![struct_mob6.png](images/windows/struct_mob6.png)
-
-Enfin n'oubliez pas de cliquer sur **OK** pour valider les modifications.
+---
 
