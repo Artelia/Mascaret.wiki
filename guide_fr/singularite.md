@@ -640,7 +640,7 @@ _Il conviendra également de s'assurer que le pas de temps de régulation est au
 
 ---
 
-### 4.3.5.	Seuil Mobile (Movable Weirs)
+### 4.3.5. Seuil Mobile (Movable Weirs)
 Cette fonctionnalité permet d’effectuer des manœuvres sur des seuils mobiles, des vannes ou des barrages.
 
 #### 4.3.5.1. Description des méthodes de régulation
