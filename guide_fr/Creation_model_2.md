@@ -139,7 +139,9 @@ _Pour les méthodes "Regulation by a time law" et "Regulation based on a value",
 Les paramètres de rupture sont définis dans les interfaces graphiques correspondantes._
 
 </ul>
-  
+
+---
+
 
 #### 4.6.4.2. Menu du choix du seuil mobile
 
