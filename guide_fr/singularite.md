@@ -752,7 +752,7 @@ Un bouton permet également de réinitialiser les paramètres à leurs valeurs p
 
 Une fois les modifications effectuées, cliquer sur **OK** pour valider.
 
-####4.3.5.5. Les options "Tidal valve" ou d'effacement de seuil
+#### 4.3.5.5. Les options "Tidal valve" ou d'effacement de seuil
 
 ##### **Tidal Valve**
 
