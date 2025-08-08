@@ -1,6 +1,6 @@
 ## 4.4. Apports intermédiaires
 La couche '**lateral_inflows**' contient sous forme de points les apports latéraux (par exemple les différents affluents).
-Le champ '**method**' est remplit selon le même formalisme que pour la couche '**extremities**'. [§ 4.1.1](Creation_model#411-Extrémités)
+Le champ '**method**' est rempli selon le même formalisme que pour la couche '**extremities**'. [§ 4.1.1](Creation_model#411-Extrémités)
 
 
 ### 4.5. Sortie
@@ -27,7 +27,7 @@ Les casiers sont pris en compte dans les calculs si le paramètre '**Presence of
 ![casier2.png](images/windows/casier2.png)
 
 
-Il est également possible d'activer ou de désactiver les liaisons et/ou les casiers pour tester leur influence. Attention désactiver un casier conduit à désactiver automatiquement les liaisons associées au casier, le contraire n'est pas vrai!.
+Il est également possible d'activer ou de désactiver les liaisons et/ou les casiers pour tester leur influence. Attention désactiver un casier conduit à désactiver automatiquement les liaisons associées au casier, le contraire n'est pas vrai !
 
 ### 4.6.1. Couche Basins
 #### 4.6.1.1. Création d'un casier
