@@ -269,7 +269,7 @@ Il faut cependant noter que cette méthode ne fait qu'accentuer la raideur de la
 ### 4.3.2. Seuils
 La couche '**weirs**' contient sous forme de points les seuils.
 Sur la couche '**weirs**', basculer en mode édition, cliquer sur « ajouter une entité », puis cliquer sur la carte pour ajouter un point à chaque seuil.
-Compléter. Exemple de la copie d'écran ci-dessous : **Info** avec le nom du seuil, son type de loi, si il est actif ou non, le cote d'effacement ou de ruputre et  si l'effacement n'est pas conservé (à coché si oui).
+Compléter. Exemple de la copie d'écran ci-dessous : **Info** avec le nom du seuil, son type de loi, si il est actif ou non, la cote d'effacement ou de rupture et  si l'effacement n'est pas conservé (à coché si oui).
 
 ![weirs1.png](images/windows/weirs2.png)
 
