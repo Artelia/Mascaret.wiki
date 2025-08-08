@@ -645,11 +645,11 @@ Cette fonctionnalité permet d’effectuer des manœuvres sur des seuils mobiles
 
 #### 4.3.5.1. Description des méthodes de régulation
 
-Les manoeuvre appliquées sur le seuil sont pilotées via l’API Mascaret, qui permet de modifier la cote du seuil au cours de la simulation. Deux lois de régulation sont disponibles :
+Les manœuvres appliquées sur le seuil sont pilotées via l’API Mascaret, qui permet de modifier la cote du seuil au cours de la simulation. Deux lois de régulation sont disponibles :
 
-- **Regulation by a time law** : cette méthode permet de décrire la manœuvre de la crête du seuil en fonction du temps. Elle est particulièrement utile pour reproduire les actions d’un barrage enregistrées par un automate ou consignées dans un cahier d’exploitation lors d’une crue passée.
+- **Regulation by a time law** : cette méthode permet de décrire la manœuvre de la crête du seuil en fonction du temps. Elle est particulièrement utile pour reproduire les actions d’un seuil/barrage enregistrées par un automate ou consignées dans un cahier d’exploitation lors d’une crue passée.
 
-- **Regulation based on a value** : cette méthode permet de manœuvrer le barrage afin de maintenir une cote d’exploitation en amont, correspondant généralement à la retenue normale.
+- **Regulation based on a value** : cette méthode permet de manœuvrer le seuil/barrage afin de maintenir une cote d’exploitation en amont, correspondant généralement à la retenue normale.
 
 
 Vous pouvez activer les API en cochant dans les **`Help > Setting > Options`** l'utilisation de l'API pour la simulation.
@@ -662,11 +662,11 @@ Notez également que l'ancienne fonctionnalité du seuil mobile n'utilisant pas 
 
 - Il faut dans un premier temps créer un seuil (Weirs) de type «**Weirs law**» , voir [§ 4.3.2 ](#432-Seuils).
 
-- Par la suite, vous pouvez trouver le menu sous **`Tools> Movable Weirs`** pour que le seuil soit consideré comme mobile.
+- Par la suite, vous pouvez trouver le menu sous **`Tools> Movable Weirs`** pour que le seuil soit considéré comme mobile.
 
  ![struct_mob3.png](images/windows/mobil_w_menu.png)
 
-- Sélectionner un seuil pour pouvoir choisir entre les deux méthodes calcul à disposition. La sélection devrait se surligner en bleu comme dans la Figure ci-desssous.
+- Sélectionner un seuil pour pouvoir choisir entre les deux méthodes de calcul à disposition. La sélection devrait se surligner en bleu comme dans la Figure ci-dessous.
  
 ![struct_mob4.png](images/windows/mobil_w_main.png)
 
@@ -681,12 +681,12 @@ Cette méthode permet de piloter le déplacement de la cote de crête du seuil e
 
 Dans l’interface graphique (GUI), il est possible :
 
-- De choisir `Write results all N time setps` une fréquence d’enregistrement (par défaut, l'enregistrement s'effectue tous les pas de temps).
+- De choisir `Write results all N time steps` une fréquence d’enregistrement (par défaut, l'enregistrement s'effectue tous les pas de temps).
 - D’activer l’option **`Tidal valve`**, qui simule le comportement d’un clapet pour empêcher la remontée d’eau, notamment dans des cas de marée.
 - D’ajouter ou de supprimer des lignes à l’aide des boutons **`Add Line`** et **`Delete Line`**.
 - De nettoyer les données du tableau avec le bouton **`Clear data`**.
 - D’importer un fichier CSV de données via le bouton **`Import`** :
-  - Si une ligne du fichier commence par le caractère `#`, elle est considérée comme un commentaire et ignorée.
+  - Si une ligne du fichier commence par le caractère `#`, elle est considérée comme un commentaire et est ignorée.
   - Le fichier CSV doit utiliser le séparateur `;` et suivre le format suivant :
 
     ```
@@ -716,10 +716,10 @@ Sinon :
         → Maintien de la vanne dans son état actuel.
 
     Sinon si (valeur_régulation > Valeur_ouverture) :
-        → Ouvrir la vanne jusqu’à la cote de indiquer dans le layer weirs.
+        → Ouverture de la vanne jusqu’à la cote indiquée dans le layer weirs.
 
     Sinon si (valeur_régulation < Valeur_fermeture) :
-        → Fermer la vanne jusqu’à la cote d’arrêt ("Movement stop elevation").
+        → Fermeture la vanne jusqu’à la cote d’arrêt ("Movement stop elevation").
 </blockquote > 
 
 ![struct_mob6.png](images/windows/mobil_w_regV.png)
