@@ -235,6 +235,7 @@ _Le calcul d'une erreur sur le maximum de la crue mettra en évidence les perfor
 
 Même principe que le score précédent, mais en s'intéressant au décalage temporel.
 Le paramètre α (compris entre 0 et 1) est paramétrable dans le fichier de configuration. Lorsque celui-ci vaut 1 (par défaut), on calcule simplement le décalage temporel entre le max observé et le max simulé sur l'événement, recherché à l'intérieur de la fenêtre temporelle.
+Ce décalage est donnée en seconde.
 
 $$\Delta t_{H_{max}} = t_{H_{mod, max}} -t_{ H_{obs, max}}$$
 
