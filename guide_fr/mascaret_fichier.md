@@ -1,4 +1,4 @@
-# 6. Fichiers Mascaret
+# 7. Fichiers Mascaret
 
 L'exécutable utilisée est sous windows dans le répertoire suivant: 
 ```
