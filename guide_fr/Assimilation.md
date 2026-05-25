@@ -217,7 +217,7 @@ Il est nécessaire de renseigner les paramètres liés aux **observations**, qui
 Les observations sont décrites dans le layer **outputs**. Dans le cadre de l’assimilation des données, des informations supplémentaires doivent être renseignées.
 
 <center>
-  <img src="../images/windows/assimilation_output.png" width="80%" />
+  <img src="images/windows/assimilation_output.png" width="80%" />
 </center>
 
 Il est notamment nécessaire d’indiquer :
@@ -230,7 +230,7 @@ Il est notamment nécessaire d’indiquer :
   
   Le menu d’assimilation 
   
-  <img src="../images/icones/parameter_assim.png" width="32" alt="Menu d’assimilation" style="vertical-align: middle;" />
+  <img src="images/icones/parameter_assim.png" width="32" alt="Menu d’assimilation" style="vertical-align: middle;" />
   est divisé en deux parties :
 - [**Assimilation des coefficients de Strickler (Ks)**](#assimilation-des-coefficients-de-strickler-ks) : permet de corriger les coefficients de frottement du lit mineur et du lit majeur.
 - [**Assimilation des lois hydrauliques**](#assimilation-des-lois-hydrauliques) : permet de corriger les forçages du modèle (lois de type limnigraphe ou hydrographe) en ajustant les coefficients des lois.
@@ -240,7 +240,7 @@ Il est notamment nécessaire d’indiquer :
 <a id="assimilation-des-coefficients-de-strickler-ks"></a>
 
 <center>
-  <img src="../images/windows/assimilation1.png" width="70%" />
+  <img src="images/windows/assimilation1.png" width="70%" />
 </center>
 
 1. Activer l’assimilation via l’option dédiée.
@@ -285,11 +285,11 @@ Il est notamment nécessaire d’indiquer :
      - Cliquer sur le bouton **Select on map**, puis cliquer sur la zone souhaitée.
        
        <center>
-       <img src="../images/windows/assimilation3.png" width="100%" />
+       <img src="images/windows/assimilation3.png" width="100%" />
        </center>
    
    - Possibilité de vérifier la sélection sur la carte :
-     ![Affichage cartographique](../images/windows/assim_affichage_zoom.png)
+     ![Affichage cartographique](images/windows/assim_affichage_zoom.png)
      
      - Affichage de la géométrie associée à la zone sélectionnée.
      - Zoom automatique sur l’élément sélectionné.
@@ -322,13 +322,13 @@ _Vérifier la présence d’éventuels avertissements lors de la sélection des 
      - Utiliser l’annulation pour revenir aux paramètres précédents si nécessaire.
 
 <center>
-  <img src="../images/windows/assimilation1_coef.png" width="30%" />
+  <img src="images/windows/assimilation1_coef.png" width="30%" />
 </center>
 
 #### **b) Assimilation des lois hydrauliques** <a id="assimilation-des-lois-hydrauliques"></a>
 
 <center>
-  <img src="../images/windows/assimilation2.png" width="70%" />
+  <img src="images/windows/assimilation2.png" width="70%" />
 </center>
 
 1. Activer l’assimilation via l’option dédiée.
@@ -382,7 +382,7 @@ _Vérifier la présence d’éventuels avertissements lors de la sélection des 
    - Activer le mode édition pour modifier les paramètres.
    
    - Possibilité de vérifier la sélection sur la carte :
-     ![Affichage cartographique](../images/windows/assim_affichage_zoom.png)
+     ![Affichage cartographique](images/windows/assim_affichage_zoom.png)
      
      - Affichage de la géométrie associée à la loi.
      - Zoom automatique sur l’élément sélectionné.
@@ -398,7 +398,7 @@ _Vérifier la présence d’éventuels avertissements lors de la sélection des 
    - Valider les paramètres pour appliquer l’assimilation.
      - Utiliser l’annulation pour revenir aux paramètres précédents si nécessaire.
      - <center>
-       <img src="../images/windows/assimilation2_coef.png" width="50%" />
+       <img src="images/windows/assimilation2_coef.png" width="50%" />
        </center>
 
 ## 6.4 Visualisation des Résultats d’assimilation
@@ -425,16 +425,16 @@ Ces répertoires ne sont toutefois **pas enregistrés** dans la table des résul
 
 :bulb: **Astuce**
 
-Vous pouvez comparer le run de référence et le run d’analyse en utilisant la fonctionnalité de **"Comparing mod"** disponible dans le menu **"hydrogramme"**. <img src="../images/icones/hydrogramme.png" width="24" alt="Menu hydraoramme" style="vertical-align: middle;" />
+Vous pouvez comparer le run de référence et le run d’analyse en utilisant la fonctionnalité de **"Comparing mod"** disponible dans le menu **"hydrogramme"**. <img src="images/icones/hydrogramme.png" width="24" alt="Menu hydraoramme" style="vertical-align: middle;" />
 
 ---
 
 ### 6.4.2 Visualisation des coefficients d’assimilation
 
-Dans le menu "**hydrogramme**" <img src="../images/icones/hydrogramme.png" width="24" alt="Menu hydraoramme" style="vertical-align: middle;" />, un onglet est ajouté permettant d’afficher les tableaux des coefficients issus de l’assimilation (les coefficients de Strickler et les coefficients des lois).
+Dans le menu "**hydrogramme**" <img src="images/icones/hydrogramme.png" width="24" alt="Menu hydraoramme" style="vertical-align: middle;" />, un onglet est ajouté permettant d’afficher les tableaux des coefficients issus de l’assimilation (les coefficients de Strickler et les coefficients des lois).
 
 <center>
-  <img width="70%" src="../images/windows/assimilation_visu_tab_ks_loi.png" />
+  <img width="70%" src="images/windows/assimilation_visu_tab_ks_loi.png" />
 </center>
 
 ### 6.4.3  Visualisation des lois imposées et corrigées
@@ -442,7 +442,7 @@ Dans le menu "**hydrogramme**" <img src="../images/icones/hydrogramme.png" width
 Il est possible actuellement de visualiser les **conditions et lois imposées** dans le modèle en utilisant le menu "**hydrogramme**", en sélectionnant les **extrémités** ou les **apports**.
 
 <center>
-  <img width="70%" src="../images/windows/assimilation_visu_loi.png" />
+  <img width="70%" src="images/windows/assimilation_visu_loi.png" />
 </center>
 
 Un **onglet spécifique** à été ajouté pour permettre de visualiser les **lois corrigées par l’assimilation**.  
@@ -466,5 +466,5 @@ La **loi est donc recalculée** à partir des coefficients enregistrés et de la
 Enfin, il est possible de consulter les **listings des runs** ainsi que ceux de l’**assimilation** via le menu : **Run > Reading last .lis File**
 
 <center>
-  <img width="70%" src="../images/windows/new_read_Listing.png" />
+  <img width="70%" src="images/windows/new_read_Listing.png" />
 </center>
