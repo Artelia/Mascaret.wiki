@@ -397,7 +397,7 @@ _Vérifier la présence d’éventuels avertissements lors de la sélection des 
      - Renseigner l’écart-type de correction afin de contrôler l’amplitude des ajustements.
    - Valider les paramètres pour appliquer l’assimilation.
      - Utiliser l’annulation pour revenir aux paramètres précédents si nécessaire.
-     - <center>
+       <center>
        <img src="images/windows/assimilation2_coef.png" width="50%" />
        </center>
 
