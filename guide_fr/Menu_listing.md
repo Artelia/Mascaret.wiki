@@ -4,7 +4,7 @@ Il est possible de consulter les **listings des runs** via le menu :
 **Run > Reading last .lis File**
 
 <p align="center">
-  <img width="70%" src="../images/windows/new_read_Listing.png" />
+  <img width="70%" src="images/windows/new_read_Listing.png" />
 </p>
 
 Il convient ensuite de **sélectionner le fichier `.lis`** à afficher afin de le visualiser dans la fenêtre dédiée.
