@@ -48,12 +48,11 @@ On pose 𝑟 le rapport de la charge avale sur la charge amont : $r=\frac{H_{av}
 La formulation du débit traversant le seuil est écrite en fonction d'un coefficient K permettant de balayer l'ensemble des états du seuil. La valeur du coefficient K dépend du rapport de la charge entre l'amont et l'aval, selon l'équation suivante :
 
 $$
-\left \{
-   \begin{array}{r l  l l l l}
-     Si & r \leq 0.8 & alors& K &=& 1 \\
-     Si & 0.8< r \leq 1 & alors& K &=& 25 r^2+ 40r-15
-   \end{array}
-   \right .
+K =
+\begin{cases}
+1 & \text{si } r \leq 0{,}8 \\
+25r^2 + 40r - 15 & \text{si } 0{,}8 < r \leq 1
+\end{cases}
 $$
 
 
